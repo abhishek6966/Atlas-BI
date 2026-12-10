@@ -23,6 +23,7 @@ import { addDerivedModels, addSegmentFindings } from "./analyze/segments";
 import { extractInsights } from "./extract/insights";
 import { templateDashboard } from "./aiTasks";
 import { writeProjectFolder } from "./folder";
+import { RICH_TYPES, designWidgets, fitTemplateWidget, profileModel, contentKey, type ModelProfile } from "./present/chartSelect";
 
 export const STEPS: { key: string; label: string }[] = [
   { key: "read", label: "Reading documents" },
@@ -477,7 +478,13 @@ function packSpans(ws: Widget[]) {
   return [...kpis, ...rest];
 }
 
-function makeWidget(model: DataModel, rows: Record<string, any>[], metrics: Record<string, Metric>, wt: WidgetTpl): Widget | null {
+function makeWidget(model: DataModel, rows: Record<string, any>[], metrics: Record<string, Metric>, wt: WidgetTpl, P?: ModelProfile, source = "Category profile"): Widget | null {
+  const w = makeWidgetBase(model, rows, metrics, wt);
+  if (!w || !P) return w;
+  return fitTemplateWidget(w, P, source);
+}
+
+function makeWidgetBase(model: DataModel, rows: Record<string, any>[], metrics: Record<string, Metric>, wt: WidgetTpl): Widget | null {
   const has = present(model);
   if ((wt.needs || []).some((n) => !has.has(n))) return null;
   const ids = wt.metrics.map((n) => metrics[n]?.id);
@@ -492,12 +499,18 @@ function makeWidget(model: DataModel, rows: Record<string, any>[], metrics: Reco
     if (type === "pie" && n > 8) { type = "hbar"; limit = limit || 10; }
     if ((type === "bar" || type === "hbar") && n > 15) { type = "hbar"; limit = Math.min(limit || 15, 15); }
   }
-  if (wt.series) {
+  if (wt.series && wt.series !== T) {
     if (!has.has(wt.series)) return null;
     const n = distinctValues(rows, wt.series, 50).length;
     if (n < 2 || n > 12) return null;
   }
-  return { id: newId("w"), type, title: wt.title, modelId: model.id, metrics: ids as string[], dimension: wt.dim, series: wt.series, timeGrain: wt.grain, limit, span: wt.span };
+  if (wt.series === T && !model.timeField) return null;
+  const targetMetric = wt.targetMetric ? metrics[wt.targetMetric]?.id : undefined;
+  if (wt.targetMetric && !targetMetric) return null;
+  return {
+    id: newId("w"), type, title: wt.title, modelId: model.id, metrics: ids as string[], dimension: wt.dim, series: wt.series, timeGrain: wt.grain, limit, span: wt.span,
+    ...(wt.mode ? { mode: wt.mode } : {}), ...(wt.target != null ? { target: wt.target } : {}), ...(targetMetric ? { targetMetric } : {}),
+  };
 }
 
 function autoFilters(model: DataModel, rows: Record<string, any>[]) {
@@ -511,7 +524,7 @@ function autoFilters(model: DataModel, rows: Record<string, any>[]) {
   return out;
 }
 
-const wKey = (w: Widget) => `${w.modelId}|${w.metrics.join(",")}|${w.dimension || ""}|${w.series || ""}|${w.dimension === T ? w.timeGrain : ""}|${w.type === "kpi" ? "k" : "c"}`;
+const wKey = (w: Widget) => `${w.modelId}|${w.metrics.join(",")}|${w.dimension || ""}|${w.series || ""}|${w.dimension === T ? w.timeGrain : ""}|${w.type === "kpi" ? "k" : RICH_TYPES.includes(w.type) ? w.type : "c"}`;
 
 function boardFrom(ws: Workspace, area: string, bt: BoardTpl, model: DataModel, metrics: Record<string, Metric>, seen: Set<string>, order: number): Dashboard | null {
   const has = present(model);
@@ -520,17 +533,25 @@ function boardFrom(ws: Workspace, area: string, bt: BoardTpl, model: DataModel, 
   if (!rows.length) return null;
   const local = new Set<string>();
   const widgets: Widget[] = [];
+  const P = profileModel(model, rows, list<Metric>("metric", ws.id).filter((m) => m.modelId === model.id));
   for (const wt of bt.widgets) {
-    const w = makeWidget(model, rows, metrics, wt);
+    const w = makeWidget(model, rows, metrics, wt, P, `${area} profile`);
     if (!w) continue;
     const k = wKey(w);
     if (local.has(k) || (w.type !== "kpi" && seen.has(k))) continue;
     local.add(k);
     widgets.push(w);
   }
+  // Recommendation engine: add the richer visuals this model's data supports
+  // and that no board for this model shows yet (never just for variety).
+  const modelKeys = new Set(Array.from(seen).filter((k) => k.startsWith(`${model.id}#`)).map((k) => k.slice(model.id.length + 1)));
+  const extras = designWidgets(P, { max: 3, minScore: 0.55, existing: widgets, existingKeys: modelKeys, types: RICH_TYPES });
+  for (const w of extras) w.reason = `Recommended: ${w.reason}`;
+  widgets.push(...extras);
   const charts = widgets.filter((w) => w.type !== "kpi");
   if (widgets.length < 3 || !charts.length) return null;
   charts.forEach((w) => seen.add(wKey(w)));
+  widgets.forEach((w) => seen.add(`${model.id}#${contentKey(w)}`));
   return {
     id: "",
     workspaceId: ws.id,
@@ -567,7 +588,9 @@ function executiveBoard(ws: Workspace, domainModels: { d: DomainDef; model: Data
     const rows = modelRows(model.id);
     const buckets = new Set(rows.map((r) => String(r[model.timeField!] || "").slice(0, 7)).filter(Boolean));
     if (buckets.size < 2) continue;
-    charts.push({ id: newId("w"), type: d.trend.type, title: d.trend.title, modelId: model.id, metrics: [m.id], dimension: T, timeGrain: d.trend.grain, span: 2 });
+    const tw: Widget = { id: newId("w"), type: d.trend.type, title: d.trend.title, modelId: model.id, metrics: [m.id], dimension: T, timeGrain: d.trend.grain, span: 2 };
+    const P = profileModel(model, rows, list<Metric>("metric", ws.id).filter((x) => x.modelId === model.id));
+    charts.push(fitTemplateWidget(tw, P, `${d.area} headline trend`) || tw);
   }
   if (kpis.length + charts.length < 2) return null;
   const areas = domainModels.map((x) => x.d.area);

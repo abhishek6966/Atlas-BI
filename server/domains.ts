@@ -34,6 +34,10 @@ export interface WidgetTpl {
   limit?: number;
   span: 1 | 2 | 3 | 4;
   needs?: string[];
+  /** waterfall mode, gauge target (value or metric name). */
+  mode?: "contribution" | "variance" | "change";
+  target?: number;
+  targetMetric?: string;
 }
 export interface BoardTpl {
   key: string;
@@ -129,6 +133,7 @@ export const DOMAINS: DomainDef[] = [
           { type: "kpi", title: "Active customers", metrics: ["active_customers"], span: 1 },
           { type: "area", title: "Net revenue per month", metrics: ["net_revenue"], dim: T, grain: "month", span: 3 },
           { type: "pie", title: "Revenue by channel", metrics: ["net_revenue"], dim: "channel", span: 1, needs: ["channel"] },
+          { type: "map", title: "Revenue by country", metrics: ["net_revenue"], dim: "region", span: 2, needs: ["region"] },
           { type: "hbar", title: "Revenue by country", metrics: ["net_revenue"], dim: "region", limit: 12, span: 2, needs: ["region"] },
           { type: "stacked", title: "Revenue per quarter by channel", metrics: ["net_revenue"], dim: T, series: "channel", grain: "quarter", span: 2, needs: ["channel"] },
           { type: "bar", title: "Orders per month", metrics: ["orders"], dim: T, grain: "month", span: 2, needs: ["order_id"] },
@@ -252,6 +257,7 @@ export const DOMAINS: DomainDef[] = [
           { type: "kpi", title: "Weighted pipeline", metrics: ["weighted_pipeline"], span: 1 },
           { type: "kpi", title: "Win rate", metrics: ["win_rate"], span: 1 },
           { type: "kpi", title: "Overdue open deals", metrics: ["overdue_deals"], span: 1 },
+          { type: "funnel", title: "Pipeline funnel by stage", metrics: ["deal_count"], dim: "stage", span: 2 },
           { type: "bar", title: "Deal value by stage", metrics: ["deal_value"], dim: "stage", span: 2 },
           { type: "stacked", title: "Deal value by expected close month", metrics: ["deal_value"], dim: T, series: "stage_group", grain: "month", span: 2 },
           { type: "hbar", title: "Open pipeline by owner", metrics: ["open_pipeline"], dim: "owner", span: 2, needs: ["owner"] },
@@ -670,6 +676,7 @@ export const DOMAINS: DomainDef[] = [
           { type: "line", title: "Balance at month end", metrics: ["closing_balance"], dim: T, grain: "month", span: 2, needs: ["balance"] },
           { type: "hbar", title: "Money out by category", metrics: ["outflows"], dim: "cash_category", span: 2 },
           { type: "pie", title: "Money in by source", metrics: ["inflows"], dim: "cash_category", span: 2 },
+          { type: "waterfall", title: "Net cash flow by category", metrics: ["net_cash"], dim: "cash_category", mode: "contribution", span: 4 },
           { type: "table", title: "Largest payees and payers", metrics: ["outflows", "inflows", "transactions"], dim: "description", limit: 25, span: 4 },
         ],
       },

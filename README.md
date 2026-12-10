@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo-256.png" width="128" height="128" alt="Atlas BI logo"></p>
+
 # Atlas BI
 
 <p>
@@ -29,8 +31,8 @@ Real screens from a local run: a sales CSV and board minutes, then Start.
 | ![Home](docs/assets/home.png) | ![New analysis](docs/assets/new-project.png) | ![Steps](docs/assets/steps.png) |
 | Overview | Dashboard | Findings |
 | ![Overview](docs/assets/overview.png) | ![Dashboard](docs/assets/dashboard.png) | ![Findings](docs/assets/findings.png) |
-| Ask | Desktop on Linux | |
-| ![Ask](docs/assets/ask.png) | ![Electron](docs/assets/electron-linux.png) | |
+| Ask | Desktop on Linux | New charts (3.2) |
+| ![Ask](docs/assets/ask.png) | ![Electron](docs/assets/electron-linux.png) | ![Charts](docs/assets/charts-3.2.png) |
 
 The shell, navigation and Start flow are the ones this app already had. The drop zone now names a wider set of file types. Ask hides the chart when the answer is a passage from a document.
 
@@ -48,6 +50,7 @@ The header, project cards, form and Start button match. The cards list different
 | 📄 Any file | Content detection, not just the extension. A file that cannot be read is listed with the error. |
 | 🏷️ A category | Detection, cleaning, extraction, a semantic model, analyses and a dashboard template. See [docs/categories.md](docs/categories.md). |
 | 📊 Dashboards | Executive overview, one board per area, plus segments and cohorts when a customer and a date exist. |
+| 🎨 Charts | 16 chart types including scatter, heatmap, funnel, treemap, gauge, waterfall, map, combo, radar and forecasts. A recommendation engine picks the ones your data supports and says why. |
 | 🔎 Findings | Quality, Pareto, period change, seasonality, a forecast band, and gaps between invoices and payments. |
 | 💬 Ask | Metric questions, a closed `SELECT`, or a cited passage. No AI key required for the first two. |
 | 🔐 Public | Each browser sees only its own projects. Private AI URLs are blocked. |
@@ -199,9 +202,11 @@ Recorded numbers come from the rows. A forecast is labelled as a projection and 
 | **Autopilot (9 steps)** | Read → Recognise → Map columns → Clean → Reconcile names → Connect documents → Model → Find → Present |
 | **Reconciliation** | Merges spelling variants such as "Rossi Ufficio" / "Rossi Ufficio S.p.A.", "Müller" / "Mueller", "Van der Berg" / "VanderBerg" and "Supply" / "Supplies", with a guard against false merges like "Karen Garcia" / "Susan Garcia". |
 | **Semantic layer** | One governed definition per metric (sums, distinct counts, ratios recomputed at every level and never averaged), with FX conversion to a reporting currency. |
-| **Dashboards** | KPIs with period-over-period change, area, bar, stacked, pie and table widgets. Date presets anchored to your data, a filter for every key field, "+ Filter" for any other field, and click-to-filter on charts. Edit mode lets you add, remove and resize widgets. |
+| **Dashboards** | KPIs with period-over-period change, area, line, bar, stacked, pie and table widgets, plus scatter/bubble, heatmap, funnel, treemap, gauge, waterfall, map (offline world and US states), bar + line combo and radar charts, and trend lines with a forecast band. Date presets anchored to your data, a filter for every key field, "+ Filter" for any other field, and click-to-filter on charts. Edit mode lets you add, remove and resize widgets. |
+| **Chart engine** | Profiles every field and picks charts by intent (trend, comparison, ranking, composition, distribution, correlation, flow, variance, place, progress). Each chart carries a "why this chart" note. The widget editor lists suggested types, explains when data cannot support a type, and keeps settings when you switch. |
+| **Colours** | Vibrant 12-colour palette for light and dark themes, sequential and diverging scales, and Classic, Pastel and Colour-blind safe presets per dashboard or widget. |
 | **Evidence** | At the bottom of every dashboard: a findings table, "What's on this dashboard" (each metric's definition and sources) and the underlying data. |
-| **Export & share** | Export any dashboard as a single offline HTML file that recalculates locally, or issue and revoke a share link. Download the whole project folder as a zip. |
+| **Export & share** | Download a PDF report of a dashboard or the whole project (cover, executive summary, every chart as vector graphics, findings with their calculation, appendix; A4 or Letter). Export any dashboard as a single offline HTML file that recalculates locally, or issue and revoke a share link. Download the whole project folder as a zip. |
 | **Ask a question** | Plain-language questions ("Top 10 customers by revenue") answered with the same calculations as the dashboards. Common questions work without an AI key. |
 | **Bring your own AI key** | Optional. Paste a key and Atlas detects the provider, lists its models, offers a Test button and picks the best model per task. Supported: OpenAI, Anthropic, Google Gemini, Mistral, Cohere, DeepSeek, xAI, Groq, Perplexity, OpenRouter, Together, Fireworks, Cerebras, NVIDIA NIM, Hugging Face, AWS Bedrock, and any OpenAI-compatible server (Ollama, LM Studio, vLLM, LiteLLM, Azure AI Foundry…). Keys are encrypted at rest (AES-256-GCM envelope encryption). |
 | **Design** | Light (ivory and ink) and dark (navy and brass) themes, responsive down to phone width. |
@@ -346,7 +351,7 @@ After you publish the GitHub repository, use Render's Blueprint flow on that rep
 
 ## Windows app
 
-`desktop/main.cjs` starts the same server for one local user, with data under the OS app-data folder and higher limits. Two Windows files are produced on a Windows runner when a version tag such as `v3.1.0` is pushed (`.github/workflows/release.yml`): `AtlasBI-Setup-<version>.exe` (installer) and `AtlasBI-portable.exe` (no install). That job rebuilds native modules for Electron and runs `desktop/bundle-tesseract.cjs`, which downloads a pinned, checksum-verified Tesseract (Apache-2.0) and Poppler (GPL, run as separate programs, licence and source link included) and copies only the files the app needs. If either download fails, the app is still built, only without OCR or PDF tools. A failed packaging step uploads its log as a `windows-build-logs` artifact. The installer is not code-signed, so Windows SmartScreen shows a warning: choose More info, then Run anyway. The app has been run on Wine but not yet on a real Windows machine. On Linux the same shell was launched under Xvfb; the window is `docs/assets/electron-linux.png`.
+`desktop/main.cjs` starts the same server for one local user, with data under the OS app-data folder and higher limits. Two Windows files are produced on a Windows runner when a version tag such as `v3.2.0` is pushed (`.github/workflows/release.yml`): `AtlasBI-Setup-<version>.exe` (installer) and `AtlasBI-portable.exe` (no install). That job rebuilds native modules for Electron and runs `desktop/bundle-tesseract.cjs`, which downloads a pinned, checksum-verified Tesseract (Apache-2.0) and Poppler (GPL, run as separate programs, licence and source link included) and copies only the files the app needs. If either download fails, the app is still built, only without OCR or PDF tools. A failed packaging step uploads its log as a `windows-build-logs` artifact. The installer is not code-signed, so Windows SmartScreen shows a warning: choose More info, then Run anyway. The app has been run on Wine but not yet on a real Windows machine. On Linux the same shell was launched under Xvfb; the window is `docs/assets/electron-linux.png`.
 
 ## Categories and further reading
 

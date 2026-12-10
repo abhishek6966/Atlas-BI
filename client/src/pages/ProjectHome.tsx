@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { WidgetView } from "@/components/WidgetView";
+import { PdfButton } from "@/components/PdfButton";
 import { FindingCard, SeverityBadge, Sources } from "@/components/Evidence";
 import { api, invalidateWs, periodLabel, postFiles, queryClient, useWs, wk } from "@/lib/api";
 import { setPendingQuestion } from "@/pages/Ask";
@@ -18,7 +19,7 @@ type Bundle = {
   findings: Finding[]; links: any[]; siblings: any[];
 };
 
-const CHART_GLYPH: Record<string, string> = { area: "M2 14 L6 9 L10 11 L14 5 L18 7 L18 16 L2 16Z", line: "M2 13 L6 9 L10 11 L14 5 L18 7", bar: "M3 16V9M8 16V5M13 16V11M18 16V7", hbar: "M2 4H14M2 9H18M2 14H9", stacked: "M4 16V6M10 16V9M16 16V4", pie: "M10 3a7 7 0 1 0 7 7h-7z", table: "M2 5H18M2 10H18M2 15H18" };
+const CHART_GLYPH: Record<string, string> = { area: "M2 14 L6 9 L10 11 L14 5 L18 7 L18 16 L2 16Z", line: "M2 13 L6 9 L10 11 L14 5 L18 7", bar: "M3 16V9M8 16V5M13 16V11M18 16V7", hbar: "M2 4H14M2 9H18M2 14H9", stacked: "M4 16V6M10 16V9M16 16V4", pie: "M10 3a7 7 0 1 0 7 7h-7z", table: "M2 5H18M2 10H18M2 15H18", scatter: "M4 13h.01M7 8h.01M10 11h.01M13 5h.01M16 8h.01M15 13h.01", heatmap: "M2 3H8V8H2ZM12 3H18V8H12ZM2 10H8V15H2ZM12 10H18V15H12Z", funnel: "M2 3H18M5 8H15M8 13H12", treemap: "M2 3H18V15H2ZM11 3V15M11 9H18", gauge: "M3 14a7 7 0 0 1 14 0M10 14L14 8", waterfall: "M3 16V8M7 8V5M11 5V9M15 9V16", map: "M2 5L7 3L13 5L18 3V13L13 15L7 13L2 15Z", combo: "M3 16V10M8 16V7M13 16V11M18 16V6M2 9L8 5L13 8L18 3", radar: "M10 2L18 8L15 16H5L2 8Z" };
 function Glyph({ t }: { t: string }) {
   const fill = t === "area" || t === "pie";
   return <svg viewBox="0 0 20 18" className="h-4 w-5" fill="none" aria-hidden="true"><path d={CHART_GLYPH[t] || CHART_GLYPH.bar} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" fill={fill ? "currentColor" : "none"} fillOpacity={fill ? 0.18 : 0} /></svg>;
@@ -164,6 +165,7 @@ export default function ProjectHome() {
           <div className="flex shrink-0 flex-wrap gap-2 2xl:flex-nowrap">
             <Button variant="secondary" onClick={() => setAdd(true)} data-testid="button-add-docs"><Upload className="mr-1.5 h-4 w-4" />Add documents</Button>
             <Button variant="secondary" onClick={() => re.mutate()} disabled={re.isPending} data-testid="button-reanalyze"><RefreshCw className="mr-1.5 h-4 w-4" />Re-analyze</Button>
+            <PdfButton wsId={wsId} title={p.title || ws?.name || "Atlas BI report"} />
             <Link href={`~/new/${wsId}`}><Button data-testid="button-new-analysis"><Plus className="mr-1.5 h-4 w-4" />New analysis</Button></Link>
           </div>
         </div>

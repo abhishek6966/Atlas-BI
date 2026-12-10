@@ -17,7 +17,7 @@ interface Snapshot {
 const S: Snapshot = (window as any).__ATLAS__;
 const metrics = Object.fromEntries(S.metrics.map((m) => [m.id, m]));
 const models = Object.fromEntries(S.models.map((m) => [m.id, m]));
-const PALETTE = ["#2f4a74", "#3e8476", "#c68c2e", "#b9634a", "#7f7599", "#5e7c8c", "#758a5e", "#a46784", "#64748b", "#9a7b3c"];
+const PALETTE = ["#2563eb", "#0e9f6e", "#f59e0b", "#e11d48", "#7c3aed", "#0891b2", "#f97316", "#db2777", "#65a30d", "#6366f1", "#0ea5e9", "#c026d3"];
 const state: { filters: Record<string, string[]>; from: string; to: string } = { filters: {}, from: "", to: "" };
 const charts: any[] = [];
 
@@ -44,13 +44,16 @@ function render() {
   Chart.defaults.font.family = "Inter, system-ui, sans-serif";
   const grid = document.getElementById("grid")!;
   grid.innerHTML = "";
-  for (const w of S.dashboard.widgets) {
+  for (const w0 of S.dashboard.widgets) {
+    // 3.2.0 chart types fall back to the closest Chart.js chart in the offline export.
+    const FALLBACK: Partial<Record<Widget["type"], Widget["type"]>> = { funnel: "hbar", treemap: "hbar", map: "hbar", heatmap: "table", waterfall: "bar", combo: "bar" };
+    const w: Widget = FALLBACK[w0.type] ? { ...w0, type: FALLBACK[w0.type]!, series: w0.type === "heatmap" ? w0.series : undefined, limit: w0.type === "map" || w0.type === "treemap" ? 15 : w0.limit } : w0;
     const model = models[w.modelId];
     if (!model) continue;
     const rows = S.rows[w.modelId] || [];
     const card = el("section", { class: `card span-${w.span}` }, el("h3", {}, w.title));
     grid.append(card);
-    if (w.type === "kpi") {
+    if (w.type === "kpi" || w.type === "gauge") {
       const k = runKpi(rows, model, metrics, w.metrics[0], activeFilters(model, w), range());
       const d = k.delta;
       card.append(el("div", { class: "kpi" }, fmt(k.value, w.metrics[0], false)));
@@ -72,6 +75,19 @@ function render() {
     }
     const canvas = el("canvas") as HTMLCanvasElement;
     card.append(el("div", { class: "chartwrap" }, canvas));
+    if (w.type === "scatter" && w.metrics.length >= 2) {
+      const [mx, my, mz] = w.metrics;
+      const zs = mz ? res.rows.map((r) => Math.abs(Number(r[mz]) || 0)) : [];
+      const zmax = Math.max(1, ...zs);
+      charts.push(
+        new Chart(canvas, {
+          type: "bubble",
+          data: { datasets: [{ label: w.title, data: res.rows.map((r, i) => ({ x: r[mx], y: r[my], r: mz ? 3 + 12 * Math.sqrt(zs[i] / zmax) : 5, name: r[dims[0]] })), backgroundColor: PALETTE[0] + "aa" }] },
+          options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c: any) => `${c.raw.name}: ${fmt(c.raw.x, mx)}, ${fmt(c.raw.y, my)}` } } }, scales: { x: { ticks: { callback: (v: any) => fmt(v, mx, true) } }, y: { ticks: { callback: (v: any) => fmt(v, my, true) } } } },
+        }),
+      );
+      continue;
+    }
     let labels: string[];
     let datasets: any[];
     if (w.series) {
@@ -82,6 +98,7 @@ function render() {
       labels = res.rows.map((r) => r[dims[0]]);
       datasets = w.metrics.map((id, i) => ({ label: metrics[id]?.label, data: res.rows.map((r) => r[id]), borderColor: PALETTE[i], backgroundColor: w.type === "pie" ? PALETTE : w.type === "area" ? PALETTE[i] + "33" : PALETTE[i], fill: w.type === "area", tension: 0.3, pointRadius: 2 }));
     }
+    if (w0.type === "combo" && datasets[1]) datasets[1] = { ...datasets[1], type: "line", yAxisID: "y1", backgroundColor: PALETTE[2], borderColor: PALETTE[2] };
     const type = w.type === "hbar" || w.type === "stacked" ? "bar" : w.type === "area" ? "line" : w.type === "pie" ? "doughnut" : w.type;
     charts.push(
       new Chart(canvas, {
@@ -91,7 +108,7 @@ function render() {
           maintainAspectRatio: false,
           indexAxis: w.type === "hbar" ? "y" : "x",
           plugins: { legend: { display: w.type === "pie" || !!w.series || w.metrics.length > 1, position: "bottom" }, tooltip: { callbacks: { label: (c: any) => `${c.dataset.label || c.label}: ${fmt(c.raw, w.metrics[0])}` } } },
-          scales: type === "doughnut" ? {} : { x: { stacked: !!w.series, grid: { display: false } }, y: { stacked: !!w.series, ticks: { callback: (v: any) => (w.type === "hbar" ? labels[v] : fmt(v, w.metrics[0], true)) } } },
+          scales: type === "doughnut" || type === "radar" ? {} : { x: { stacked: !!w.series, grid: { display: false } }, y: { stacked: !!w.series, ticks: { callback: (v: any) => (w.type === "hbar" ? labels[v] : fmt(v, w.metrics[0], true)) } } },
           onClick: (_e: any, els: any[]) => {
             // Cross-filter: click a bar/slice to filter the whole dashboard.
             if (!els.length || !w.dimension || w.dimension === TIME_DIM) return;
@@ -105,6 +122,7 @@ function render() {
     );
     if (w.type === "hbar") charts[charts.length - 1].options.scales.y.ticks.callback = (_v: any, i: number) => String(labels[i]).slice(0, 22);
     if (w.type === "hbar") charts[charts.length - 1].options.scales.x.ticks = { callback: (v: any) => fmt(v, w.metrics[0], true) };
+    if (w0.type === "combo" && datasets[1]) charts[charts.length - 1].options.scales.y1 = { position: "right", grid: { display: false }, ticks: { callback: (v: any) => fmt(v, w.metrics[1], true) } };
     charts[charts.length - 1].update();
   }
 }
@@ -154,5 +172,20 @@ document.getElementById("theme")!.onclick = () => {
   document.documentElement.classList.toggle("dark");
   render();
 };
+// Printing / "Save as PDF": light theme, no animation, charts re-laid out at paper width.
+let wasDark = false;
+window.addEventListener("beforeprint", () => {
+  wasDark = document.documentElement.classList.contains("dark");
+  document.documentElement.classList.remove("dark");
+  Chart.defaults.animation = false;
+  render();
+  charts.forEach((c) => c.resize());
+});
+window.addEventListener("afterprint", () => {
+  if (wasDark) document.documentElement.classList.add("dark");
+  render();
+});
+const printBtn = document.getElementById("print");
+if (printBtn) printBtn.onclick = () => window.print();
 buildFilters();
 render();

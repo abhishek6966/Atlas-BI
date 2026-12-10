@@ -232,6 +232,7 @@ export function registerProjectRoutes(app: Express) {
         widgetId: w.id,
         title: w.title,
         type: w.type,
+        reason: w.reason,
         metrics: ms.map((x) => ({ label: x.label, definition: x.description, formula: describe(x) })),
         groupedBy: [w.dimension ? fieldLabel(m, w.dimension) + (w.dimension === TIME_DIM ? ` (${w.timeGrain || "month"})` : "") : "", w.series ? fieldLabel(m, w.series) : ""].filter(Boolean).join(" × ") || "—",
         model: m?.label,

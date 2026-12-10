@@ -6,15 +6,11 @@ import { Button } from "@/components/ui/button";
 import { useWs, wk } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { Dashboard } from "@shared/schema";
+import logoUrl from "@/assets/logo.png";
 
 export function Logo({ className = "h-6 w-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-label="Atlas BI" fill="none">
-      <rect x="1" y="1" width="30" height="30" rx="8" className="fill-primary" />
-      <path d="M9 23 L16 8 L23 23" className="stroke-primary-foreground" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M11.8 18h8.4" className="stroke-primary-foreground" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
-  );
+  // 128 px source, so it stays sharp at h-5/h-6 on 2x and 3x screens.
+  return <img src={logoUrl} alt="Atlas BI" width={128} height={128} draggable={false} className={cn("shrink-0 select-none object-contain", className)} />;
 }
 
 let darkPref: boolean | null = null;

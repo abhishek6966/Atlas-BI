@@ -2889,6 +2889,16 @@
         "span": 2
       },
       {
+        "type": "heatmap",
+        "title": "Scores: student × subject",
+        "metrics": [
+          "total_score"
+        ],
+        "dim": "student",
+        "series": "subject",
+        "span": 4
+      },
+      {
         "type": "table",
         "title": "Marksheet detail",
         "metrics": [

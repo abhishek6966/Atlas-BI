@@ -124,6 +124,8 @@ export function instantiateTemplate(workspaceId: string, key: string): { model: 
   return { model, metrics };
 }
 
+const RATE_COL = /%|percent|pct|\brate\b|ratio|margin %|score|rating|satisfaction|nps|probability|utili[sz]ation|\bshare\b/i;
+
 /** Build a custom model directly from a dataset's profiled columns. */
 export function modelFromDataset(workspaceId: string, ds: Dataset, label: string): { model: DataModel; metrics: Metric[] } {
   const used = new Set<string>();
@@ -155,6 +157,21 @@ export function modelFromDataset(workspaceId: string, ds: Dataset, label: string
     { id: newId("met"), workspaceId, modelId: model.id, name: "row_count", label: `${label} records`, type: "simple", agg: "count", format: "integer", description: "Number of rows.", additivity: "additive", version: 1 },
     ...fields
       .filter((f) => f.role === "measure")
+      .slice(0, 6)
+      .map((f, i) => {
+        // Rates, scores and percentages are averaged, never summed (a sum of margins is meaningless).
+        const col = ds.columns.find((c) => c.name === f.label) || ds.columns[i];
+        if (!RATE_COL.test(f.label)) return null;
+        const max = Math.max(...[col?.max, ...(col?.samples || [])].map((v) => Math.abs(Number(String(v ?? "").replace(/[%\s,]/g, "")))).filter((v) => isFinite(v)));
+        const isPct = /%|percent|pct|rate|ratio|margin|share|utili[sz]ation/i.test(f.label);
+        const fraction = isPct && isFinite(max) && max <= 1.5;
+        const text = String(col?.samples?.[0] ?? "");
+        const pctText = /%/.test(text);
+        return { id: newId("met"), workspaceId, modelId: model.id, name: `avg_${f.name}`, label: `Avg ${f.label}`, type: "simple" as const, agg: "avg" as const, field: f.name, format: (fraction || (pctText && isFinite(max) && max <= 1.5) ? "percent" : "number") as Metric["format"], description: `Average of ${f.label}.`, additivity: "non_additive" as const, version: 1 } as Metric;
+      })
+      .filter((m): m is Metric => !!m),
+    ...fields
+      .filter((f) => f.role === "measure" && !RATE_COL.test(f.label))
       .slice(0, 6)
       .map((f) => ({ id: newId("met"), workspaceId, modelId: model.id, name: `total_${f.name}`, label: `Total ${f.label.replace(/^([\w ]+)\.(.+)$/, "$2 ($1)")}`, type: "simple" as const, agg: "sum" as const, field: f.name, format: (f.type === "money" ? "currency" : f.type === "integer" ? "integer" : "number") as Metric["format"], description: `Sum of ${f.label}.`, additivity: "additive" as const, version: 1 })),
   ];

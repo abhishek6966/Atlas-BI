@@ -8,6 +8,7 @@ import { modelRows, suggestMapping } from "./etl";
 import { extractDocumentFields } from "./ingest";
 import { AiUnavailable, parseJsonLoose, runTask } from "./ai";
 import { searchChunks } from "./retrieve/bm25";
+import { designWidgets, profileModel } from "./present/chartSelect";
 import { safeSelect } from "./retrieve/safeQuery";
 
 function mask(v: string) {
@@ -272,6 +273,37 @@ export async function ask(ws: Workspace, q: string): Promise<AskAnswer> {
 
 // ---------- Dashboards ----------
 
+/** Widen the last chart of each row so rows fill the 4-column grid. */
+function packRow(ws: Widget[]): Widget[] {
+  let kpis = ws.filter((w) => w.type === "kpi" || w.type === "gauge");
+  // A gauge already shows its metric (and its target), so it takes the place
+  // of the matching KPI card when the headline row would overflow.
+  for (const g of kpis.filter((w) => w.type === "gauge")) {
+    for (const id of [g.targetMetric, g.metrics[0]]) {
+      if (kpis.length <= 4 || !id) continue;
+      const i = kpis.findIndex((w) => w.type === "kpi" && w.metrics[0] === id);
+      if (i >= 0) kpis = kpis.filter((_, j) => j !== i);
+    }
+  }
+  const rest = ws.filter((w) => !(w.type === "kpi" || w.type === "gauge"));
+  let cur = 0;
+  let prev: Widget | null = null;
+  for (const w of rest) {
+    if (cur + w.span > 4) {
+      if (prev) prev.span = (prev.span + (4 - cur)) as Widget["span"];
+      cur = 0;
+    }
+    cur += w.span;
+    prev = w;
+    if (cur === 4) {
+      cur = 0;
+      prev = null;
+    }
+  }
+  if (prev && cur > 0) prev.span = (prev.span + (4 - cur)) as Widget["span"];
+  return [...kpis, ...rest];
+}
+
 export function templateDashboard(ws: Workspace, model: DataModel, metrics: Metric[], name?: string): Dashboard {
   const ms = metrics.filter((m) => m.modelId === model.id);
   const dims = model.fields.filter((f) => f.role === "dimension" && f.type === "string");
@@ -283,6 +315,28 @@ export function templateDashboard(ws: Workspace, model: DataModel, metrics: Metr
   const primary = ms.find((m) => m.format === "currency") || ms[0];
   const widgets: Widget[] = [];
   for (const m of ms.slice(0, 4)) widgets.push({ id: newId("w"), type: "kpi", title: m.label, modelId: model.id, metrics: [m.id], span: 1 });
+  // Recommendation engine: profile every field and pick the visuals this data
+  // supports best (trend, share, ranking, map, funnel, scatter, heatmap ...).
+  if (rows.length && ms.length) {
+    const P = profileModel(model, rows, ms);
+    const picks = designWidgets(P, { max: 8, minScore: 0.4, existing: widgets });
+    const charts = picks.filter((w) => w.type !== "kpi" && w.type !== "gauge");
+    if (charts.length >= 2) {
+      widgets.push(...picks);
+      const detail = sortedDims.find((d) => card(d) >= 3);
+      if (detail && !picks.some((w) => w.type === "table")) widgets.push({ id: newId("w"), type: "table", title: `${detail.label} detail`, modelId: model.id, metrics: ms.slice(0, 4).map((m) => m.id), dimension: detail.name, limit: 25, span: 4, reason: "Detail rows behind the charts." });
+      return {
+        id: newId("dash"),
+        workspaceId: ws.id,
+        name: name || `${model.label} overview`,
+        description: `Auto-generated from the ${model.label} semantic model.`,
+        filters: sortedDims.filter((d) => card(d) >= 2 && card(d) <= 60).slice(0, 3).map((d) => ({ field: d.name, label: d.label })),
+        widgets: packRow(widgets),
+        updatedAt: new Date().toISOString(),
+        createdBy: "template",
+      };
+    }
+  }
   if (primary && model.timeField) widgets.push({ id: newId("w"), type: "area", title: `${primary.label} per month`, modelId: model.id, metrics: [primary.id], dimension: TIME_DIM, timeGrain: "month", span: 3 });
   if (primary && lowCard) widgets.push({ id: newId("w"), type: "pie", title: `${primary.label} by ${lowCard.label}`, modelId: model.id, metrics: [primary.id], dimension: lowCard.name, span: 1 });
   for (const d of midCard.slice(0, 2)) widgets.push({ id: newId("w"), type: "hbar", title: `Top ${d.label} by ${primary.label}`, modelId: model.id, metrics: [primary.id], dimension: d.name, limit: 10, span: 2 });

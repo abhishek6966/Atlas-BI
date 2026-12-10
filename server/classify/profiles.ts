@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { DomainDef, MetricTpl } from "../domains";
+import type { WidgetType } from "@shared/schema";
 
 export interface Cue {
   pattern: string;
@@ -64,7 +65,7 @@ export interface AnalysisSpec {
 }
 
 export interface VisualSpec {
-  type: "kpi" | "line" | "area" | "bar" | "hbar" | "stacked" | "pie" | "table";
+  type: WidgetType;
   title: string;
   metrics: string[];
   dim?: string;

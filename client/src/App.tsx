@@ -24,6 +24,7 @@ import DashboardView from "@/pages/DashboardView";
 import Ask from "@/pages/Ask";
 import AiProviders from "@/pages/AiProviders";
 import SettingsPage from "@/pages/Settings";
+import ReportView from "@/pages/Report";
 
 function ProjectRoutes() {
   return (
@@ -64,10 +65,25 @@ function ProjectScope() {
   );
 }
 
+/** The print-optimised report runs outside the app shell, inside its project's workspace. */
+function ReportScope() {
+  const { pid, dash } = useParams<{ pid: string; dash?: string }>();
+  const { data: workspaces = [], isLoading } = useQuery<Workspace[]>({ queryKey: ["/api/workspaces"] });
+  const ws = workspaces.find((w) => w.id === pid) || null;
+  if (isLoading) return <div className="p-8 text-sm text-muted-foreground">Loading report…</div>;
+  if (!ws) return <div className="p-8 text-sm text-muted-foreground" data-testid="text-missing">This project no longer exists.</div>;
+  return (
+    <WsContext.Provider value={{ ws, setWsId: () => {}, workspaces }}>
+      <ReportView key={`${ws.id}-${dash || ""}`} dashboardId={dash} />
+    </WsContext.Provider>
+  );
+}
+
 function Root() {
   return (
     <Router hook={useHashLocation}>
       <Switch>
+        <Route path="/report/:pid/:dash?" component={ReportScope} />
         <Route path="/p/:pid" nest component={ProjectScope} />
         <Route path="/new/:from?"><AppShell><NewProject /></AppShell></Route>
         <Route path="/"><AppShell><Home /></AppShell></Route>

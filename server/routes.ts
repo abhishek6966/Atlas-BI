@@ -17,6 +17,7 @@ import { seedDemo, newWorkspace } from "./seed";
 import { PROVIDERS, TASKS, autoAssign, detectProvider, getAssignments, monthUsage, pinAssignment, providerDef, sanitizeKey, testKey } from "./ai";
 import { encryptSecret, decryptSecret, keyHint } from "./crypto";
 import { ask, generateDashboard, insights, mapWithAi, templateDashboard } from "./aiTasks";
+import { chartSuggestions } from "./present/chartSelect";
 import { buildDashboardHtml } from "./exportHtml";
 import { registerProjectRoutes } from "./projectRoutes";
 
@@ -285,6 +286,35 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const m = get<DataModel>("model", spec.modelId, req.ws.id);
     if (!m) throw notFound("Model");
     res.json(runQuery(modelRows(m.id), m, metricMap(req.ws.id), spec));
+  }));
+  // Chart recommendation for the widget editor: ranked types for the chosen fields.
+  app.post("/api/ws/:wsId/chart-suggest", h((req, res) => {
+    const w = req.body?.widget;
+    const m = w && get<DataModel>("model", String(w.modelId), req.ws.id);
+    if (!m) throw notFound("Model");
+    const metrics = list<Metric>("metric", req.ws.id).filter((x) => x.modelId === m.id);
+    const widget = { ...w, metrics: (Array.isArray(w.metrics) ? w.metrics : []).filter((id: string) => metrics.some((x) => x.id === id)) };
+    if (!widget.metrics.length) return res.json({ suggestions: [], current: {} });
+    res.json(chartSuggestions(m, modelRows(m.id), metrics, widget));
+  }));
+  // Many widget queries in one request (the PDF report renders every chart at once
+  // and would otherwise trip the per-minute API limit). Same engine as /query and /kpi.
+  app.post("/api/ws/:wsId/batch", h((req, res) => {
+    const items: { kind: "query" | "kpi"; body: any }[] = Array.isArray(req.body?.items) ? req.body.items.slice(0, 400) : [];
+    const metricsById = metricMap(req.ws.id);
+    const rowsCache = new Map<string, any[]>();
+    res.json(items.map((it) => {
+      try {
+        const b = it?.body || {};
+        const m = get<DataModel>("model", String(b.modelId), req.ws.id);
+        if (!m) return { error: "Model not found" };
+        if (!rowsCache.has(m.id)) rowsCache.set(m.id, modelRows(m.id));
+        const rows = rowsCache.get(m.id)!;
+        return { data: it.kind === "kpi" ? runKpi(rows, m, metricsById, b.metricId, b.filters, b.dateRange) : runQuery(rows, m, metricsById, b) };
+      } catch (e: any) {
+        return { error: String(e?.message || e) };
+      }
+    }));
   }));
   app.post("/api/ws/:wsId/kpi", h((req, res) => {
     const m = get<DataModel>("model", req.body.modelId, req.ws.id);

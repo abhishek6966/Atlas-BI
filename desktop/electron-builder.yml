@@ -2,6 +2,7 @@ appId: com.atlasbi.desktop
 productName: Atlas BI
 directories:
   output: desktop/dist
+  buildResources: desktop/icons
 # Unpacked on purpose. The Express server is spawned with ELECTRON_RUN_AS_NODE,
 # and that process cannot read files inside an asar archive.
 asar: false
@@ -13,22 +14,30 @@ files:
   - package.json
   - node_modules/**
   - desktop/main.cjs
+  - desktop/preload.cjs
+  - desktop/icons/**
   - "!node_modules/electron/**"
   - "!node_modules/electron-builder/**"
   - "!node_modules/.cache/**"
   - "!**/*.map"
 win:
+  icon: desktop/icons/icon.ico
   target:
     - nsis
     - portable
-  signAndEditExecutable: false
+  signAndEditExecutable: true
 nsis:
+  installerIcon: desktop/icons/icon.ico
+  uninstallerIcon: desktop/icons/icon.ico
+  installerHeaderIcon: desktop/icons/icon.ico
   artifactName: AtlasBI-Setup-${version}.exe
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true
 portable:
   artifactName: AtlasBI-portable.exe
+linux:
+  icon: desktop/icons/icon.png
 # Both folders are optional. Without them the app still runs, just without OCR / PDF tools.
 extraResources:
   - from: desktop/vendor/tesseract

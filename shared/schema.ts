@@ -326,7 +326,30 @@ export interface QueryResult {
   truncated: boolean;
 }
 
-export type WidgetType = "kpi" | "line" | "area" | "bar" | "hbar" | "stacked" | "pie" | "table";
+export type WidgetType =
+  | "kpi"
+  | "line"
+  | "area"
+  | "bar"
+  | "hbar"
+  | "stacked"
+  | "pie"
+  | "table"
+  // 3.2.0 additions. Older saved dashboards only use the types above and keep rendering unchanged.
+  | "scatter"
+  | "heatmap"
+  | "funnel"
+  | "treemap"
+  | "gauge"
+  | "waterfall"
+  | "map"
+  | "combo"
+  | "radar";
+
+export const WIDGET_TYPES: WidgetType[] = ["kpi", "line", "area", "bar", "hbar", "stacked", "pie", "table", "scatter", "heatmap", "funnel", "treemap", "gauge", "waterfall", "map", "combo", "radar"];
+
+/** Colour presets; every preset is defined for light and dark mode. */
+export type PaletteName = "vibrant" | "classic" | "pastel" | "colorblind";
 
 export interface Widget {
   id: string;
@@ -340,6 +363,26 @@ export interface Widget {
   limit?: number;
   span: 1 | 2 | 3 | 4; // grid columns out of 4
   filters?: Filter[];
+  /** One line on why the recommendation engine (or a category profile) picked this chart. */
+  reason?: string;
+  /** line / area: draw a least-squares trend line. */
+  showTrend?: boolean;
+  /** line / area: draw a dashed forecast with a shaded 95% band. */
+  showForecast?: boolean;
+  /** funnel: stage order, top to bottom. Missing → order by value. */
+  order?: string[];
+  /** gauge: fixed target value (same unit as the metric). */
+  target?: number;
+  /** gauge: top of the scale when the metric isn't a 0–1 rate (e.g. 100 for a 0–100 score). */
+  max?: number;
+  /** gauge: metric id whose value is the target (e.g. budget). */
+  targetMetric?: string;
+  /** waterfall: contribution (parts build to a total), variance (metric 2 → metric 1 by category) or change (previous → latest period by series). */
+  mode?: "contribution" | "variance" | "change";
+  /** map: which bundled map to draw; detected from the values when missing. */
+  geo?: "world" | "us";
+  /** Colour preset for this widget; falls back to the dashboard's, then "vibrant". */
+  palette?: PaletteName;
 }
 
 export interface DashboardFilter {
@@ -362,6 +405,8 @@ export interface Dashboard {
   area?: string;
   order?: number;
   edited?: boolean;
+  /** Colour preset for every chart on this dashboard (default "vibrant"). */
+  palette?: PaletteName;
 }
 
 // ---------- AI Provider Hub ----------

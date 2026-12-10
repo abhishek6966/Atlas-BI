@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.2.0 (charts)
+
+- Nine new chart types: scatter/bubble, heatmap, funnel, treemap, gauge, waterfall (contribution, budget-vs-actual variance, period change), map (offline world countries and US states), bar + line combo, and radar. Line and area charts can show a trend line and a 3-period forecast with a 95% band.
+- A chart-recommendation engine (`shared/chartSelect.ts`) profiles each field (time, measure, currency/percent, category size, places, ordered stages, hierarchy, target/budget, IDs), scores how well each chart fits and what it shows, and picks a varied set without adding charts just for variety. Category boards keep their preferred visuals and get up to three extra charts; unknown data gets a fully designed board. Every chart records a one-line "why this chart" reason, shown as a tooltip on the title and in the evidence table.
+- Widget editor: every type is available, with the fields each one needs (X/Y/size, rows × columns, stage order, target value or metric, waterfall mode, map field, trend/forecast toggles, combo line metric). Switching type carries settings across, an inline hint explains when the data cannot support a type, and a "Suggested" row lists what the engine recommends.
+- More vibrant colours: 12 chart colours for light and dark themes, sequential and diverging scales (green good, red bad), and palette presets (Vibrant, Classic, Pastel, Colour-blind safe) per dashboard or per widget.
+- PDF report: "Download PDF report" on every project and "Download PDF" on every dashboard, next to Export HTML. A print-optimised report (A4 or Letter) with a cover page, executive summary, KPI cards, every dashboard and chart as vector graphics with its "why this chart" note and legend, findings with how each was calculated, and an appendix (data quality, sources, data models, method). Page numbers, running header and footer, no chart split across pages, colours kept. In a browser it opens the print dialog ("Save as PDF"); the desktop app saves the PDF directly (printToPDF with a save dialog). `script/render-report.ts` renders and checks a report headlessly.
+- Exported HTML dashboards print cleanly: a "Save as PDF" button, light colours, two-column layout, no split cards, full tables.
+- New logo: in the app header, favicon and Apple touch icon, the Windows app, installer and uninstaller icons, the README and the hero images.
+- Rate, percent and score columns in unknown tables are averaged instead of summed.
+- Saved dashboards keep working unchanged; the exported HTML shows the new types as their nearest classic chart.
+
 ## 3.1.0 (build and packaging fixes)
 
 - Release workflow: the Docker image builds on Debian bookworm (`libheif-plugin-libde265` does not exist there; `libheif1` already decodes HEIC). The Windows job logs each step, keeps going if one target fails, uploads the build log, and no longer needs a repository permission change.

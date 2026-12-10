@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { ArrowLeft, Download, Share2, Pencil, Check, Plus, Trash2, ChevronUp, ChevronDown, Sparkles, X, Copy, Filter as FilterIcon } from "lucide-react";
-import type { Dashboard, DataModel, Filter, Finding, Metric, Widget, WidgetType } from "@shared/schema";
+import { ArrowLeft, Download, Share2, Pencil, Check, Plus, Trash2, ChevronUp, ChevronDown, Sparkles, X, Copy, Filter as FilterIcon, Info } from "lucide-react";
+import { WIDGET_TYPES, type Dashboard, type DataModel, type Filter, type Finding, type Metric, type PaletteName, type Widget, type WidgetType } from "@shared/schema";
+import { TYPE_LABEL, switchType } from "@shared/chartSelect";
+import { PALETTE_LABEL } from "@/lib/palette";
 import { FindingsTable, Sources, SEV_ORDER } from "@/components/Evidence";
 import { PageHeader } from "@/components/Shell";
 import { WidgetView } from "@/components/WidgetView";
+import { PdfButton } from "@/components/PdfButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +21,8 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
 const ALL = "__all";
-const TYPES: [WidgetType, string][] = [["kpi", "KPI card"], ["line", "Line"], ["area", "Area"], ["bar", "Bar"], ["hbar", "Horizontal bar"], ["stacked", "Stacked bar"], ["pie", "Donut"], ["table", "Table"]];
+const TYPES: [WidgetType, string][] = WIDGET_TYPES.map((t) => [t, TYPE_LABEL[t]]);
+const NONE = "__none";
 const SPAN: Record<number, string> = { 1: "md:col-span-1", 2: "md:col-span-2", 3: "md:col-span-2 xl:col-span-3", 4: "md:col-span-2 xl:col-span-4" };
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -109,11 +113,16 @@ export default function DashboardView() {
       {d.area && <div className="eyebrow mb-1">{d.area}</div>}
       <PageHeader title={d.name} desc={d.description}
         actions={editing ? (<>
+          <Select value={draft.palette || "vibrant"} onValueChange={(v: any) => setDraft({ ...draft, palette: v })}>
+            <SelectTrigger className="h-9 w-[170px]" aria-label="Chart colours" data-testid="select-dashboard-palette"><SelectValue /></SelectTrigger>
+            <SelectContent>{(Object.keys(PALETTE_LABEL) as PaletteName[]).map((p) => <SelectItem key={p} value={p}>Colours: {PALETTE_LABEL[p]}</SelectItem>)}</SelectContent>
+          </Select>
           <Button variant="ghost" onClick={() => { setDraft(JSON.parse(JSON.stringify(dash))); setEditing(false); }}>Cancel</Button>
           <Button onClick={() => save.mutate(draft)} disabled={save.isPending} data-testid="button-save-dashboard"><Check className="mr-1 h-4 w-4" />Save</Button>
         </>) : (<>
           <Button variant="secondary" onClick={() => ins.mutate()} disabled={ins.isPending} data-testid="button-insights"><Sparkles className="mr-1 h-4 w-4" />{ins.isPending ? "Analyzing…" : "Insights"}</Button>
           <a href={apiUrl(`/api/ws/${wsId}/dashboards/${id}/export`)} target="_blank" rel="noopener noreferrer"><Button variant="secondary" data-testid="button-export"><Download className="mr-1 h-4 w-4" />Export HTML</Button></a>
+          <PdfButton wsId={wsId} dashboardId={id} title={d.name} label="Download PDF" />
           <Button variant="secondary" onClick={() => share.mutate(!!dash.shareToken)} disabled={share.isPending} data-testid="button-share"><Share2 className="mr-1 h-4 w-4" />{dash.shareToken ? "Revoke link" : "Share link"}</Button>
           <Button onClick={() => setEditing(true)} data-testid="button-edit-dashboard"><Pencil className="mr-1 h-4 w-4" />Edit</Button>
         </>)} />
@@ -172,7 +181,7 @@ export default function DashboardView() {
           return (
             <section key={w.id} className={cn("surface flex min-w-0 flex-col p-4", SPAN[w.span] || "", editing && "ring-1 ring-dashed ring-primary/30")} data-testid={`widget-${w.id}`}>
               <div className="mb-2 flex items-start justify-between gap-2">
-                <div className="min-w-0 text-[13px] font-medium"><span className={cn("block truncate", w.type === "kpi" ? "text-muted-foreground" : "text-foreground")}>{w.title}</span></div>
+                <div className="min-w-0 text-[13px] font-medium"><span className={cn("block truncate", w.type === "kpi" ? "text-muted-foreground" : "text-foreground")} title={w.reason ? `${w.title}\nWhy this chart: ${w.reason}` : w.title}>{w.title}</span></div>
                 {editing && (
                   <div className="flex shrink-0">
                     <Button size="icon" variant="ghost" className="h-7 w-7" aria-label="Move up" onClick={() => move(i, -1)}><ChevronUp className="h-4 w-4" /></Button>
@@ -182,7 +191,7 @@ export default function DashboardView() {
                   </div>
                 )}
               </div>
-              <div className="min-h-0 flex-1"><WidgetView w={w} ctx={ctx} model={model} metrics={metrics} /></div>
+              <div className="min-h-0 flex-1"><WidgetView w={w} ctx={ctx} model={model} metrics={metrics} palette={d.palette} /></div>
             </section>
           );
         })}
@@ -202,44 +211,128 @@ export default function DashboardView() {
   );
 }
 
+function MetricSelect({ label, value, options, onChange, optional, testId }: { label: string; value?: string; options: Metric[]; onChange: (v?: string) => void; optional?: string; testId?: string }) {
+  return (
+    <div><Label className="mb-1 block text-xs">{label}</Label>
+      <Select value={value || NONE} onValueChange={(v) => onChange(v === NONE ? undefined : v)}>
+        <SelectTrigger data-testid={testId}><SelectValue placeholder="Pick a metric" /></SelectTrigger>
+        <SelectContent>{optional && <SelectItem value={NONE}>{optional}</SelectItem>}{options.map((m) => <SelectItem key={m.id} value={m.id}>{m.label}</SelectItem>)}</SelectContent>
+      </Select>
+    </div>
+  );
+}
+
 function WidgetDialog({ w, models, metrics, onClose, onSave }: { w: Widget | null; models: DataModel[]; metrics: Metric[]; onClose: () => void; onSave: (w: Widget) => void }) {
+  const { wsId } = useWs();
   const [x, setX] = useState<Widget | null>(w);
   useEffect(() => setX(w), [w]);
+  const probe = x && x.metrics.length ? { modelId: x.modelId, type: x.type, metrics: x.metrics, dimension: x.dimension, series: x.series, timeGrain: x.timeGrain, mode: x.mode, target: x.target, targetMetric: x.targetMetric, max: x.max, order: x.order } : null;
+  const { data: advice } = useQuery<{ suggestions: { type: WidgetType; score: number; reason: string }[]; current: { score?: number; reason?: string; problem?: string } }>({
+    queryKey: ["chart-suggest", wsId, JSON.stringify(probe)],
+    queryFn: () => api("POST", `/api/ws/${wsId}/chart-suggest`, { widget: probe }),
+    enabled: !!probe && !!wsId,
+    staleTime: 60_000,
+  });
   if (!x) return null;
   const model = models.find((m) => m.id === x.modelId);
   const ms = metrics.filter((m) => m.modelId === x.modelId);
   const dims = model?.fields.filter((f) => f.role === "dimension" || f.role === "attribute" || f.type === "string") || [];
-  const single = x.type === "kpi" || x.type === "pie" || x.type === "stacked";
+  const t = x.type;
+  const single = ["kpi", "pie", "stacked", "heatmap", "funnel", "treemap", "map", "gauge"].includes(t) || (t === "waterfall" && x.mode !== "variance");
+  const custom = t === "scatter" || t === "combo" || (t === "waterfall" && x.mode === "variance");
+  const change = (type: WidgetType) => setX(switchType(x, type, model, metrics));
+  const dimLabel: Partial<Record<WidgetType, string>> = { heatmap: "Rows", funnel: "Stage field", map: "Country or US-state field", scatter: "One point per", waterfall: x.mode === "change" ? "Period" : "Category", treemap: "Category", pie: "Category" };
+  const timeOk = !["scatter", "funnel", "map", "treemap", "radar"].includes(t) && !(t === "waterfall" && x.mode !== "change");
+  const setMetricAt = (i: number, v?: string) => { const m = [...x.metrics]; if (v) m[i] = v; else m.splice(i, 1); setX({ ...x, metrics: m.filter(Boolean) }); };
+  const suggestions = (advice?.suggestions || []).filter((s) => s.type !== t).slice(0, 4);
   return (
     <Dialog open={!!w} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
         <DialogHeader><DialogTitle>{w && models.length ? "Widget" : ""}</DialogTitle></DialogHeader>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2"><Label className="mb-1 block text-xs">Title</Label><Input value={x.title} onChange={(e) => setX({ ...x, title: e.target.value })} data-testid="input-widget-title" /></div>
-          <div><Label className="mb-1 block text-xs">Type</Label><Select value={x.type} onValueChange={(v: any) => setX({ ...x, type: v, span: v === "kpi" ? 1 : x.span, metrics: v === "kpi" || v === "pie" ? x.metrics.slice(0, 1) : x.metrics, dimension: v === "kpi" ? undefined : x.dimension || (v === "line" || v === "area" ? "__time" : dims[0]?.name) })}><SelectTrigger data-testid="select-widget-type"><SelectValue /></SelectTrigger><SelectContent>{TYPES.map(([t, l]) => <SelectItem key={t} value={t}>{l}</SelectItem>)}</SelectContent></Select></div>
+          <div><Label className="mb-1 block text-xs">Type</Label><Select value={x.type} onValueChange={(v: any) => change(v)}><SelectTrigger data-testid="select-widget-type"><SelectValue /></SelectTrigger><SelectContent>{TYPES.map(([tt, l]) => <SelectItem key={tt} value={tt}>{l}</SelectItem>)}</SelectContent></Select></div>
           <div><Label className="mb-1 block text-xs">Width</Label><Select value={String(x.span)} onValueChange={(v) => setX({ ...x, span: Number(v) as any })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{[1, 2, 3, 4].map((n) => <SelectItem key={n} value={String(n)}>{n} of 4 columns</SelectItem>)}</SelectContent></Select></div>
-          <div className="sm:col-span-2"><Label className="mb-1 block text-xs">Model</Label><Select value={x.modelId} onValueChange={(v) => setX({ ...x, modelId: v, metrics: [], dimension: x.type === "kpi" ? undefined : x.dimension === "__time" ? "__time" : undefined, series: undefined })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{models.map((m) => <SelectItem key={m.id} value={m.id}>{m.label}</SelectItem>)}</SelectContent></Select></div>
-          <div className="sm:col-span-2">
-            <Label className="mb-1 block text-xs">Metric{single ? "" : "s"}</Label>
-            <div className="grid gap-1.5 rounded-md border p-2 sm:grid-cols-2">
-              {ms.map((m) => (
-                <label key={m.id} className="flex items-center gap-2 text-sm">
-                  <Checkbox checked={x.metrics.includes(m.id)} onCheckedChange={(v) => setX({ ...x, metrics: v ? (single ? [m.id] : [...x.metrics, m.id]) : x.metrics.filter((id) => id !== m.id) })} data-testid={`check-metric-${m.name}`} />{m.label}
-                </label>
-              ))}
+          {(suggestions.length > 0 || advice?.current?.problem) && (
+            <div className="sm:col-span-2 space-y-1.5 rounded-md border border-dashed bg-muted/30 p-2 text-xs" data-testid="widget-suggest">
+              {advice?.current?.problem && <div className="flex items-start gap-1.5 text-amber-700 dark:text-amber-400"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span>This data can't be drawn as a {TYPE_LABEL[t].toLowerCase()}: {advice.current.problem}</span></div>}
+              {suggestions.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5"><span className="text-muted-foreground">Suggested:</span>
+                  {suggestions.map((s) => <button key={s.type} type="button" title={s.reason} onClick={() => change(s.type)} className="rounded-full border bg-card px-2 py-0.5 font-medium hover:border-primary/50 hover:text-primary" data-testid={`suggest-${s.type}`}>{TYPE_LABEL[s.type]}</button>)}
+                </div>
+              )}
             </div>
-          </div>
-          {x.type !== "kpi" && (<>
-            <div><Label className="mb-1 block text-xs">Group by</Label><Select value={x.dimension || ""} onValueChange={(v) => setX({ ...x, dimension: v })}><SelectTrigger data-testid="select-widget-dim"><SelectValue placeholder="Dimension" /></SelectTrigger><SelectContent>{model?.timeField && <SelectItem value="__time">Time ({model.fields.find((f) => f.name === model.timeField)?.label})</SelectItem>}{dims.map((f) => <SelectItem key={f.name} value={f.name}>{f.label}</SelectItem>)}</SelectContent></Select></div>
-            {x.dimension === "__time" ? (
+          )}
+          <div className="sm:col-span-2"><Label className="mb-1 block text-xs">Model</Label><Select value={x.modelId} onValueChange={(v) => setX({ ...x, modelId: v, metrics: [], targetMetric: undefined, dimension: x.type === "kpi" || x.type === "gauge" ? undefined : x.dimension === "__time" ? "__time" : undefined, series: undefined })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{models.map((m) => <SelectItem key={m.id} value={m.id}>{m.label}</SelectItem>)}</SelectContent></Select></div>
+          {t === "scatter" && (<>
+            <MetricSelect label="X measure" value={x.metrics[0]} options={ms} onChange={(v) => setMetricAt(0, v)} testId="select-scatter-x" />
+            <MetricSelect label="Y measure" value={x.metrics[1]} options={ms.filter((m) => m.id !== x.metrics[0])} onChange={(v) => setX({ ...x, metrics: [x.metrics[0], v, x.metrics[2]].filter(Boolean) as string[] })} testId="select-scatter-y" />
+            <MetricSelect label="Bubble size (optional)" value={x.metrics[2]} options={ms.filter((m) => !x.metrics.slice(0, 2).includes(m.id))} optional="Same size" onChange={(v) => setX({ ...x, metrics: [x.metrics[0], x.metrics[1], v].filter(Boolean) as string[] })} />
+          </>)}
+          {t === "combo" && (<>
+            <MetricSelect label="Bar metric" value={x.metrics[0]} options={ms} onChange={(v) => setX({ ...x, metrics: [v, x.metrics[1]].filter(Boolean) as string[] })} testId="select-combo-bar" />
+            <MetricSelect label="Line metric (right axis)" value={x.metrics[1]} options={ms.filter((m) => m.id !== x.metrics[0])} optional="Growth % vs previous" onChange={(v) => setX({ ...x, metrics: [x.metrics[0], v].filter(Boolean) as string[] })} testId="select-combo-line" />
+          </>)}
+          {t === "waterfall" && (
+            <div className="sm:col-span-2"><Label className="mb-1 block text-xs">Waterfall shows</Label>
+              <Select value={x.mode || "contribution"} onValueChange={(v: any) => setX(v === "change" ? { ...x, mode: v, dimension: "__time", series: x.series || dims[0]?.name, metrics: x.metrics.slice(0, 1) } : v === "variance" ? { ...x, mode: v, dimension: x.dimension === "__time" ? dims[0]?.name : x.dimension, series: undefined } : { ...x, mode: v, dimension: x.dimension === "__time" ? dims[0]?.name : x.dimension, series: undefined, metrics: x.metrics.slice(0, 1) })}>
+                <SelectTrigger data-testid="select-waterfall-mode"><SelectValue /></SelectTrigger>
+                <SelectContent><SelectItem value="contribution">How each category builds the total</SelectItem><SelectItem value="variance">Actual vs budget / plan, by category</SelectItem><SelectItem value="change">What changed since the previous period</SelectItem></SelectContent>
+              </Select>
+            </div>
+          )}
+          {t === "waterfall" && x.mode === "variance" && (<>
+            <MetricSelect label="Actual" value={x.metrics[0]} options={ms} onChange={(v) => setX({ ...x, metrics: [v, x.metrics[1]].filter(Boolean) as string[] })} />
+            <MetricSelect label="Budget / plan" value={x.metrics[1]} options={ms.filter((m) => m.id !== x.metrics[0])} onChange={(v) => setX({ ...x, metrics: [x.metrics[0], v].filter(Boolean) as string[] })} />
+          </>)}
+          {!custom && (
+            <div className="sm:col-span-2">
+              <Label className="mb-1 block text-xs">Metric{single ? "" : "s"}</Label>
+              <div className="grid gap-1.5 rounded-md border p-2 sm:grid-cols-2">
+                {ms.map((m) => (
+                  <label key={m.id} className="flex items-center gap-2 text-sm">
+                    <Checkbox checked={x.metrics.includes(m.id)} onCheckedChange={(v) => setX({ ...x, metrics: v ? (single ? [m.id] : [...x.metrics, m.id]) : x.metrics.filter((id) => id !== m.id) })} data-testid={`check-metric-${m.name}`} />{m.label}
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+          {t === "gauge" && (<>
+            <div><Label className="mb-1 block text-xs">Target value</Label><Input type="number" value={x.target ?? ""} placeholder={x.targetMetric ? "Using target metric" : "e.g. 0.9 or 50000"} onChange={(e) => setX({ ...x, target: e.target.value === "" ? undefined : Number(e.target.value) })} data-testid="input-gauge-target" /></div>
+            <MetricSelect label="…or target metric" value={x.targetMetric} options={ms.filter((m) => m.id !== x.metrics[0])} optional="None" onChange={(v) => setX({ ...x, targetMetric: v })} testId="select-gauge-target" />
+            <div><Label className="mb-1 block text-xs">Scale maximum (optional)</Label><Input type="number" value={x.max ?? ""} placeholder="Automatic" onChange={(e) => setX({ ...x, max: e.target.value === "" ? undefined : Number(e.target.value) })} /></div>
+          </>)}
+          {x.type !== "kpi" && x.type !== "gauge" && (<>
+            <div><Label className="mb-1 block text-xs">{dimLabel[t] || "Group by"}</Label><Select value={x.dimension || ""} onValueChange={(v) => setX({ ...x, dimension: v })}><SelectTrigger data-testid="select-widget-dim"><SelectValue placeholder="Dimension" /></SelectTrigger><SelectContent>{model?.timeField && timeOk && <SelectItem value="__time">Time ({model.fields.find((f) => f.name === model.timeField)?.label})</SelectItem>}{dims.map((f) => <SelectItem key={f.name} value={f.name}>{f.label}</SelectItem>)}</SelectContent></Select></div>
+            {x.dimension === "__time" || x.series === "__time" ? (
               <div><Label className="mb-1 block text-xs">Time grain</Label><Select value={x.timeGrain || "month"} onValueChange={(v: any) => setX({ ...x, timeGrain: v })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{["day", "week", "month", "quarter", "year"].map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent></Select></div>
             ) : (
-              <div><Label className="mb-1 block text-xs">Top N</Label><Input type="number" min={1} max={100} value={x.limit || ""} placeholder="12" onChange={(e) => setX({ ...x, limit: Number(e.target.value) || undefined })} /></div>
+              <div><Label className="mb-1 block text-xs">Top N</Label><Input type="number" min={1} max={500} value={x.limit || ""} placeholder={t === "scatter" ? "300" : t === "treemap" ? "40" : "12"} onChange={(e) => setX({ ...x, limit: Number(e.target.value) || undefined })} /></div>
             )}
-            {x.type === "stacked" && <div className="sm:col-span-2"><Label className="mb-1 block text-xs">Stack by</Label><Select value={x.series || ""} onValueChange={(v) => setX({ ...x, series: v })}><SelectTrigger><SelectValue placeholder="Second dimension" /></SelectTrigger><SelectContent>{dims.filter((f) => f.name !== x.dimension).map((f) => <SelectItem key={f.name} value={f.name}>{f.label}</SelectItem>)}</SelectContent></Select></div>}
+            {(t === "stacked" || t === "heatmap" || t === "treemap" || (t === "waterfall" && x.mode === "change")) && (
+              <div className="sm:col-span-2"><Label className="mb-1 block text-xs">{t === "heatmap" ? "Columns" : t === "treemap" ? "Group into (optional parent)" : t === "waterfall" ? "Explained by" : "Stack by"}</Label>
+                <Select value={x.series || NONE} onValueChange={(v) => setX({ ...x, series: v === NONE ? undefined : v })}><SelectTrigger data-testid="select-widget-series"><SelectValue placeholder="Second dimension" /></SelectTrigger>
+                  <SelectContent>{t === "treemap" && <SelectItem value={NONE}>No grouping</SelectItem>}{t === "heatmap" && model?.timeField && x.dimension !== "__time" && <SelectItem value="__time">Time</SelectItem>}{dims.filter((f) => f.name !== x.dimension).map((f) => <SelectItem key={f.name} value={f.name}>{f.label}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+            )}
+            {t === "funnel" && <div className="sm:col-span-2"><Label className="mb-1 block text-xs">Stage order, top to bottom (optional)</Label><Input value={(x.order || []).join(", ")} placeholder="Largest first, e.g. Lead, Qualified, Proposal, Won" onChange={(e) => setX({ ...x, order: e.target.value.split(",").map((v) => v.trim()).filter(Boolean) })} data-testid="input-funnel-order" /></div>}
+            {(t === "line" || t === "area") && x.dimension === "__time" && (
+              <div className="flex flex-wrap items-center gap-4 sm:col-span-2 text-sm">
+                <label className="flex items-center gap-2"><Checkbox checked={!!x.showTrend} onCheckedChange={(v) => setX({ ...x, showTrend: !!v })} data-testid="check-trend" />Show trend line</label>
+                <label className="flex items-center gap-2"><Checkbox checked={!!x.showForecast} onCheckedChange={(v) => setX({ ...x, showForecast: !!v })} data-testid="check-forecast" />Show forecast (95% range)</label>
+              </div>
+            )}
           </>)}
+          {x.type !== "kpi" && x.type !== "table" && (
+            <div className="sm:col-span-2"><Label className="mb-1 block text-xs">Colours</Label>
+              <Select value={x.palette || NONE} onValueChange={(v: any) => setX({ ...x, palette: v === NONE ? undefined : v })}><SelectTrigger data-testid="select-widget-palette"><SelectValue /></SelectTrigger>
+                <SelectContent><SelectItem value={NONE}>Same as dashboard</SelectItem>{(Object.keys(PALETTE_LABEL) as PaletteName[]).map((p) => <SelectItem key={p} value={p}>{PALETTE_LABEL[p]}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+          )}
         </div>
-        <DialogFooter><Button variant="ghost" onClick={onClose}>Cancel</Button><Button disabled={!x.metrics.length || (x.type !== "kpi" && !x.dimension)} onClick={() => onSave(x)} data-testid="button-save-widget">Apply</Button></DialogFooter>
+        <DialogFooter><Button variant="ghost" onClick={onClose}>Cancel</Button><Button disabled={!x.metrics.length || (x.type !== "kpi" && x.type !== "gauge" && !x.dimension)} onClick={() => onSave({ ...x, reason: x.reason && w && x.type === w.type ? x.reason : undefined })} data-testid="button-save-widget">Apply</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   );
@@ -268,7 +361,7 @@ function DashboardEvidence({ wsId, findings, evidence, modelIds, models, isExec 
             <tbody>{evidence.map((e, i) => (
               <tr key={e.widgetId} className="border-b align-top last:border-0">
                 <td className="px-3 py-2.5 text-xs text-muted-foreground tabular">{i + 1}</td>
-                <td className="px-3 py-2.5"><div className="font-medium">{e.title}</div><div className="text-xs capitalize text-muted-foreground">{e.type === "kpi" ? "KPI" : e.type === "hbar" ? "bar" : e.type} · {e.model}</div></td>
+                <td className="px-3 py-2.5"><div className="font-medium">{e.title}</div><div className="text-xs capitalize text-muted-foreground">{e.type === "kpi" ? "KPI" : e.type === "hbar" ? "bar" : e.type} · {e.model}</div>{e.reason && <div className="mt-0.5 max-w-[280px] text-xs text-muted-foreground">Why this chart: {e.reason}</div>}</td>
                 <td className="px-3 py-2.5 text-xs">{e.metrics.map((m: any) => <div key={m.label} className="mb-1 last:mb-0"><span className="font-medium">{m.label}</span> <span className="font-mono text-[11px] text-muted-foreground">= {m.formula}</span><div className="text-muted-foreground">{m.definition}</div></div>)}</td>
                 <td className="px-3 py-2.5 text-xs text-muted-foreground">{e.groupedBy}</td>
                 <td className="px-3 py-2.5 text-right tabular">{e.rows.toLocaleString("en-US")}</td>
