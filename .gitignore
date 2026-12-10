@@ -20,3 +20,4 @@ desktop/dist/
 coverage/
 *.exe
 test-results/
+desktop/vendor/

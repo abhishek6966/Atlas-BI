@@ -203,7 +203,8 @@ export function detectFormat(filePath: string, fileName: string): FileFormat {
       return "image";
     if (buf.length >= 12 && buf.subarray(4, 8).toString("latin1") === "ftyp") {
       const brand = buf.subarray(8, 16).toString("latin1");
-      if (/heic|heif|mif1|avif/i.test(brand)) return "image";
+      if (/heic|heix|hevc|hevx|heif|mif1|msf1|avif|avis/i.test(brand))
+        return "image";
     }
     if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe)
       return ext === "csv" ? "csv" : "text";

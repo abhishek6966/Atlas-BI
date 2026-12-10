@@ -6,6 +6,8 @@ directories:
 # and that process cannot read files inside an asar archive.
 asar: false
 npmRebuild: true
+publish: null
+electronVersion: 33.4.11
 files:
   - dist/**
   - package.json
@@ -21,13 +23,17 @@ win:
     - portable
   signAndEditExecutable: false
 nsis:
+  artifactName: AtlasBI-Setup-${version}.exe
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true
 portable:
   artifactName: AtlasBI-portable.exe
+# Both folders are optional. Without them the app still runs, just without OCR / PDF tools.
 extraResources:
   - from: desktop/vendor/tesseract
     to: tesseract
+  - from: desktop/vendor/poppler
+    to: poppler
 extraMetadata:
   main: desktop/main.cjs

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.0 (build and packaging fixes)
+
+- Release workflow: the Docker image builds on Debian bookworm (`libheif-plugin-libde265` does not exist there; `libheif1` already decodes HEIC). The Windows job logs each step, keeps going if one target fails, uploads the build log, and no longer needs a repository permission change.
+- Windows app: bundles Tesseract and Poppler from pinned downloads, finds them (`where` instead of `which`), reads their CRLF output correctly, and names the installer `AtlasBI-Setup-<version>.exe`.
+- HEIC files whose brand is `heix`, `hevc` or `hevx` are now recognised as images.
+- Test fixtures write PDF objects in numeric order so the xref table is exact.
+
 ## 3.1.0
 
 - Per-browser session isolation, rate limits, and a block on private AI base URLs.

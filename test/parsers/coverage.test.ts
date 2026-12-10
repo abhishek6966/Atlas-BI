@@ -45,11 +45,12 @@ function pdf(pages: string[]): string {
     const contentId = n++;
     kids.push(`${pageId} 0 R`);
     const stream = `BT /F1 12 Tf 72 720 Td (${text.replace(/[()\\]/g, "")}) Tj ET`;
-    objects.push(
-      `${contentId} 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n`,
-    );
+    // Objects are written in number order so the xref table below is exact.
     objects.push(
       `${pageId} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents ${contentId} 0 R /Resources << /Font << /F1 ${fontId} 0 R >> >> >> endobj\n`,
+    );
+    objects.push(
+      `${contentId} 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n`,
     );
   }
   const body = [

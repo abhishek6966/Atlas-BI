@@ -29,15 +29,27 @@ function tesseractDir() {
   return "";
 }
 
+function popplerBinDir() {
+  const bundled = path.join(process.resourcesPath || "", "poppler", "Library", "bin");
+  const dev = path.join(__dirname, "vendor", "poppler", "Library", "bin");
+  for (const dir of [bundled, dev]) {
+    if (fs.existsSync(path.join(dir, "pdftotext.exe")) || fs.existsSync(path.join(dir, "pdftotext"))) return dir;
+  }
+  return "";
+}
+
 function startServer() {
   const root = appRoot();
   const server = path.join(root, "dist", "index.cjs");
   const tess = tesseractDir();
+  const poppler = popplerBinDir();
   const tessdata = tess && fs.existsSync(path.join(tess, "tessdata")) ? path.join(tess, "tessdata") : "";
+  // Windows calls the variable "Path". Reuse the real key so there is only one.
+  const pathKey = Object.keys(process.env).find((k) => k.toLowerCase() === "path") || "PATH";
   const child = spawn(process.execPath, [server], {
     env: {
       ...process.env,
-      PATH: [tess, process.env.PATH].filter(Boolean).join(path.delimiter),
+      [pathKey]: [tess, poppler, process.env[pathKey]].filter(Boolean).join(path.delimiter),
       ...(tessdata ? { TESSDATA_PREFIX: tessdata + path.sep } : {}),
       ELECTRON_RUN_AS_NODE: "1",
       NODE_ENV: "production",

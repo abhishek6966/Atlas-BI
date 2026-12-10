@@ -5,7 +5,8 @@ const run = promisify(execFile);
 
 export async function binExists(name: string): Promise<boolean> {
   try {
-    await run("which", [name]);
+    // `which` does not exist on Windows; `where` is its equivalent there.
+    await run(process.platform === "win32" ? "where" : "which", [name]);
     return true;
   } catch {
     return false;
@@ -22,7 +23,9 @@ export async function runTool(
       timeout: opts.timeout ?? 120_000,
       maxBuffer: opts.maxBuffer ?? 40 * 1024 * 1024,
     });
-    return { stdout: String(r.stdout || ""), stderr: String(r.stderr || "") };
+    // Windows builds of pdftotext and tesseract print \r\n. Everything downstream splits on \n.
+    const unix = (v: unknown) => String(v || "").replace(/\r\n/g, "\n");
+    return { stdout: unix(r.stdout), stderr: unix(r.stderr) };
   } catch (e: any) {
     const stderr = String(e?.stderr || "");
     const stdout = String(e?.stdout || "");

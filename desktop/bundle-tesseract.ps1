@@ -2,6 +2,13 @@
 # Tesseract is Apache-2.0 and may be redistributed. Poppler is GPL and is not copied.
 $ErrorActionPreference = "Stop"
 
+# Preferred path: download the pinned Tesseract build and copy only what the app needs.
+if (Get-Command node -ErrorAction SilentlyContinue) {
+  node (Join-Path $PSScriptRoot "bundle-tesseract.cjs")
+  if ($LASTEXITCODE -eq 0) { return }
+  Write-Host "bundle-tesseract.cjs failed. Falling back to a locally installed Tesseract."
+}
+
 function Refresh-Path {
   $machine = [System.Environment]::GetEnvironmentVariable("Path", "Machine")
   $user = [System.Environment]::GetEnvironmentVariable("Path", "User")

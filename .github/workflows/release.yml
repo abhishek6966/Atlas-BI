@@ -4,6 +4,10 @@ on:
   push:
     tags: ["v*"]
 
+# Lets the built-in token attach files to the release. No repo setting needed.
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -19,17 +23,46 @@ jobs:
         run: npm install --no-save --package-lock=false electron@33.4.11 electron-builder@25.1.8
       - name: Rebuild better-sqlite3 for Electron
         run: npx electron-builder install-app-deps
-      - name: Bundle portable Tesseract
+      - name: Bundle portable Tesseract (OCR)
+        # If this fails the app is still built, just without OCR.
+        continue-on-error: true
+        run: node desktop/bundle-tesseract.cjs
+      - name: Package the Windows app
         shell: pwsh
-        run: ./desktop/bundle-tesseract.ps1
-      - name: Package NSIS and portable
-        run: npx electron-builder --win nsis portable --x64 --config desktop/electron-builder.yml
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          DEBUG: electron-builder
+        run: |
+          $ErrorActionPreference = "Continue"
+          # Portable first, then the installer. One failing does not lose the other.
+          $failed = @()
+          foreach ($target in @("portable", "nsis")) {
+            Write-Host "::group::electron-builder $target"
+            npx electron-builder --win $target --x64 --publish never --config desktop/electron-builder.yml *>&1 | Tee-Object -FilePath "build-$target.log"
+            $code = $LASTEXITCODE
+            Write-Host "::endgroup::"
+            if ($code -ne 0) {
+              $failed += $target
+              Write-Host "::error title=electron-builder $target failed::exit code $code. Last lines of the log follow."
+              Get-Content "build-$target.log" -Tail 40 | ForEach-Object { Write-Host $_ }
+            }
+          }
+          $exes = Get-ChildItem desktop/dist -Filter *.exe -ErrorAction SilentlyContinue
+          $exes | ForEach-Object { Write-Host ("{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB)) }
+          if (-not $exes) { throw "No .exe was produced. Failed targets: $($failed -join ', ')" }
+          if ($failed.Count) { Write-Host "::warning::These targets failed and are missing from the release: $($failed -join ', ')" }
+      - name: Keep the build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-logs
+          path: build-*.log
+          if-no-files-found: ignore
       - uses: softprops/action-gh-release@v2
         with:
           files: |
             desktop/dist/*.exe
+          fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
