@@ -18,6 +18,7 @@ import { reportFileName, type PaperSize } from "@/lib/report";
 import { PAGE_PX, PrintWidth } from "@/lib/printLayout";
 import { GAP, planPages } from "@/lib/paginate";
 import { Button } from "@/components/ui/button";
+import { BackButton } from "@/components/BackButton";
 import { cn } from "@/lib/utils";
 import logoUrl from "@/assets/logo.png";
 
@@ -214,7 +215,24 @@ export default function ReportView({ dashboardId }: { dashboardId?: string }) {
     dashboardId
       ? dashList.filter((d) => d.id === dashboardId)
       : [...dashList].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
-  ).filter((d) => d.widgets.length);
+  )
+    .filter((d) => d.widgets.length)
+    // A row-level detail table prints as a sample: the first columns and rows only.
+    .map((d) => ({
+      ...d,
+      widgets: d.widgets.map((w) =>
+        w.type === "table" && w.columns?.length
+          ? {
+              ...w,
+              columns: w.columns.slice(0, 8),
+              limit: Math.min(w.limit || 60, 60),
+              title: `${w.title} (first 60 rows)`,
+            }
+          : w.type === "table" && (w.limit || 0) > 60
+            ? { ...w, limit: 60, title: `${w.title} (top 60)` }
+            : w,
+      ),
+    }));
   const findings = (dashboardId ? dashFindings : proj?.findings) || [];
   const top = [...findings]
     .sort(
@@ -463,7 +481,9 @@ export default function ReportView({ dashboardId }: { dashboardId?: string }) {
         className="report-toolbar sticky top-0 z-10 mx-auto mb-4 flex items-center justify-between gap-3 rounded-lg border bg-white px-4 py-2.5 shadow-sm"
         style={{ width: PAPER[size].width }}
       >
-        <div className="text-xs text-slate-600">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
+          <BackButton inline />
+          <span>
           {ready ? (
             <>
               Report ready. In the print dialog choose <b>Save as PDF</b> as the
@@ -473,6 +493,7 @@ export default function ReportView({ dashboardId }: { dashboardId?: string }) {
           ) : (
             <>Preparing the report: rendering every chart…</>
           )}
+          </span>
         </div>
         <div className="flex items-center gap-2">
           <select

@@ -214,6 +214,10 @@ app.whenReady().then(async () => {
       preload: path.join(__dirname, "preload.cjs"),
     },
   });
+  // Mouse back button (Windows "browser-backward"): same as the in-app Back button.
+  win.on("app-command", (_e, cmd) => {
+    if (cmd === "browser-backward") win.webContents.executeJavaScript("window.__atlasBack && window.__atlasBack()").catch(() => {});
+  });
   registerPdfExport(win);
   // Installed Windows build only; a no-op for the portable exe and for development.
   setupAutoUpdate(() => win);

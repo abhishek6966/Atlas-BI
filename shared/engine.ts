@@ -142,6 +142,12 @@ function aggregate(rows: Row[], m: Metric, timeField?: string): number | null {
       }
       return best;
     }
+    case "median": {
+      const v = scoped.map((r) => r[f!]).filter((x): x is number => typeof x === "number" && isFinite(x)).sort((a, b) => a - b);
+      if (!v.length) return null;
+      const h = v.length >> 1;
+      return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2;
+    }
     case "last": {
       // Semi-additive (e.g. balances, inventory): sum of values on the latest
       // date present in the group, never summed across time.
@@ -165,13 +171,49 @@ export function evalMetric(rows: Row[], id: string, metrics: Record<string, Metr
     if (n == null || d == null || d === 0) return null;
     return n / d;
   }
+  if (m.type === "share") return topShare(rows, m, metrics, timeField, depth);
   return aggregate(rows, m, timeField);
+}
+
+/** Concentration: share of the base metric held by the top N values of a field (e.g. top 3 clients' share of revenue). */
+function topShare(rows: Row[], m: Metric, metrics: Record<string, Metric>, timeField: string | undefined, depth: number): number | null {
+  const base = m.numerator;
+  const field = m.shareField;
+  if (!base || !metrics[base]) return null;
+  if (!field) return rows.length ? 1 : null; // share of total, ungrouped
+
+  const scoped = m.filters && m.filters.length ? applyFilters(rows, m.filters) : rows;
+  const total = evalMetric(scoped, base, metrics, timeField, depth + 1);
+  if (total == null || total <= 0) return null;
+  const groups = new Map<string, Row[]>();
+  for (const r of scoped) {
+    const v = r[field];
+    if (v == null || v === "") continue;
+    const k = String(v);
+    let g = groups.get(k);
+    if (!g) groups.set(k, (g = []));
+    g.push(r);
+  }
+  const vals = Array.from(groups.values())
+    .map((g) => evalMetric(g, base, metrics, timeField, depth + 1) || 0)
+    .sort((a, b) => b - a);
+  const top = vals.slice(0, Math.max(1, m.shareTop || 1)).reduce((a, b) => a + Math.max(0, b), 0);
+  return Math.min(1, top / total);
+}
+
+/** Herfindahl–Hirschman index (0..10,000) of a set of non-negative values. */
+export function hhi(values: number[]): number | null {
+  const pos = values.filter((v) => v > 0);
+  const t = pos.reduce((a, b) => a + b, 0);
+  if (!t) return null;
+  return Math.round(pos.reduce((a, v) => a + ((v / t) * 100) ** 2, 0));
 }
 
 export function runQuery(allRows: Row[], model: DataModel, metrics: Record<string, Metric>, spec: QuerySpec): QueryResult {
   const timeField = model.timeField;
   let rows = dateRangeFilter(allRows, timeField, spec.dateRange);
   rows = applyFilters(rows, spec.filters);
+  if (spec.detail) return detailRows(rows, model, spec);
   const dims = (spec.dimensions || []).filter(Boolean);
   const grain = spec.timeGrain || "month";
   const keyOf = (r: Row) =>
@@ -199,18 +241,34 @@ export function runQuery(allRows: Row[], model: DataModel, metrics: Record<strin
     ...spec.metrics.filter((id) => metrics[id]).map((id) => ({ name: id, label: metrics[id].label, kind: "metric" as const, format: metrics[id].format })),
   ];
 
+  // "Share of total" metrics (share without a field): each group's part of the filtered total.
+  const whole: Record<string, number | null> = {};
+  for (const id of spec.metrics) {
+    const m = metrics[id];
+    if (m?.type === "share" && !m.shareField && m.numerator) whole[id] = evalMetric(rows, m.numerator, metrics, timeField);
+  }
   let out: Row[] = [];
   for (const g of Array.from(groups.values())) {
     const o: Row = {};
     dims.forEach((d, i) => (o[d] = g.key[i]));
-    for (const id of spec.metrics) o[id] = evalMetric(g.rows, id, metrics, timeField);
+    for (const id of spec.metrics) {
+      if (id in whole) {
+        const part = evalMetric(g.rows, metrics[id].numerator!, metrics, timeField);
+        o[id] = part == null || !whole[id] ? null : part / whole[id]!;
+      } else o[id] = evalMetric(g.rows, id, metrics, timeField);
+    }
     out.push(o);
   }
 
   const totals: Record<string, number | null> = {};
   for (const id of spec.metrics) totals[id] = evalMetric(rows, id, metrics, timeField);
 
-  if (spec.sort) {
+  if (spec.order?.length && dims.length && dims[0] !== TIME_DIM) {
+    const idx = new Map(spec.order.map((v, i) => [String(v), i]));
+    const by = spec.metrics[0];
+    const at = (r: Row) => idx.get(String(r[dims[0]])) ?? spec.order!.length;
+    out.sort((a, b) => at(a) - at(b) || (by ? cmp(b[by], a[by]) : 0));
+  } else if (spec.sort) {
     const { by, dir } = spec.sort;
     out.sort((a, b) => (dir === "asc" ? 1 : -1) * cmp(a[by], b[by]));
   } else if (dims.includes(TIME_DIM)) {
@@ -226,6 +284,29 @@ export function runQuery(allRows: Row[], model: DataModel, metrics: Record<strin
     truncated = true;
   }
   return { columns, rows: out, totals, rowCount: total, truncated };
+}
+
+/** Row-level detail table: the filtered rows, chosen columns, sorted, capped. */
+function detailRows(rows: Row[], model: DataModel, spec: QuerySpec): QueryResult {
+  const fields = spec.detail!.columns.map((n) => model.fields.find((f) => f.name === n)).filter(Boolean) as DataModel["fields"];
+  const columns: QueryColumn[] = fields.map((f) =>
+    f.type === "money" || f.type === "number" || f.type === "integer"
+      ? { name: f.name, label: f.label, kind: "metric" as const, format: f.type === "money" ? ("currency" as const) : f.type === "integer" ? ("integer" as const) : ("number" as const) }
+      : { name: f.name, label: f.label, kind: "dimension" as const },
+  );
+  let out = rows;
+  if (spec.sort && fields.some((f) => f.name === spec.sort!.by)) {
+    const { by, dir } = spec.sort;
+    out = rows.slice().sort((a, b) => (dir === "asc" ? 1 : -1) * cmp(a[by], b[by]));
+  }
+  const limit = spec.limit || 500;
+  const total = out.length;
+  const page = out.slice(0, limit).map((r) => {
+    const o: Row = {};
+    for (const f of fields) o[f.name] = f.type === "date" && typeof r[f.name] === "string" ? r[f.name].slice(0, 10) : r[f.name];
+    return o;
+  });
+  return { columns, rows: page, totals: {}, rowCount: total, truncated: total > limit };
 }
 
 /** KPI value with comparison to the immediately preceding period of equal length. */
@@ -255,7 +336,8 @@ export function runKpi(
       to = to || max.slice(0, 10);
     }
   }
-  const current = dateRangeFilter(filtered, tf, { from, to });
+  // "All dates" keeps rows without a date (open deals with no close date still count).
+  const current = range?.from || range?.to ? dateRangeFilter(filtered, tf, { from, to }) : filtered;
   const value = evalMetric(current, metricId, metrics, tf);
   let previous: number | null = null;
   let prevRange: { from: string; to: string } | null = null;

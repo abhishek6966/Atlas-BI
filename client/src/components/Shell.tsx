@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { LayoutGrid, BarChart3, MessageSquareText, KeyRound, Settings, Moon, Sun, Menu, X, ArrowLeft, FolderTree, SlidersHorizontal, ListChecks, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWs, wk } from "@/lib/api";
+import { BackButton } from "@/components/BackButton";
 import { cn } from "@/lib/utils";
 import type { Dashboard } from "@shared/schema";
 import logoUrl from "@/assets/logo.png";
@@ -41,12 +42,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between px-4 md:px-8">
           <Link href="/" data-testid="link-home"><Brand /></Link>
           <div className="flex items-center gap-1">
+            <Link href="/ai"><Button size="sm" variant="ghost" data-testid="button-header-ai"><KeyRound className="mr-1 h-4 w-4" />AI key</Button></Link>
             <Link href="/new"><Button size="sm" data-testid="button-header-new"><Plus className="mr-1 h-4 w-4" />New analysis</Button></Link>
             <ThemeToggle />
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-[1240px] px-4 py-8 md:px-8 md:py-10">{children}</main>
+      <main className="mx-auto w-full max-w-[1240px] px-4 py-8 md:px-8 md:py-10"><BackButton />{children}</main>
     </div>
   );
 }
@@ -130,7 +132,7 @@ export function ProjectShell({ children }: { children: ReactNode }) {
           <Logo className="h-5 w-5" />
           <span className="truncate text-sm font-semibold">{ws?.title || ws?.name || "Atlas"}</span>
         </header>
-        <main className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
+        <main className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-4 py-6 md:px-8 md:py-8"><BackButton />{children}</main>
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ import Metrics from "@/pages/Metrics";
 import Dashboards from "@/pages/Dashboards";
 import DashboardView from "@/pages/DashboardView";
 import Ask from "@/pages/Ask";
-import AiProviders from "@/pages/AiProviders";
+import AiProviders, { AppAiSettings } from "@/pages/AiProviders";
 import SettingsPage from "@/pages/Settings";
 import ReportView from "@/pages/Report";
 
@@ -85,6 +85,7 @@ function Root() {
       <Switch>
         <Route path="/report/:pid/:dash?" component={ReportScope} />
         <Route path="/p/:pid" nest component={ProjectScope} />
+        <Route path="/ai"><AppShell><AppAiSettings /></AppShell></Route>
         <Route path="/new/:from?"><AppShell><NewProject /></AppShell></Route>
         <Route path="/"><AppShell><Home /></AppShell></Route>
         <Route><AppShell><NotFound /></AppShell></Route>

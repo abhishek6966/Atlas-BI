@@ -10,6 +10,7 @@ import { AiUnavailable, parseJsonLoose, runTask } from "./ai";
 import { searchChunks } from "./retrieve/bm25";
 import { designWidgets, profileModel } from "./present/chartSelect";
 import { safeSelect } from "./retrieve/safeQuery";
+import { buildCatalog, executePlan, normalizePlan, planQuestion, type AskResult } from "./present/ask";
 
 function mask(v: string) {
   return String(v)
@@ -218,7 +219,35 @@ export function askRules(ws: Workspace, q: string, models: DataModel[], metrics:
   };
 }
 
-export async function ask(ws: Workspace, q: string): Promise<AskAnswer> {
+export interface AskReply extends AskAnswer {
+  /** The cleaned-data answer (new engine); absent for text answers from documents. */
+  answer?: AskResult;
+}
+
+export type AskLlm = (system: string, user: string) => Promise<{ text: string; provider: string; model: string }>;
+
+const PLAN_SCHEMA =
+  '{"modelId": "model id", "op": "count|distinct|sum|avg|min|max|median|metric|share_of|concentration|compare|change|list", "measure": "numeric field name (sum/avg/min/max/median), or the field to count distinct values of", "metric": "governed metric id or label (op metric/change)", "by": ["field to group by, or __time"], "timeGrain": "day|week|month|quarter|year", "filters": [{"field": "...", "op": "eq|neq|in|nin|gt|gte|lt|lte|contains|between", "value": "one of the listed values, or a list"}], "dateRange": {"from": "YYYY-MM-DD", "to": "YYYY-MM-DD"}, "rank": {"n": 10, "dir": "desc|asc"}, "topN": 2, "compare": {"field": "...", "values": ["A", "B"]}, "columns": ["fields to show for op list"], "title": "short title"}';
+
+function planCatalog(cats: ReturnType<typeof buildCatalog>, withValues: boolean) {
+  return cats.map((c) => ({
+    model: c.model.id,
+    label: c.model.label,
+    rows: c.rows.length,
+    time_field: c.model.timeField,
+    dimensions: c.dims.map((d) => ({ name: d.field, label: d.label, distinct: d.card, ...(withValues ? { values: d.values.slice(0, 40).map((v) => v.v) } : {}) })),
+    measures: c.measures.map((m) => ({ name: m.field, label: m.label, type: m.type })),
+    metrics: c.metrics.filter((m) => !m.name.startsWith("x_")).map((m) => ({ id: m.id, label: m.label, description: m.description })),
+  }));
+}
+
+/**
+ * Answer a question. An AI model (when one is connected, or `llm` is given) only translates it into a
+ * structured plan over the semantic model; the engine resolves every name to a real field, metric or
+ * value and computes the numbers on the cleaned data. Without a model, a deterministic planner does the
+ * translation. Nothing numeric ever comes from the model.
+ */
+export async function ask(ws: Workspace, q: string, opts: { llm?: AskLlm } = {}): Promise<AskReply> {
   if (/^\s*select\b/i.test(q)) {
     const safe = safeSelect(ws, q);
     if (!safe) throw new Error("That statement is outside the safe subset: SELECT count(*), sum(column) or avg(column) FROM a known model, with an optional equality filter, GROUP BY and LIMIT.");
@@ -226,9 +255,17 @@ export async function ask(ws: Workspace, q: string): Promise<AskAnswer> {
   }
   const models = list<DataModel>("model", ws.id);
   const metrics = list<Metric>("metric", ws.id);
-  const fallback = () => {
-    const r = askRules(ws, q, models, metrics);
-    if (r) return r;
+  const cats = buildCatalog(ws, models, metrics);
+  const wrap = (a: AskResult, via: string, note?: string): AskReply => ({
+    spec: a.spec,
+    chart: a.chart,
+    title: a.title,
+    explanation: a.explanation,
+    via,
+    note: [note, a.notice].filter(Boolean).join(" ") || undefined,
+    answer: a,
+  });
+  const textFallback = (): AskReply => {
     const hits = searchChunks(ws.id, q, 4);
     if (hits.length) {
       const sources = list<SourceFile>("source", ws.id);
@@ -236,38 +273,42 @@ export async function ask(ws: Workspace, q: string): Promise<AskAnswer> {
         const name = sources.find((s) => s.id === h.sourceId)?.label || sources.find((s) => s.id === h.sourceId)?.fileName || "a document";
         return `${name}: “${h.text.slice(0, 320).trim()}”`;
       });
-      return {
-        spec: { modelId: models[0]?.id || "", metrics: [], dimensions: [], filters: [] },
-        chart: "text" as WidgetType,
-        title: "From your documents",
-        explanation: lines.join("\n"),
-        via: "retrieval",
-      } as AskAnswer;
+      return { spec: { modelId: models[0]?.id || "", metrics: [], dimensions: [], filters: [] }, chart: "text", title: "From your documents", explanation: lines.join("\n"), via: "retrieval" };
     }
-    throw new Error("Could not match the question to a metric or a passage in your documents. Try naming a metric, e.g. “Net revenue by region per month”, or ask about a phrase from a document.");
+    throw new Error("Could not match the question to your data. Try naming a column or value, e.g. “Deal value by client”, “How many deals are Closed Lost?” or “Win rate by AE”.");
+  };
+  const byRules = (note?: string): AskReply => {
+    const p = planQuestion(cats, q);
+    if (p) return wrap(executePlan(ws, p.cat, p.plan, metrics, p.notes), "rules", note);
+    const legacy = askRules(ws, q, models, metrics);
+    if (legacy) return { ...legacy, note };
+    return textFallback();
+  };
+  if (!cats.length) return textFallback();
+  let llm: AskLlm | undefined = opts.llm;
+  if (!llm) llm = async (system, user) => {
+    const r = await runTask(ws, "nl_query", system, user, { json: true, maxTokens: 900 });
+    return { text: r.text, provider: r.provider, model: r.model };
   };
   try {
-    const catalog = semanticCatalog(models, metrics);
-    const sys = "You translate business questions into a JSON query over a governed semantic layer. Use only the given model ids, metric ids and dimension names. Never write SQL. Answer with JSON only.";
-    const ctx: any = { today: new Date().toISOString().slice(0, 10), catalog, time_dimension_name: TIME_DIM };
-    if (ws.aiPolicy !== "schema_only") {
-      ctx.sample_dimension_values = Object.fromEntries(models.map((m) => [m.id, Object.fromEntries(m.fields.filter((f) => f.role === "dimension" && f.type === "string").map((f) => [f.name, distinctValues(modelRows(m.id), f.name, 30)]))]));
+    const sys =
+      "You translate business questions into a JSON query PLAN over a governed semantic layer. A deterministic engine executes the plan on the cleaned data and does all the arithmetic; you never produce numbers. Use only the given model ids, field names, metric ids and listed values. Pick op: count (rows), distinct (distinct values of a field, put the field in measure), sum/avg/min/max/median (of a numeric measure), metric (a governed metric such as win rate), share_of (what % of rows/value match the filters), concentration (share of the top N values of the field in by), compare (two values of one field), change (a measure over time with period-over-period change), list (matching rows). Use by for grouping, filters for conditions. Answer with JSON only.";
+    const ctx: any = { today: new Date().toISOString().slice(0, 10), catalog: planCatalog(cats, ws.aiPolicy !== "schema_only"), time_dimension_name: TIME_DIM };
+    const user = JSON.stringify({ question: q, context: ctx, output: PLAN_SCHEMA });
+    const r = await llm(sys, user);
+    const raw = parseJsonLoose(r.text);
+    if (!raw || typeof raw !== "object" || !(raw as any).op) return byRules("The AI did not return a query plan; used the built-in parser.");
+    const plan = normalizePlan(cats, raw);
+    const cat = plan && cats.find((c) => c.model.id === plan.modelId);
+    if (!plan || !cat) return byRules("The AI answer did not match the data model; used the built-in parser.");
+    if (plan.unresolved?.length) {
+      const alt = planQuestion(cats, q);
+      if (alt) return wrap(executePlan(ws, alt.cat, alt.plan, metrics, alt.notes), "rules", `The AI named things that are not in your data (${plan.unresolved.slice(0, 3).join("; ")}), so the built-in parser answered instead.`);
     }
-    const user = JSON.stringify({
-      question: q,
-      context: ctx,
-      output: '{"modelId": "...", "metrics": ["metric id"], "dimensions": ["field or __time"], "timeGrain": "day|week|month|quarter|year", "filters": [{"field": "...", "op": "eq|in|gt|lt|between|contains", "value": ...}], "dateRange": {"from": "YYYY-MM-DD", "to": "YYYY-MM-DD"}, "sort": {"by": "...", "dir": "desc"}, "limit": 10, "chart": "kpi|line|bar|hbar|stacked|pie|table", "title": "...", "explanation": "one sentence"}',
-    });
-    const r = await runTask(ws, "nl_query", sys, user, { json: true, maxTokens: 900 });
-    const j = parseJsonLoose(r.text);
-    const spec = validateSpec(j, models, metrics);
-    if (!spec) return { ...fallback(), note: "AI answer referenced unknown metrics; used rule-based parser." };
-    const chart = (["kpi", "line", "area", "bar", "hbar", "stacked", "pie", "table"].includes(j.chart) ? j.chart : spec.dimensions?.includes(TIME_DIM) ? "line" : "bar") as WidgetType;
-    return { spec, chart, title: String(j.title || q).slice(0, 120), explanation: String(j.explanation || "").slice(0, 300), via: `${r.provider} · ${r.model}` };
+    return wrap(executePlan(ws, cat, plan, metrics), `${r.provider} · ${r.model}`);
   } catch (e: any) {
-    const fb = fallback();
-    if (e instanceof AiUnavailable) return fb;
-    return { ...fb, note: `AI failed (${e.message}).` };
+    if (e instanceof AiUnavailable) return byRules();
+    return byRules(`AI failed (${e.message}); used the built-in parser.`);
   }
 }
 

@@ -4,6 +4,7 @@ import type { DataModel, Finding, Workspace } from "@shared/schema";
 import { formatValue } from "@shared/engine";
 import { list, newId, put } from "../db";
 import { modelRows } from "../etl";
+import { concentrationFacts } from "../present/explore";
 import { parseDate, parseNumber } from "../parse";
 
 function add(
@@ -86,7 +87,60 @@ export function addDeepFindings(ws: Workspace) {
   for (const model of models) {
     const rows = modelRows(model.id);
     if (rows.length < 8) continue;
+    // Dependency on a few clients, products, people…: top-1 / top-3 share, Pareto count, HHI.
+    const valueField =
+      model.fields.find((f) => f.role === "measure" && f.type === "money") ||
+      model.fields.find(
+        (f) =>
+          f.role === "measure" &&
+          f.type === "number" &&
+          !/prob|percent|pct|rate|ratio|score|age|days/i.test(f.name),
+      );
+    for (const { dim, stats } of concentrationFacts(
+      model,
+      rows,
+      valueField?.name,
+      valueField?.label || "records",
+    ).slice(0, 3)) {
+      const what = valueField ? valueField.label.toLowerCase() : "records";
+      const top = stats.top[0];
+      if (!top || stats.total <= 0) continue;
+      const hhi = stats.hhi ?? 0;
+      const severity: Finding["severity"] =
+        stats.count < 5
+          ? "info"
+          : stats.top1 >= 0.3
+            ? "risk"
+            : stats.top1 >= 0.2 || hhi >= 2500
+              ? "watch"
+              : "info";
+      const p = (x: number) => `${Math.round(x * 1000) / 10}%`;
+      add(ws, {
+        domain: model.domain || "custom",
+        modelId: model.id,
+        severity,
+        category: "concentration",
+        title: `${top.value} is ${p(stats.top1)} of ${what} by ${dim.label}`,
+        detail: `Top 3 ${dim.label} values (${stats.top
+          .slice(0, 3)
+          .map((t) => t.value)
+          .join(
+            ", ",
+          )}) make up ${p(stats.top3)}; ${stats.pareto80} of ${stats.count} cover 80%. Concentration index (HHI) ${hhi.toLocaleString("en-US")} of 10,000${hhi >= 2500 ? " — highly concentrated" : hhi >= 1500 ? " — moderately concentrated" : " — well spread"}.`,
+        value: p(stats.top1),
+        basis: `${valueField ? valueField.label + " summed" : "Rows counted"} by ${dim.label} over all rows, largest first; HHI is the sum of squared percentage shares (near 0 = spread, 10,000 = one value; above 2,500 is highly concentrated).`,
+        sources: [model.label],
+        rows: rows.length,
+      });
+    }
     const measure =
+      model.fields.find((f) => f.role === "measure" && f.type === "money") ||
+      model.fields.find(
+        (f) =>
+          f.role === "measure" &&
+          f.type !== "integer" &&
+          !/prob|percent|pct|rate|ratio|score/i.test(f.name),
+      ) ||
       model.fields.find((f) => f.role === "measure" && f.type !== "integer") ||
       model.fields.find((f) => f.role === "measure");
     const dim = model.fields.find(
@@ -251,7 +305,12 @@ export function addDeepFindings(ws: Workspace) {
           }
         }
         const band = project(totals);
-        if (band) {
+        // A total that is never negative (value, count, revenue) can't be projected below zero.
+        if (band && totals.every((t) => t >= 0)) {
+          band.low = Math.max(0, band.low);
+          band.high = Math.max(0, band.high);
+        }
+        if (band && !(totals.every((t) => t >= 0) && band.next <= 0)) {
           add(ws, {
             domain: model.domain || "custom",
             modelId: model.id,

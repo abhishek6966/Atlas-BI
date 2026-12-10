@@ -313,12 +313,30 @@ export function clusterRows(entities: { name: string; features: number[] }[]): {
   return { rows, k: bestK };
 }
 
+const NOT_TRANSACTIONS = new Set([
+  "pipeline",
+  "employees",
+  "skills",
+  "payroll",
+  "timesheets",
+  "inventory",
+  "cash",
+  "marketing",
+  "briefing",
+  "budget",
+  "projects",
+  "expenses",
+]);
+
 export function addDerivedModels(ws: Workspace) {
   const models = list<DataModel>("model", ws.id).filter(
     (m) =>
       m.timeField &&
       m.domain !== "data_health" &&
-      !String(m.domain).startsWith("custom_"),
+      !String(m.domain).startsWith("custom_") &&
+      // Customer cohorts and RFM segments only make sense for transactions (orders, invoices, payments),
+      // not for deals in a pipeline, staff, stock or ad spend.
+      !NOT_TRANSACTIONS.has(String(m.domain)),
   );
   const firstSrc = list<any>("source", ws.id)[0];
   if (!firstSrc) return;

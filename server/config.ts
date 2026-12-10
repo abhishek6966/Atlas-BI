@@ -36,7 +36,7 @@ export function limits(): Limits {
     desktop,
     singleUser,
     maxUploadMb: num("ATLAS_MAX_UPLOAD_MB", desktop ? 1024 : 64),
-    maxModelRows: num("ATLAS_MAX_MODEL_ROWS", desktop ? 100_000 : 20_000),
+    maxModelRows: num("ATLAS_MAX_MODEL_ROWS", desktop ? 500_000 : 250_000),
     streamBytes: num("ATLAS_STREAM_BYTES", 4_000_000),
     ocrPages: num("ATLAS_OCR_MAX_PAGES", desktop ? 80 : 8),
     ocrDpi: num("ATLAS_OCR_DPI", desktop ? 300 : 200),

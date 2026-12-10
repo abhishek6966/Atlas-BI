@@ -145,14 +145,15 @@ export function widgetRequest(
   };
 }
 
-function useWidgetData(w: Widget, ctx: Ctx, model?: DataModel) {
+function useWidgetData(w: Widget, ctx: Ctx, model?: DataModel, preset?: unknown) {
   const { wsId } = useWs();
   const req = widgetRequest(wsId, w, ctx, model);
   return useQuery<any>({
-    queryKey: req.key,
-    queryFn: () => api("POST", `/api/ws/${wsId}/${req.kind}`, req.body),
-    enabled: req.enabled,
-    staleTime: 30_000,
+    queryKey: preset ? ["widget-preset", w.id] : req.key,
+    queryFn: () => (preset ? Promise.resolve(preset) : api("POST", `/api/ws/${wsId}/${req.kind}`, req.body)),
+    enabled: preset ? true : req.enabled,
+    initialData: preset || undefined,
+    staleTime: preset ? Infinity : 30_000,
   });
 }
 
@@ -195,12 +196,15 @@ export function WidgetView({
   model,
   metrics,
   palette,
+  data,
 }: {
   w: Widget;
   ctx: Ctx;
   model?: DataModel;
   metrics: Record<string, Metric>;
   palette?: PaletteName;
+  /** Already-computed result (Ask answers), used instead of fetching. */
+  data?: unknown;
 }) {
   const { ws } = useWs();
   const cur = ws?.baseCurrency || "USD";
@@ -209,7 +213,7 @@ export function WidgetView({
     () => paletteColors(w.palette || palette, dark),
     [w.palette, palette, dark],
   );
-  const q = useWidgetData(w, ctx, model);
+  const q = useWidgetData(w, ctx, model, data);
   const printW = usePrintWidth();
   // One colour per measure (the same metric is the same colour on every chart and KPI card);
   // further series step along the palette from there.
@@ -403,14 +407,21 @@ export function WidgetView({
     ctx.crossActive.field !== dim ||
     ctx.crossActive.value === String(v);
   const label = (v: any) => (dim === TIME ? timeTick(v) : String(v ?? "—"));
+  // n is in lower-case characters; capitals and digits are wider, and a label with no spaces can't wrap.
   const short = (v: any, n = 20) => {
     const t = label(v);
-    return t.length > n ? t.slice(0, n - 1) + "…" : t;
+    let w = 0;
+    for (let i = 0; i < t.length; i++) {
+      w += /[A-Z0-9@#%&WM]/.test(t[i]) ? 1.35 : 1;
+      if (w > n) return t.slice(0, Math.max(1, i - 1)) + "…";
+    }
+    return t;
   };
 
   if (w.type === "table") {
+    const detail = !!w.columns?.length;
     return (
-      <div className="max-h-[340px] overflow-auto">
+      <div className={cn("overflow-auto", detail ? "max-h-[520px]" : "max-h-[340px]")}>
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-card">
             <tr className="border-b text-left text-xs text-muted-foreground">
@@ -431,8 +442,8 @@ export function WidgetView({
             {r.rows.map((row, i) => (
               <tr
                 key={i}
-                className="cursor-pointer border-b last:border-0 hover:bg-muted/50"
-                onClick={() => click({ [dim]: row[dim] })}
+                className={cn("border-b last:border-0 hover:bg-muted/50", !detail && "cursor-pointer")}
+                onClick={detail ? undefined : () => click({ [dim]: row[dim] })}
               >
                 {r.columns.map((c) => (
                   <td
@@ -453,6 +464,11 @@ export function WidgetView({
             ))}
           </tbody>
         </table>
+        {detail && r.truncated && (
+          <div className="px-2 py-1.5 text-xs text-muted-foreground" data-testid="detail-truncated">
+            Showing the first {r.rows.length.toLocaleString()} rows. Use the filters to narrow it down.
+          </div>
+        )}
       </div>
     );
   }
@@ -505,8 +521,16 @@ export function WidgetView({
         (o[String(row[w.series!] ?? "—")] || 0) + (row[m] || 0);
       by.set(k, o);
     }
+    const rank = (v: any) => {
+      const i = w.order?.indexOf(String(v)) ?? -1;
+      return i < 0 ? 1e6 : i;
+    };
     const data = Array.from(by.values()).sort((a, b) =>
-      dim === TIME ? String(a[dim]).localeCompare(String(b[dim])) : 0,
+      dim === TIME
+        ? String(a[dim]).localeCompare(String(b[dim]))
+        : w.order?.length
+          ? rank(a[dim]) - rank(b[dim])
+          : 0,
     );
     return (
       <Fit height={260}>
@@ -1032,8 +1056,11 @@ export function WidgetView({
               fill="#fff"
               fillOpacity={0.85}
             >
-              {formatValue(size, m.format, cur, true)} ·{" "}
-              {Math.round((size / total) * 100)}%
+              {fitText(
+                `${formatValue(size, m.format, cur, true)} · ${Math.round((size / total) * 100)}%`,
+                width - 12,
+                10,
+              )}
             </text>
           )}
         </g>
@@ -1417,20 +1444,31 @@ export function WidgetView({
   }
 
   if (w.type === "combo") {
-    const [mb, ml] = mcols;
+    const [mb, ml0] = mcols;
+    // Pareto: bars ranked high to low, line = cumulative share of the whole (filtered) total.
+    const ml = w.pareto ? undefined : ml0;
+    const total =
+      Number(r.totals?.[mb.name]) ||
+      r.rows.reduce((a, x) => a + (Number(x[mb.name]) || 0), 0);
+    let run = 0;
     const data = r.rows.map((x, i) => {
       const prev = i > 0 ? Number(r.rows[i - 1][mb.name]) : NaN;
       const cur_ = Number(x[mb.name]);
+      run += Number.isFinite(cur_) ? cur_ : 0;
       return {
         ...x,
-        __growth:
-          Number.isFinite(prev) && prev !== 0
+        __growth: w.pareto
+          ? total
+            ? run / total
+            : null
+          : Number.isFinite(prev) && prev !== 0
             ? (cur_ - prev) / Math.abs(prev)
             : null,
       };
     });
     const lineKey = ml ? ml.name : "__growth";
     const lineFmt = ml ? ml.format : "percent";
+    const lineName = ml ? ml.label : w.pareto ? "Cumulative share" : "Growth vs previous";
     return (
       <Fit height={270}>
         <ComposedChart
@@ -1461,7 +1499,9 @@ export function WidgetView({
                 ? "—"
                 : formatValue(
                     Number(v),
-                    n === "__growth" || n === "Growth vs previous"
+                    n === "__growth" ||
+                      n === "Growth vs previous" ||
+                      n === "Cumulative share"
                       ? "percent"
                       : fmt(String(n)) || lineFmt,
                     cur,
@@ -1483,7 +1523,7 @@ export function WidgetView({
             yAxisId="r"
             type="monotone"
             dataKey={lineKey}
-            name={ml ? ml.label : "Growth vs previous"}
+            name={lineName}
             stroke={S(2)}
             strokeWidth={2.25}
             dot={{ r: 2.5, fill: S(2) }}

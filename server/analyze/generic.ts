@@ -84,6 +84,7 @@ export function addGenericFindings(ws: Workspace, datasets: Dataset[]) {
           });
           const slope = den ? num / den : 0;
           const next = ybar + slope * (n - xbar);
+          if (series.every((v) => v >= 0) && next <= 0) continue;
           add(ws, {
             domain: ds.domain || "custom",
             severity: "info",

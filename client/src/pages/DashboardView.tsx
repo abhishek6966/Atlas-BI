@@ -15,12 +15,12 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { api, apiUrl, invalidateWs, useWs, wk } from "@/lib/api";
 import { formatValue } from "@/lib/format";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-const ALL = "__all";
 const TYPES: [WidgetType, string][] = WIDGET_TYPES.map((t) => [t, TYPE_LABEL[t]]);
 const NONE = "__none";
 const SPAN: Record<number, string> = { 1: "md:col-span-1", 2: "md:col-span-2", 3: "md:col-span-2 xl:col-span-3", 4: "md:col-span-2 xl:col-span-4" };
@@ -42,13 +42,46 @@ function presetRange(p: string, anchor?: string): { from?: string; to?: string }
   return undefined;
 }
 
-function FilterSelect({ wsId, field, label, modelIds, value, onChange }: { wsId: string; field: string; label: string; modelIds: string[]; value: string; onChange: (v: string) => void }) {
+/** Searchable multi-select over every value of a field (all values, not a top-N). */
+function FilterSelect({ wsId, field, label, modelIds, value, onChange }: { wsId: string; field: string; label: string; modelIds: string[]; value: string[]; onChange: (v: string[]) => void }) {
   const { data: vals = [] } = useQuery<string[]>({ queryKey: ["/api/ws", wsId, `values?models=${modelIds.join(",")}&field=${encodeURIComponent(field)}`] });
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const shown = q ? vals.filter((v) => v.toLowerCase().includes(q.toLowerCase())) : vals;
+  const picked = new Set(value);
+  const toggle = (v: string) => onChange(picked.has(v) ? value.filter((x) => x !== v) : [...value, v]);
+  const summary = !value.length ? "All" : value.length === 1 ? value[0] : `${value.length} selected`;
   return (
-    <Select value={value || ALL} onValueChange={(v) => onChange(v === ALL ? "" : v)}>
-      <SelectTrigger className="h-9 w-auto min-w-[150px] max-w-[260px] gap-2" data-testid={`filter-${field}`}><span className="flex min-w-0 items-center gap-1"><span className="shrink-0 whitespace-nowrap text-muted-foreground">{label}:</span>{" "}<span className="min-w-0 truncate"><SelectValue /></span></span></SelectTrigger>
-      <SelectContent><SelectItem value={ALL}>All</SelectItem>{vals.map((v) => <SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent>
-    </Select>
+    <Popover open={open} onOpenChange={(o) => { setOpen(o); if (!o) setQ(""); }}>
+      <PopoverTrigger asChild>
+        <button type="button" className={cn("inline-flex h-9 min-w-[150px] max-w-[260px] items-center gap-1 rounded-md border bg-background px-3 text-sm", value.length && "border-primary/60 bg-primary/5")} data-testid={`filter-${field}`} aria-label={`${label} filter`}>
+          <span className="shrink-0 whitespace-nowrap text-muted-foreground">{label}:</span>
+          <span className="min-w-0 truncate">{summary}</span>
+          <ChevronDown className="ml-auto h-3.5 w-3.5 shrink-0 opacity-60" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-[280px] p-0" data-testid={`filter-menu-${field}`}>
+        <div className="border-b p-2">
+          <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${vals.length} values…`} className="h-8" data-testid={`filter-search-${field}`} />
+        </div>
+        <div className="flex items-center justify-between border-b px-3 py-1.5 text-xs text-muted-foreground">
+          <span>{value.length ? `${value.length} of ${vals.length} selected` : `${vals.length} values`}</span>
+          <span className="flex gap-2">
+            {q && shown.length > 0 && <button type="button" className="hover:text-foreground" onClick={() => onChange(Array.from(new Set([...value, ...shown])))}>Select shown</button>}
+            {value.length > 0 && <button type="button" className="hover:text-foreground" onClick={() => onChange([])} data-testid={`filter-clear-${field}`}>Clear</button>}
+          </span>
+        </div>
+        <div className="max-h-[300px] overflow-auto py-1" role="listbox" aria-multiselectable="true">
+          {shown.map((v) => (
+            <label key={v} className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm hover:bg-muted/60" data-testid={`filter-option-${field}`}>
+              <Checkbox checked={picked.has(v)} onCheckedChange={() => toggle(v)} />
+              <span className="min-w-0 truncate" title={v}>{v}</span>
+            </label>
+          ))}
+          {!shown.length && <div className="px-3 py-2 text-sm text-muted-foreground">No matching values.</div>}
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -67,7 +100,7 @@ export default function DashboardView() {
   const [editing, setEditing] = useState(false);
   const [preset, setPreset] = useState("all");
   const [custom, setCustom] = useState<{ from?: string; to?: string }>({});
-  const [sel, setSel] = useState<Record<string, string>>({});
+  const [sel, setSel] = useState<Record<string, string[]>>({});
   const [cross, setCross] = useState<{ field: string; value: string } | null>(null);
   const [wEdit, setWEdit] = useState<Widget | null>(null);
   const [insight, setInsight] = useState<any>(null);
@@ -92,7 +125,7 @@ export default function DashboardView() {
   const modelIds = Array.from(new Set(d.widgets.map((w) => w.modelId)));
   const dateRange = preset === "custom" ? custom : presetRange(preset, ws?.period?.to);
   const shownFilters = [...d.filters, ...extra.filter((x) => !d.filters.some((f) => f.field === x.field))];
-  const filters: Filter[] = Object.entries(sel).filter(([, v]) => v).map(([field, value]) => ({ field, op: "eq" as const, value }));
+  const filters: Filter[] = Object.entries(sel).filter(([, v]) => v?.length).map(([field, value]) => ({ field, op: "in" as const, value }));
   const ctx = { filters, dateRange, onCross: editing ? undefined : (field: string, value: string) => setCross(cross?.field === field && cross.value === value ? null : { field, value }), crossActive: cross };
   const shareUrl = dash.shareToken ? new URL(apiUrl(`/api/share/${dash.shareToken}`), window.location.href).href : "";
   const filterable = Array.from(new Map(models.filter((m) => modelIds.includes(m.id)).flatMap((m) => m.fields.filter((f) => f.type === "string" && f.role !== "key").map((f) => [f.name, f.label] as [string, string]))).entries());
@@ -109,7 +142,6 @@ export default function DashboardView() {
 
   return (
     <div>
-      <Link href="/" className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground" data-testid="link-back-overview"><ArrowLeft className="h-4 w-4" /> Overview</Link>
       {d.area && <div className="eyebrow mb-1">{d.area}</div>}
       <PageHeader title={d.name} desc={d.description}
         actions={editing ? (<>
@@ -154,9 +186,9 @@ export default function DashboardView() {
         </>)}
         {(editing ? draft.filters : shownFilters).map((f) => (
           <div key={f.field} className="flex items-center">
-            <FilterSelect wsId={wsId} field={f.field} label={f.label} modelIds={modelIds} value={sel[f.field] || ""} onChange={(v) => setSel({ ...sel, [f.field]: v })} />
+            <FilterSelect wsId={wsId} field={f.field} label={f.label} modelIds={modelIds} value={sel[f.field] || []} onChange={(v) => setSel({ ...sel, [f.field]: v })} />
             {editing ? <Button size="icon" variant="ghost" aria-label="Remove filter" onClick={() => setDraft({ ...draft, filters: draft.filters.filter((x) => x.field !== f.field) })}><X className="h-4 w-4" /></Button>
-              : extra.some((x) => x.field === f.field) && <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Remove filter" onClick={() => { setExtra(extra.filter((x) => x.field !== f.field)); setSel({ ...sel, [f.field]: "" }); }}><X className="h-3.5 w-3.5" /></Button>}
+              : extra.some((x) => x.field === f.field) && <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Remove filter" onClick={() => { setExtra(extra.filter((x) => x.field !== f.field)); setSel({ ...sel, [f.field]: [] }); }}><X className="h-3.5 w-3.5" /></Button>}
           </div>
         ))}
         {filterable.some(([n]) => !(editing ? draft.filters : shownFilters).some((f) => f.field === n)) && (
@@ -165,7 +197,7 @@ export default function DashboardView() {
             <SelectContent>{filterable.filter(([n]) => !(editing ? draft.filters : shownFilters).some((f) => f.field === n)).map(([n, l]) => <SelectItem key={n} value={n}>{l}</SelectItem>)}</SelectContent>
           </Select>
         )}
-        {(Object.values(sel).some(Boolean) || preset !== "all") && !editing && <Button size="sm" variant="ghost" onClick={() => { setSel({}); setPreset("all"); setCross(null); }} data-testid="button-clear-filters">Clear all</Button>}
+        {(Object.values(sel).some((v) => v?.length) || preset !== "all") && !editing && <Button size="sm" variant="ghost" onClick={() => { setSel({}); setPreset("all"); setCross(null); }} data-testid="button-clear-filters">Clear all</Button>}
         {cross && (
           <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary" data-testid="chip-cross">
             {models.flatMap((m) => m.fields).find((f) => f.name === cross.field)?.label || cross.field} = {cross.value}

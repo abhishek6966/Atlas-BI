@@ -128,7 +128,7 @@ const STAGE_RANK: [RegExp, number][] = [
   [/\b(contact\w*|engag\w*|mql|click\w*|view\w*|screen\w*|interest\w*|submitted|triage)\b/i, 2],
   [/\b(qualif\w*|sql|discovery|demo|meeting|cart|add to cart|assess\w*|interview\w*|in progress|doing|evaluation|consideration)\b/i, 3],
   [/\b(proposal|quote\w*|quotation|offer\w*|trial|checkout|solution|presentation|approved|accepted)\b/i, 4],
-  [/\b(negotiat\w*|review\w*|commit\w*|contract\w*|pending|verbal|testing|shipped|dispatched)\b/i, 5],
+  [/\b(negotiat\w*|review\w*|commit\w*|contract\w*|pending|verbal|testing|shipped|dispatched|sow|statement of work|award\w*|shortlist\w*|short-list\w*)\b/i, 5],
   [/\b(won|closed won|signed|purchas\w*|paid|convert\w*|complete\w*|done|delivered|hired|closed|resolved|activated|retained)\b/i, 6],
 ];
 const EXIT_RE = /\b(lost|closed lost|dead|disqualif\w*|cancel\w*|reject\w*|churn\w*|refund\w*|fail\w*|declin\w*|withdrawn|no show|spam|abandon\w*)\b/i;
@@ -301,6 +301,9 @@ const dimsOf = (w: Pick<Widget, "type" | "dimension" | "series">) => (w.type ===
 
 /** The query a widget runs; the client sends the same shape. */
 export function widgetQuery(w: Omit<Widget, "id">): Omit<QuerySpec, "modelId"> & { limit?: number } {
+  if (w.type === "table" && w.columns?.length) {
+    return { metrics: [], dimensions: [], detail: { columns: w.columns }, limit: w.limit || 500, ...(w.sortBy ? { sort: w.sortBy } : {}) };
+  }
   const dims = dimsOf(w);
   const isTime = w.dimension === T;
   const metrics = w.type === "gauge" && w.targetMetric ? [...w.metrics.slice(0, 1), w.targetMetric] : w.metrics;
@@ -317,6 +320,7 @@ export function widgetQuery(w: Omit<Widget, "id">): Omit<QuerySpec, "modelId"> &
     timeGrain: w.timeGrain || "month",
     limit,
     sort: isTime ? { by: T, dir: "asc" } : metrics[0] ? { by: metrics[0], dir: "desc" } : undefined,
+    ...(w.order?.length && !isTime && w.type !== "funnel" ? { order: w.order } : {}),
   };
 }
 
@@ -349,7 +353,8 @@ function cv(vals: number[]) {
  * understands, or null when it can. Works on the aggregated query result, so
  * the client can call it on whatever the server returned.
  */
-export function resultProblem(w: Pick<Widget, "type" | "dimension" | "series" | "metrics" | "target" | "targetMetric" | "mode" | "max">, r: QueryResult, dimLabel = "this field"): string | null {
+export function resultProblem(w: Pick<Widget, "type" | "dimension" | "series" | "metrics" | "target" | "targetMetric" | "mode" | "max" | "columns">, r: QueryResult, dimLabel = "this field"): string | null {
+  if (w.type === "table" && w.columns?.length) return null;
   const mcols = r.columns.filter((c) => c.kind === "metric");
   const dim = w.dimension || "";
   const rows = r.rows;

@@ -18,6 +18,10 @@ export function detectCurrency(s: string): string | undefined {
   return undefined;
 }
 
+const CODES = "usd|eur|gbp|inr|jpy|cny|rmb|aud|cad|chf|sek|nok|dkk|sgd|hkd|nzd|zar|brl|mxn|aed|sar|rub|try|krw|pln|czk|huf|ils|thb|myr|idr|php|vnd|ngn|egp|kes|pkr|bdt|lkr|cop|clp|ars|pen|twd|qar|kwd|omr|bhd|ron|uah";
+const CUR_PREFIX = new RegExp(`^(?:(?:${CODES})\\b\\.?|rs\\.?|r\\$|us\\$|a\\$|c\\$|s\\$|hk\\$|kr\\.?|zł|chf|fr\\.?|dhs?|sr|rm|rp|₱|lei)\\s*`, "i");
+const CUR_SUFFIX = new RegExp(`\\s*(?:\\b(?:${CODES})|rs\\.?|kr\\.?|zł|sek|dkk|nok|lei|ft|kč|€|\\$|£|¥|₹)\\.?$`, "i");
+
 /** Parse a number honoring locale. Returns null when not a number. */
 export function parseNumber(raw: any, locale: "auto" | "US" | "EU" = "auto"): number | null {
   if (raw == null) return null;
@@ -39,7 +43,24 @@ export function parseNumber(raw: any, locale: "auto" | "US" | "EU" = "auto"): nu
     const base = parseNumber(scale[1]);
     if (base != null) return base * (/crore|^cr$/.test(scale[2]) ? 10_000_000 : 100_000);
   }
-  s = s.replace(/%$/, "").replace(/[A-Za-z$€£¥₹₩₽₺₦₱฿₫\s'\u00a0]/g, "").replace(/zł/g, "");
+  // 85k, $1.2m, 3bn — short scale suffixes in hand-typed sheets.
+  const short = s.toLowerCase().replace(/[₹$€£]/g, "").match(/^(?:[a-z]{3}\s*)?([+-]?\d[\d.,]*)\s*(k|m|mn|mm|bn)$/);
+  if (short) {
+    const base = parseNumber(short[1]);
+    if (base != null) return (neg ? -1 : 1) * base * (short[2] === "k" ? 1e3 : short[2] === "bn" ? 1e9 : 1e6);
+  }
+  // Letters are only allowed as a currency code or symbol before or after the number
+  // ("USD 1,200", "1.200 EUR", "Rs. 500"); "E10042", "Person 7" or "6100 Software" are not numbers.
+  s = s.replace(/%$/, "").trim();
+  const sign = /^[-+]/.test(s) ? s[0] : "";
+  if (sign) s = s.slice(1).trim();
+  s = sign + s.replace(CUR_PREFIX, "").replace(CUR_SUFFIX, "").trim();
+  if (/^[-+]?\d+(\.\d+)?e[-+]?\d+$/i.test(s)) {
+    const e = Number(s);
+    return isFinite(e) ? (neg ? -e : e) : null;
+  }
+  if (/[A-Za-z]/.test(s)) return null;
+  s = s.replace(/[$€£¥₹₩₽₺₦₱฿₫\s'\u00a0]/g, "");
   if (s.startsWith("-")) {
     neg = !neg;
     s = s.slice(1);
@@ -120,10 +141,10 @@ export function parseDate(raw: any, order: "auto" | "YMD" | "DMY" | "MDY" = "aut
     if (b > 12) return valid(y, a, b);
     return valid(y, b, a); // ambiguous: default day-first (most of the world); profile overrides
   }
-  m = s.match(/^(\d{1,2})\.?\s+([A-Za-zÀ-ÿ]+)\.?,?\s+(\d{4})/);
+  m = s.match(/^(\d{1,2})\.?[\s\-/]+([A-Za-zÀ-ÿ]+)\.?,?[\s\-/]+(\d{4}|\d{2})\b/);
   if (m) {
     const mo = MONTHS[m[2].toLowerCase().normalize("NFD").replace(/[^a-z]/g, "").slice(0, 4)] || MONTHS[m[2].toLowerCase().slice(0, 3)];
-    if (mo) return valid(+m[3], mo, +m[1]);
+    if (mo) return valid(m[3].length === 2 ? 2000 + +m[3] - (+m[3] > 60 ? 100 : 0) : +m[3], mo, +m[1]);
   }
   m = s.match(/^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})/);
   if (m) {
@@ -151,7 +172,15 @@ export function profileColumns(rows: Record<string, any>[]): ColumnProfile[] {
   return names.map((name) => {
     const vals = sample.map((r) => r[name]).filter((v) => v != null && String(v).trim() !== "");
     const nullRate = sample.length ? 1 - vals.length / sample.length : 1;
-    const distinct = new Set(vals.map(String)).size;
+    // Distinct over every row (not the sample), so ID columns and category counts are exact.
+    const all = new Set<string>();
+    if (sample === rows) for (const v of vals) all.add(String(v));
+    else
+      for (const r of rows) {
+        const v = r[name];
+        if (v != null && String(v).trim() !== "") all.add(String(v));
+      }
+    const distinct = all.size;
     let num = 0, int = 0, date = 0, bool = 0, money = 0, eu = 0, us = 0, dmy = 0, mdy = 0;
     for (const v of vals) {
       const s = String(v).trim();

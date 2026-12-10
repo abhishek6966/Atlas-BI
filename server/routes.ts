@@ -5,6 +5,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import type { AiConnection, AiTask, AiUsage, AuditEvent, Dashboard, DataModel, Dataset, Metric, ModelBuild, SourceFile, Workspace } from "@shared/schema";
 import { distinctValues, runKpi, runQuery } from "@shared/engine";
+import { naturalOrder } from "./present/explore";
 import { DATA_DIR, audit, del, delSecret, delWorkspace, deleteRows, get, getRows, list, newId, put, putSecret, getSecret } from "./db";
 import { limits } from "./config";
 import { canSee, ownerFrom } from "./security/session";
@@ -14,7 +15,7 @@ import { buildModel, modelRows, suggestMapping, transformDataset } from "./etl";
 import { processUpload, refreshDocDataset, updateDocFields, DOC_DATASET_NAME } from "./pipeline";
 import { MODEL_TEMPLATES, instantiateTemplate, modelFromDataset } from "./templates";
 import { seedDemo, newWorkspace } from "./seed";
-import { PROVIDERS, TASKS, autoAssign, detectProvider, getAssignments, monthUsage, pinAssignment, providerDef, sanitizeKey, testKey } from "./ai";
+import { PROVIDERS, TASKS, appScopeId, appWorkspace, autoAssign, detectProvider, getAssignments, monthUsage, pinAssignment, providerDef, sanitizeKey, testKey } from "./ai";
 import { encryptSecret, decryptSecret, keyHint } from "./crypto";
 import { ask, generateDashboard, insights, mapWithAi, templateDashboard } from "./aiTasks";
 import { chartSuggestions } from "./present/chartSelect";
@@ -325,14 +326,28 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const ids = String(req.query.models || "").split(",").filter(Boolean);
     const field = String(req.query.field || "");
     const vals = new Set<string>();
-    for (const id of ids) for (const v of distinctValues(modelRows(id), field, 500)) vals.add(v);
-    res.json(Array.from(vals).sort());
+    for (const id of ids) for (const v of distinctValues(modelRows(id), field, 5000)) vals.add(v);
+    const sorted = Array.from(vals).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+    // Stages list in pipeline order (Lead → … → Closed), everything else A–Z.
+    const m0 = ids.length ? get<DataModel>("model", ids[0], req.ws.id) : undefined;
+    const rows0 = m0 ? modelRows(m0.id) : [];
+    const counts = new Map<string, number>();
+    for (const r of rows0) if (r[field] != null) counts.set(String(r[field]), (counts.get(String(r[field])) || 0) + 1);
+    const prob = m0?.fields.find((f) => /prob|likelihood|confidence/i.test(f.name) && f.type !== "string")?.name;
+    const flabel = m0?.fields.find((f) => f.name === field)?.label || "";
+    const staged = /stage|status|phase|outcome|step|state|pipeline|funnel|result/i.test(`${field} ${flabel}`) && naturalOrder(sorted.map((value) => ({ value, n: counts.get(value) || 0 })), field, rows0, prob);
+    res.json(staged ? [...staged, ...sorted.filter((v) => !staged.includes(v))] : sorted);
   }));
   app.post("/api/ws/:wsId/ask", h(async (req, res) => {
     rateLimit(`ai:${owner(req, res)}`, limits().aiPerHour);
     const q = String(req.body.question || "").trim();
     if (q.length < 3) throw new Error("Type a question.");
     const a = await ask(req.ws, q.slice(0, 500));
+    if (a.answer) {
+      const { answer, ...head } = a;
+      return res.json({ ...head, ...answer, spec: answer.spec, via: a.via, note: a.note, title: a.title, explanation: a.explanation });
+    }
+    if (a.chart === "text") return res.json({ ...a, result: null, kpi: null });
     const m = get<DataModel>("model", a.spec.modelId, req.ws.id)!;
     const mm = metricMap(req.ws.id);
     const result = a.chart === "kpi" ? null : runQuery(modelRows(m.id), m, mm, a.spec);
@@ -424,25 +439,34 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // ---------- AI Provider Hub ----------
-  app.get("/api/ws/:wsId/ai", h((req, res) => {
+  // The same handlers serve a project (/api/ws/:wsId/ai) and the app-wide settings (/api/app/ai).
+  app.use("/api/app/ai", (req, res, next) => {
+    (req as unknown as WsReq).ws = appWorkspace(owner(req, res));
+    next();
+  });
+  for (const base of ["/api/ws/:wsId/ai", "/api/app/ai"]) {
+  app.get(base, h((req, res) => {
     const usage = list<AiUsage>("ai_usage", req.ws.id);
     res.json({
       providers: PROVIDERS.map((p) => ({ id: p.id, name: p.name, prefixes: p.prefixes, docs: p.docs, needsBaseUrl: !!p.needsBaseUrl, needsRegion: !!p.needsRegion, keyOptional: !!p.keyOptional, region: p.region })),
       tasks: TASKS,
+      scope: base === "/api/app/ai" ? "app" : "project",
+      inherited: base !== "/api/app/ai" && !list("ai_connection", req.ws.id).length && list("ai_connection", appScopeId(req.ws.ownerId)).length > 0,
+      appConnections: base === "/api/app/ai" ? [] : list<AiConnection>("ai_connection", appScopeId(req.ws.ownerId)).map(publicConn),
       connections: list<AiConnection>("ai_connection", req.ws.id).map(publicConn),
       assignments: getAssignments(req.ws),
       usage: { monthTokens: monthUsage(req.ws.id), budget: req.ws.aiMonthlyTokenBudget, calls: usage.length, failures: usage.filter((u) => !u.ok).length, recent: usage.slice(-15).reverse() },
     });
   }));
-  app.post("/api/ws/:wsId/ai/detect", h((req, res) => res.json(detectProvider(String(req.body.key || "")))));
-  app.post("/api/ws/:wsId/ai/test", h(async (req, res) => {
+  app.post(`${base}/detect`, h((req, res) => res.json(detectProvider(String(req.body.key || "")))));
+  app.post(`${base}/test`, h(async (req, res) => {
     rateLimit(`ai:${owner(req, res)}`, limits().aiPerHour);
     // Dry-run test without saving.
     const key = sanitizeKey(String(req.body.key || ""));
     const r = await testKey(String(req.body.providerId), key, { baseUrl: req.body.baseUrl, region: req.body.region, verifyGeneration: !!req.body.verifyGeneration });
     res.json({ ...r, models: r.models.slice(0, 200) });
   }));
-  app.post("/api/ws/:wsId/ai/connections", h(async (req, res) => {
+  app.post(`${base}/connections`, h(async (req, res) => {
     const key = sanitizeKey(String(req.body.key || ""));
     const p = providerDef(String(req.body.providerId));
     if (!p) throw new Error("Choose a provider.");
@@ -470,7 +494,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const assignments = autoAssign(req.ws);
     res.json({ connection: conn, assignments });
   }));
-  app.post("/api/ws/:wsId/ai/connections/:id/test", h(async (req, res) => {
+  app.post(`${base}/connections/:id/test`, h(async (req, res) => {
     const conn = get<AiConnection>("ai_connection", req.params.id, req.ws.id);
     if (!conn) throw notFound("Connection");
     const blob = getSecret(conn.id, req.ws.id);
@@ -491,14 +515,15 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const assignments = autoAssign(req.ws);
     res.json({ connection: conn, assignments, added: Array.from(after).filter((x) => !before.has(x)), removed: Array.from(before).filter((x) => !after.has(x)) });
   }));
-  app.delete("/api/ws/:wsId/ai/connections/:id", h((req, res) => {
+  app.delete(`${base}/connections/:id`, h((req, res) => {
     del("ai_connection", req.params.id, req.ws.id);
     delSecret(req.params.id, req.ws.id); // crypto-shred: the ciphertext and its wrapped data key are gone
     audit(req.ws.id, "ai.disconnected", req.params.id);
     res.json({ assignments: autoAssign(req.ws) });
   }));
-  app.post("/api/ws/:wsId/ai/assignments", h((req, res) => res.json(pinAssignment(req.ws, req.body.task as AiTask, req.body.connectionId || null, req.body.modelId || null))));
-  app.post("/api/ws/:wsId/ai/reassign", h((req, res) => res.json(autoAssign(req.ws))));
+  app.post(`${base}/assignments`, h((req, res) => res.json(pinAssignment(req.ws, req.body.task as AiTask, req.body.connectionId || null, req.body.modelId || null))));
+  app.post(`${base}/reassign`, h((req, res) => res.json(autoAssign(req.ws))));
+  }
 
   app.get("/api/ws/:wsId/audit", h((req, res) => res.json(list<AuditEvent>("audit", req.ws.id).slice(-200).reverse())));
 

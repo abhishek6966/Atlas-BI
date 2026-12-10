@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Eye, EyeOff, KeyRound, PlugZap, RefreshCw, Trash2, Pin, PinOff, ShieldCheck, FlaskConical, ChevronDown } from "lucide-react";
-import type { AiConnection, TaskAssignment } from "@shared/schema";
+import type { AiConnection, TaskAssignment, Workspace } from "@shared/schema";
+import { Link } from "wouter";
 import { PageHeader, StatusBadge, Empty } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,10 +17,23 @@ import { cn } from "@/lib/utils";
 
 const AUTO = "__auto";
 
+/** The per-project AI models page: inherits the app-wide key unless this project has its own. */
 export default function AiProviders() {
   const { wsId, ws } = useWs();
+  return <AiPanel scope="project" wsId={wsId} ws={ws} />;
+}
+
+/** The app-wide AI settings page (key, provider, model, test). Every project inherits it. */
+export function AppAiSettings() {
+  return <AiPanel scope="app" wsId="" ws={null} />;
+}
+
+function AiPanel({ scope, wsId, ws }: { scope: "app" | "project"; wsId: string; ws: Workspace | null }) {
+  const app = scope === "app";
+  const base = app ? "/api/app/ai" : `/api/ws/${wsId}/ai`;
+  const inval = () => (app ? queryClient.invalidateQueries({ queryKey: ["/api/app/ai"] }) : invalidateWs(wsId));
   const { toast } = useToast();
-  const { data } = useQuery<any>({ queryKey: wk(wsId, "ai") });
+  const { data } = useQuery<any>({ queryKey: app ? ["/api/app/ai"] : wk(wsId, "ai") });
   const [key, setKey] = useState("");
   const [show, setShow] = useState(false);
   const [providerId, setProviderId] = useState("");
@@ -35,42 +49,60 @@ export default function AiProviders() {
     setResult(null);
     if (key.trim().length < 8) { setDet(null); return; }
     const t = setTimeout(() => {
-      api("POST", `/api/ws/${wsId}/ai/detect`, { key }).then((r) => { setDet(r); setProviderId(r.candidates?.[0]?.providerId || ""); }).catch(() => setDet(null));
+      api("POST", `${base}/detect`, { key }).then((r) => { setDet(r); setProviderId(r.candidates?.[0]?.providerId || ""); }).catch(() => setDet(null));
     }, 250);
     return () => clearTimeout(t);
-  }, [key, wsId]);
+  }, [key, base]);
 
   const prov = data?.providers?.find((p: any) => p.id === providerId);
   const body = { key, providerId, label: label || undefined, baseUrl: baseUrl || undefined, region: region || prov?.region || undefined, verifyGeneration: verify };
-  const test = useMutation({ mutationFn: () => api("POST", `/api/ws/${wsId}/ai/test`, body), onSuccess: setResult, onError: (e: Error) => setResult({ ok: false, message: e.message, models: [] }) });
+  const test = useMutation({ mutationFn: () => api("POST", `${base}/test`, body), onSuccess: setResult, onError: (e: Error) => setResult({ ok: false, message: e.message, models: [] }) });
   const connect = useMutation({
-    mutationFn: () => api("POST", `/api/ws/${wsId}/ai/connections`, body),
+    mutationFn: () => api("POST", `${base}/connections`, body),
     onSuccess: (r: any) => {
-      invalidateWs(wsId); setKey(""); setLabel(""); setBaseUrl(""); setRegion(""); setDet(null); setResult(null);
+      inval(); setKey(""); setLabel(""); setBaseUrl(""); setRegion(""); setDet(null); setResult(null);
       toast({ title: `Connected ${r.connection.providerName}`, description: `${r.connection.models.length} models discovered and tasks re-assigned.` });
     },
     onError: (e: Error) => setResult({ ok: false, message: e.message, models: [] }),
   });
   const retest = useMutation({
-    mutationFn: (id: string) => api("POST", `/api/ws/${wsId}/ai/connections/${id}/test`, {}),
-    onSuccess: (r: any) => { invalidateWs(wsId); toast({ title: r.connection.status === "active" ? "Key still valid" : "Key problem", description: `${r.connection.lastTestMessage}${r.added?.length ? ` · ${r.added.length} new models` : ""}${r.removed?.length ? ` · ${r.removed.length} removed` : ""}` }); },
+    mutationFn: (id: string) => api("POST", `${base}/connections/${id}/test`, {}),
+    onSuccess: (r: any) => { inval(); toast({ title: r.connection.status === "active" ? "Key still valid" : "Key problem", description: `${r.connection.lastTestMessage}${r.added?.length ? ` · ${r.added.length} new models` : ""}${r.removed?.length ? ` · ${r.removed.length} removed` : ""}` }); },
   });
-  const remove = useMutation({ mutationFn: (id: string) => api("DELETE", `/api/ws/${wsId}/ai/connections/${id}`), onSuccess: () => { invalidateWs(wsId); toast({ title: "Disconnected", description: "The encrypted key was destroyed." }); } });
-  const pin = useMutation({ mutationFn: (b: any) => api("POST", `/api/ws/${wsId}/ai/assignments`, b), onSuccess: () => invalidateWs(wsId) });
-  const reassign = useMutation({ mutationFn: () => api("POST", `/api/ws/${wsId}/ai/reassign`), onSuccess: () => invalidateWs(wsId) });
+  const remove = useMutation({ mutationFn: (id: string) => api("DELETE", `${base}/connections/${id}`), onSuccess: () => { inval(); toast({ title: "Disconnected", description: "The encrypted key was destroyed." }); } });
+  const pin = useMutation({ mutationFn: (b: any) => api("POST", `${base}/assignments`, b), onSuccess: () => inval() });
+  const reassign = useMutation({ mutationFn: () => api("POST", `${base}/reassign`), onSuccess: () => inval() });
   const patchWs = useMutation({
     mutationFn: (b: any) => api("PATCH", `/api/ws/${wsId}`, b),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["/api/workspaces"] }); invalidateWs(wsId); },
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["/api/workspaces"] }); inval(); },
   });
 
   const conns: AiConnection[] = data?.connections || [];
   const assignments: TaskAssignment[] = data?.assignments || [];
   const usage = data?.usage;
-  const modelName = (cid?: string, mid?: string) => { const c = conns.find((x) => x.id === cid); const m = c?.models.find((x) => x.id === mid); return c && m ? `${m.displayName} · ${c.label}` : "—"; };
+  const allConns: AiConnection[] = [...conns, ...(data?.appConnections || [])];
+  const modelName = (cid?: string, mid?: string) => { const c = allConns.find((x) => x.id === cid); const m = c?.models.find((x) => x.id === mid); return c && m ? `${m.displayName} · ${c.label}` : "—"; };
 
   return (
     <div>
-      <PageHeader title="AI providers" desc="Bring your own key for any provider. Paste it, the platform detects who issued it, lists the models your key can use, and assigns the best model to each AI task. Keys are encrypted at rest and only ever sent to the provider that issued them." />
+      <PageHeader
+        title={app ? "AI key (app-wide)" : "AI models"}
+        desc={app
+          ? "Set one key for the whole app. Every project uses it automatically; a project can still use its own key instead. Without a key everything still works: the built-in engine does all the analysis, and AI only adds planning help and wording."
+          : "Bring your own key for any provider. Paste it, the platform detects who issued it, lists the models your key can use, and assigns the best model to each AI task. Keys are encrypted at rest and only ever sent to the provider that issued them."} />
+      {!app && data?.inherited && (
+        <div className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm" data-testid="banner-inherited">
+          <b>Using the app-wide key</b> ({data.appConnections.map((c: AiConnection) => `${c.providerName} ${c.keyHint}`).join(", ")}). Nothing to set up here. Add a key below only if this project should use a different one.
+          <Link href="~/ai" className="ml-2 text-primary hover:underline" data-testid="link-app-ai">Open app-wide settings</Link>
+        </div>
+      )}
+      {!app && !data?.inherited && conns.length > 0 && (
+        <div className="mb-4 rounded-lg border bg-card p-3 text-sm" data-testid="banner-override">This project uses its own key instead of the app-wide one. Remove it to go back to the app-wide key.</div>
+      )}
+      <div className="mb-4 flex items-start gap-2 rounded-lg border bg-card p-3 text-xs text-muted-foreground" data-testid="ai-privacy-note">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+        <span>What the AI sees: only column names, data types, summary profiles of each column and a few masked sample rows (never your full data, and emails and phone numbers are masked). The AI suggests which columns mean what, which KPIs and pages matter, and writes wording. The numbers are always calculated by the built-in engine on all your rows; any AI suggestion that does not match your data is discarded.</span>
+      </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.1fr_1fr]">
         <section className="rounded-lg border bg-card p-4">
@@ -115,6 +147,7 @@ export default function AiProviders() {
           <div className="mt-4 flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />Keys are encrypted with AES-256-GCM per connection and never shown again after saving. Removing a connection destroys the ciphertext.</div>
         </section>
 
+        {!app && (
         <section className="rounded-lg border bg-card p-4">
           <div className="mb-3 text-sm font-medium">Routing & budget</div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -133,10 +166,11 @@ export default function AiProviders() {
             </div>
           )}
         </section>
+        )}
       </div>
 
       <h2 className="mb-2 mt-6 text-sm font-semibold">Connections</h2>
-      {!conns.length ? <Empty title="No AI keys connected">Everything works without AI using rules-based mapping, extraction and question parsing. Add a key to upgrade those steps.</Empty> : (
+      {!conns.length ? <Empty title={!app && data?.inherited ? "No project key (using the app-wide key)" : "No AI keys connected"}>Everything works without AI: the built-in engine does the mapping, analysis and question answering. Add a key to add AI planning help and wording.</Empty> : (
         <div className="grid gap-3 lg:grid-cols-2">
           {conns.map((c) => (
             <div key={c.id} className="rounded-lg border bg-card p-4" data-testid={`conn-${c.id}`}>
@@ -168,7 +202,7 @@ export default function AiProviders() {
           <tbody>
             {data?.tasks?.map((t: any) => {
               const a = assignments.find((x) => x.task === t.task);
-              const options = conns.filter((c) => c.status === "active").flatMap((c) => c.models.filter((m) => !m.deprecated && t.needs.every((n: string) => m.capabilities.includes(n))).map((m) => ({ v: `${c.id}::${m.id}`, l: `${m.displayName} · ${c.label}` })));
+              const options = (conns.length ? conns : allConns).filter((c) => c.status === "active").flatMap((c) => c.models.filter((m) => !m.deprecated && t.needs.every((n: string) => m.capabilities.includes(n))).map((m) => ({ v: `${c.id}::${m.id}`, l: `${m.displayName} · ${c.label}` })));
               return (
                 <tr key={t.task} className="border-b last:border-0" data-testid={`assign-${t.task}`}>
                   <td className="px-4 py-2.5 font-medium">{t.label}</td>

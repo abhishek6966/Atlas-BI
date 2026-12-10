@@ -383,11 +383,29 @@ function scoreModel(m: DiscoveredModel, mode: Workspace["aiMode"], prefer: "qual
   return Math.round(s * 10) / 10;
 }
 
-export function getAssignments(ws: Workspace): TaskAssignment[] {
-  return TASKS.map((t) => get<TaskAssignment & { id: string }>("ai_assignment", `asg:${ws.id}:${t.task}`, ws.id) || { task: t.task, pinned: false, reason: "No AI provider connected yet. Rule-based fallback is used.", fallbacks: [] });
+/** The app-wide AI settings of one user (one place for the key; every project inherits it unless it has its own). */
+export const appScopeId = (ownerId?: string) => `app_ai:${ownerId || "local"}`;
+
+/** Where this project's AI connections live: its own when it has any (an override), otherwise the app-wide ones. */
+export function aiScope(ws: Workspace): string {
+  return list("ai_connection", ws.id).length ? ws.id : appScopeId(ws.ownerId);
+}
+function scopeWs(ws: Workspace): Workspace {
+  const sc = aiScope(ws);
+  return sc === ws.id ? ws : ({ ...ws, id: sc, aiMonthlyTokenBudget: ws.aiMonthlyTokenBudget } as Workspace);
+}
+/** A stand-in workspace record for the app-wide settings, so the same routes and storage serve both. */
+export function appWorkspace(ownerId?: string): Workspace {
+  return { id: appScopeId(ownerId), ownerId, name: "App-wide AI settings", aiMode: "balanced", aiPolicy: "samples", aiMonthlyTokenBudget: 0 } as unknown as Workspace;
 }
 
-export function autoAssign(ws: Workspace) {
+export function getAssignments(ws: Workspace): TaskAssignment[] {
+  const sc = aiScope(ws);
+  return TASKS.map((t) => get<TaskAssignment & { id: string }>("ai_assignment", `asg:${sc}:${t.task}`, sc) || { task: t.task, pinned: false, reason: "No AI provider connected yet. Rule-based fallback is used.", fallbacks: [] });
+}
+
+export function autoAssign(ws0: Workspace) {
+  const ws = scopeWs(ws0);
   const conns = list<AiConnection>("ai_connection", ws.id).filter((c) => c.status === "active" || c.status === "rate_limited");
   const out: TaskAssignment[] = [];
   for (const t of TASKS) {
@@ -428,7 +446,8 @@ export function autoAssign(ws: Workspace) {
   return out;
 }
 
-export function pinAssignment(ws: Workspace, task: AiTask, connectionId: string | null, modelId: string | null) {
+export function pinAssignment(ws0: Workspace, task: AiTask, connectionId: string | null, modelId: string | null) {
+  const ws = scopeWs(ws0);
   const docId = `asg:${ws.id}:${task}`;
   if (!connectionId || !modelId) {
     const ex = get<any>("ai_assignment", docId, ws.id);
@@ -455,14 +474,15 @@ export async function runTask(ws: Workspace, task: AiTask, system: string, user:
   if (!asg?.connectionId || !asg.modelId) throw new AiUnavailable("No AI model assigned to this task.");
   const used = monthUsage(ws.id);
   if (ws.aiMonthlyTokenBudget > 0 && used >= ws.aiMonthlyTokenBudget) throw new AiUnavailable(`Monthly AI token budget reached (${used.toLocaleString()} / ${ws.aiMonthlyTokenBudget.toLocaleString()}).`);
+  const sc = aiScope(ws);
   const chain = [{ connectionId: asg.connectionId, modelId: asg.modelId }, ...asg.fallbacks];
   const errors: string[] = [];
   for (const step of chain) {
-    const conn = get<AiConnection>("ai_connection", step.connectionId, ws.id);
+    const conn = get<AiConnection>("ai_connection", step.connectionId, sc);
     if (!conn) continue;
     const p = providerDef(conn.providerId)!;
-    const blob = getSecret(conn.id, ws.id);
-    const key = blob ? decryptSecret(blob, `${ws.id}:${conn.id}`) : "";
+    const blob = getSecret(conn.id, sc);
+    const key = blob ? decryptSecret(blob, `${sc}:${conn.id}`) : "";
     const t0 = Date.now();
     const r = await chatRaw(p, key, conn, step.modelId, system, user, opts.maxTokens || 1500, !!opts.json);
     put("ai_usage", ws.id, { id: newId("use"), workspaceId: ws.id, at: new Date().toISOString(), task, connectionId: conn.id, modelId: step.modelId, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ok: r.ok, latencyMs: Date.now() - t0, error: r.error } satisfies AiUsage);
@@ -471,7 +491,7 @@ export async function runTask(ws: Workspace, task: AiTask, system: string, user:
     if (/\(401\)|invalid/i.test(r.error || "")) {
       conn.status = "invalid";
       conn.lastTestMessage = r.error || "";
-      put("ai_connection", ws.id, conn);
+      put("ai_connection", sc, conn);
     }
   }
   throw new AiUnavailable(`All models in the fallback chain failed. ${errors.join(" | ")}`);

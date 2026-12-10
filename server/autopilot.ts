@@ -7,9 +7,9 @@ import path from "node:path";
 import type {
   AnalysisRun, AnalysisStep, Dashboard, DataLink, DataModel, Dataset, DatasetMapping, Metric, ModelField, SourceFile, Widget, Workspace,
 } from "@shared/schema";
-import { distinctValues, TIME_DIM } from "@shared/engine";
+import { distinctValues, runKpi, TIME_DIM } from "@shared/engine";
 import { DATA_DIR, audit, del, get, getRows, list, newId, put, putRows } from "./db";
-import { buildModel, entityKey, modelRows, suggestMapping } from "./etl";
+import { buildModel, columnPrefix, entityKey, modelRows, stripPrefix, suggestMapping } from "./etl";
 import { DOC_DATASET_NAME, processUpload, refreshDocDataset } from "./pipeline";
 import { modelFromDataset } from "./templates";
 import { profileColumns, ISO_CURRENCIES } from "./parse";
@@ -23,6 +23,8 @@ import { addDerivedModels, addSegmentFindings } from "./analyze/segments";
 import { extractInsights } from "./extract/insights";
 import { templateDashboard } from "./aiTasks";
 import { writeProjectFolder } from "./folder";
+import { explorePages, profileDims } from "./present/explore";
+import { aiAvailable, aiBoard, aiFindings, aiNarrative, runAiPlanning, type AiPlanOutcome } from "./present/aiPlan";
 import { RICH_TYPES, designWidgets, fitTemplateWidget, profileModel, contentKey, type ModelProfile } from "./present/chartSelect";
 
 export const STEPS: { key: string; label: string }[] = [
@@ -32,6 +34,7 @@ export const STEPS: { key: string; label: string }[] = [
   { key: "models", label: "Reconciling into data models" },
   { key: "connect", label: "Connecting documents" },
   { key: "metrics", label: "Metrics & KPIs" },
+  { key: "ai", label: "AI planning (optional)" },
   { key: "dashboards", label: "Designing dashboards" },
   { key: "findings", label: "Finding insights & risks" },
   { key: "folder", label: "Organizing project folder" },
@@ -77,6 +80,8 @@ export const HEALTH: DomainDef = {
     { name: "rows_rejected", label: "Rows rejected", type: "integer", role: "measure" },
     { name: "ocr_confidence", label: "OCR confidence", type: "number", role: "measure" },
     { name: "warnings", label: "Warnings", type: "integer", role: "measure" },
+    { name: "conflicts", label: "Conflicting values", type: "integer", role: "measure" },
+    { name: "placeholders", label: "Placeholders blanked", type: "integer", role: "measure" },
     { name: "uploaded", label: "Uploaded", type: "date", role: "time" },
   ],
   signature: {},
@@ -92,6 +97,8 @@ export const HEALTH: DomainDef = {
     { name: "use_rate", label: "Data used", type: "ratio", num: "rows_used", den: "rows_read", format: "percent", description: "Rows used ÷ rows read.", good: "up", additivity: "non_additive" },
     { name: "avg_ocr", label: "Avg OCR confidence", agg: "avg", field: "ocr_confidence", format: "percent", description: "Average OCR engine confidence for scanned and photographed documents.", good: "up", additivity: "non_additive" },
     { name: "warnings", label: "Warnings", agg: "sum", field: "warnings", format: "integer", description: "Warnings raised while reading the files.", good: "down" },
+    { name: "conflicts", label: "Conflicting values", agg: "sum", field: "conflicts", format: "integer", description: "Rows whose columns disagree about the same thing (e.g. Stage “Closed Won” with Status “Open”). The first column that names an outcome decides; see the model checks for the rule.", good: "down" },
+    { name: "placeholders", label: "Placeholders blanked", agg: "sum", field: "placeholders", format: "integer", description: "Cells holding a placeholder such as N/A, #N/A, none or - that were treated as empty.", good: "neutral" },
   ],
   primary: "documents",
   headline: [],
@@ -104,10 +111,12 @@ export const HEALTH: DomainDef = {
         { type: "kpi", title: "Rows read", metrics: ["rows_read"], span: 1 },
         { type: "kpi", title: "Data used", metrics: ["use_rate"], span: 1 },
         { type: "kpi", title: "Avg OCR confidence", metrics: ["avg_ocr"], span: 1 },
+        { type: "kpi", title: "Conflicting values", metrics: ["conflicts"], span: 1 },
+        { type: "kpi", title: "Placeholders blanked", metrics: ["placeholders"], span: 1 },
         { type: "hbar", title: "Rows read by business area", metrics: ["rows_read"], dim: "area", span: 2 },
         { type: "pie", title: "Documents by reading method", metrics: ["documents"], dim: "method", span: 1 },
         { type: "pie", title: "Documents by status", metrics: ["documents"], dim: "status", span: 1 },
-        { type: "table", title: "Document detail", metrics: ["rows_read", "rows_used", "rows_rejected", "avg_ocr", "warnings"], dim: "document", limit: 100, span: 4 },
+        { type: "table", title: "Document detail", metrics: ["rows_read", "rows_used", "rows_rejected", "conflicts", "placeholders", "avg_ocr", "warnings"], dim: "document", limit: 100, span: 4 },
       ],
     },
   ],
@@ -150,6 +159,11 @@ interface Classification {
 
 function scoreDomain(ds: Dataset, src: SourceFile | undefined, d: DomainDef): Classification {
   const m = suggestMapping(ds, probe(d));
+  // A pipeline with only a Status column (Open / Won / Lost...) uses it as the stage too.
+  if (d.key === "pipeline" && !m.columns.stage?.source && m.columns.status?.source) {
+    m.columns.stage = { ...m.columns.status };
+    m.confidence = { ...(m.confidence || {}), stage: m.confidence?.status ?? 0.8 };
+  }
   let w = 0, got = 0;
   const found: string[] = [];
   for (const [field, wt] of Object.entries(d.signature)) {
@@ -330,13 +344,174 @@ function present(model: DataModel) {
   return new Set(model.fields.map((f) => f.name));
 }
 
+
+// -------------------------------------------------------- unlike tables of one area
+/**
+ * Two tables recognised as the same area are only stacked when they are the same kind of table
+ * (monthly exports, one file per region). An orders sheet and an invoices sheet both look like
+ * "sales", but stacking them would count revenue twice, so the one less like the area is analysed
+ * as a table of its own instead.
+ */
+export function splitUnlikeTables(ws: Workspace, datasets: Dataset[]) {
+  const norm = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const by = new Map<string, Dataset[]>();
+  for (const ds of datasets) {
+    if (!ds.domain || !DOMAIN[ds.domain] || ds.domain === "skills" || !ds.mapping || ds.mapping.suggestedBy === "user" || ds.domainReasons?.includes("Generated by the platform")) continue;
+    by.set(ds.domain, [...(by.get(ds.domain) || []), ds]);
+  }
+  for (const group of Array.from(by.values())) {
+    if (group.length < 2) continue;
+    const mappedN = (d: Dataset) => Object.values(d.mapping?.columns || {}).filter((c) => c.source).length;
+    const lead = group.slice().sort((a, b) => mappedN(b) - mappedN(a) || b.rowCount - a.rowCount)[0];
+    const leadCols = new Set(lead.columns.map((c) => norm(c.name)));
+    for (const ds of group) {
+      if (ds === lead) continue;
+      const cols = new Set(ds.columns.map((c) => norm(c.name)));
+      const inter = Array.from(cols).filter((c) => leadCols.has(c)).length;
+      const jaccard = inter / Math.max(1, new Set([...Array.from(cols), ...Array.from(leadCols)]).size);
+      if (jaccard >= 0.5) continue;
+      ds.domainReasons = [...(ds.domainReasons || []), `Different columns from “${lead.name}” (${Math.round(jaccard * 100)}% shared), so analysed as its own table instead of stacked with it.`];
+      ds.domain = "custom";
+      ds.mapping = undefined;
+      put("dataset", ws.id, ds);
+    }
+  }
+}
+
+// -------------------------------------------------------- unmapped columns
+/** Every date other than the model's main one gets a month field, so it can be broken down and charted too. */
+export function addMonthFields(model: DataModel) {
+  model.derive = (model.derive || []).filter((d) => d.kind !== "month_of");
+  model.fields = model.fields.filter((f) => !(/_month$/.test(f.name) && f.description?.startsWith("Month of")));
+  for (const f of model.fields.slice()) {
+    if (f.type !== "date" || f.name === model.timeField) continue;
+    const name = `${f.name}_month`;
+    if (model.fields.some((x) => x.name === name)) continue;
+    model.derive.push({ field: name, kind: "month_of", args: [f.name] });
+    model.fields.push({ name, label: `${f.label} (month)`, type: "string", role: "dimension", description: `Month of ${f.label}.` });
+  }
+}
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 48) || "column";
+const ID_COL = /(^|[\s_#-])(id|no|nr|number|code|key|uuid|guid|ref|reference|#)$/i;
+
+/** Fields for the columns a domain template didn't map (Brand, Deal type, Lost reason, Producer...). */
+const GEO_NOISE = /\b(lat|latitude|lon|lng|long|longitude|zip|postal|postcode|house|street|road|apartment|suite|unit no|address|district|sublocality|neighbou?rhood|geo ?hash|coordinates?)\b/i;
+const GEO_OK = /\b(city|town|state|province|county|country|region)\b/i;
+const TEXT_DATE = /\b(date|time|day|when|deadline|period)\b/i;
+
+/** Fields for the columns a domain template didn't map (Brand, Deal type, Lost reason, Producer...). */
+export function extraFields(dsets: Dataset[], have: ModelField[], reserved: string[] = []): { field: ModelField; sources: Record<string, string> }[] {
+  const out = new Map<string, { field: ModelField; sources: Record<string, string>; distinct: number; rows: number }>();
+  const taken = new Set([...have.map((f) => f.name), ...reserved]);
+  for (const ds of dsets) {
+    const used = new Set(Object.values(ds.mapping?.columns || {}).map((c) => c.source).filter(Boolean) as string[]);
+    const prefix = columnPrefix(ds.columns.map((c) => c.name));
+    for (const c of ds.columns) {
+      if (used.has(c.name) || c.nullRate >= 0.999 || /^_/.test(c.name) || /^(column|col|field|unnamed)[\s_]*\d*$/i.test(c.name.trim())) continue;
+      let label = stripPrefix(c.name.trim(), prefix).replace(/\s+/g, " ");
+      // CRM geo parts list their alternatives ("City/town/village/locality of Delivery Location"): keep the first.
+      if ((GEO_OK.test(label) || GEO_NOISE.test(label)) && !/address/i.test(label)) label = label.replace(/^([A-Za-z]+)(\s*\/\s*[A-Za-z ]+?)+(?=\s+of\b)/, "$1");
+      const base = slug(label);
+      const key = base;
+      let e = out.get(key);
+      if (!e) {
+        let name = base;
+        for (let i = 2; taken.has(name); i++) name = `${base}_${i}`;
+        taken.add(name);
+        const rows = Math.max(1, ds.rowCount);
+        const filled = Math.max(1, rows * (1 - c.nullRate));
+        const idLike = ID_COL.test(label) || (c.inferredType === "string" && rows >= 20 && c.distinct >= 0.9 * filled);
+        const type = c.inferredType;
+        const numeric = type === "number" || type === "integer" || type === "money";
+        // Address parts, coordinates and postcodes describe a place, they are not amounts or categories.
+        const geoNoise = GEO_NOISE.test(label) && !(GEO_OK.test(label) && !/address/i.test(label));
+        // A year written as a number (Job Year 2026) is a category, not something to add up.
+        const yearLike = numeric && /\b(year|yr|fy|fiscal year)\b/i.test(label) && c.distinct <= 50;
+        // Free text: many different values for the rows that have one (contacts, venues, notes).
+        const freeText = type === "string" && c.distinct > Math.max(25, filled * 0.3) && !GEO_OK.test(label);
+        // Dates typed as text ("January 27-29, 2026", "Week of August 11") can't be filtered as categories.
+        const textDate = type === "string" && TEXT_DATE.test(label);
+        const constant = c.distinct <= 1 || (c.min != null && c.max != null && String(c.min) === String(c.max));
+        let role: ModelField["role"] =
+          type === "date" ? "attribute" : type === "string" ? (idLike ? "key" : c.distinct <= 200 || c.distinct <= rows * 0.5 ? "dimension" : "attribute") : type === "boolean" ? "dimension" : idLike ? "attribute" : "measure";
+        if (constant || geoNoise || freeText || textDate) role = role === "key" ? "key" : "attribute";
+        if (yearLike) role = "dimension";
+        // An ID column stays text even when its values look like numbers (P-1001, 000123); so do postcodes and years.
+        const ftype = type === "boolean" || (idLike && type !== "date") || (numeric && (geoNoise || yearLike)) ? "string" : type;
+        e = { field: { name, label, type: ftype, role, description: `From the “${c.name.trim()}” column.` }, sources: {}, distinct: c.distinct, rows };
+        out.set(key, e);
+      }
+      e.sources[ds.id] = c.name;
+    }
+  }
+  return Array.from(out.values()).map(({ field, sources }) => ({ field, sources }));
+}
+
+/** Share of rows with a value in the column behind a model field (best source). */
+function fieldCoverage(dsets: Dataset[], field: string): number {
+  let best = 0;
+  for (const ds of dsets) {
+    const src = ds.mapping?.columns[field]?.source;
+    const c = src ? ds.columns.find((x) => x.name === src) : undefined;
+    if (c) best = Math.max(best, 1 - c.nullRate);
+  }
+  return best;
+}
+
+/**
+ * The template's date (e.g. expected close) unless it is mostly empty in these files: then the date
+ * column that is filled for most rows, preferring a close/won date, then a created date.
+ */
+function pickTimeField(d: DomainDef, fields: ModelField[], dsets: Dataset[], mapped: Set<string>, derived: string[]): string | undefined {
+  const tpl = d.timeField && (mapped.has(d.timeField) || derived.includes(d.timeField)) ? d.timeField : undefined;
+  if (tpl && (derived.includes(tpl) || fieldCoverage(dsets, tpl) >= 0.3)) return tpl;
+  const cands = fields
+    .filter((f) => f.type === "date")
+    .map((f) => ({ f, cov: fieldCoverage(dsets, f.name), pref: /clos|won|signed|book|invoice|order|paid|transaction/i.test(f.label) ? 2 : /creat|open|added|add time|start/i.test(f.label) ? 1 : /updat|modif|last|edit/i.test(f.label) ? -1 : 0 }))
+    .filter((x) => x.cov >= 0.6)
+    .sort((a, b) => b.pref - a.pref || b.cov - a.cov);
+  return cands[0]?.f.name || tpl || fields.find((f) => f.type === "date")?.name;
+}
+
 function upsertDomainModel(ws: Workspace, d: DomainDef, dsets: Dataset[]): { model: DataModel; metrics: Metric[] } {
+  // Extra columns are re-derived on every run (drop last run's).
+  const own = new Set(d.fields.map((f) => f.name));
+  for (const ds of dsets) if (ds.mapping) for (const k of Object.keys(ds.mapping.columns)) if (!own.has(k)) delete ds.mapping.columns[k];
   const mapped = new Set<string>();
   for (const ds of dsets) for (const [k, v] of Object.entries(ds.mapping?.columns || {})) if (v.source || v.constant != null) mapped.add(k);
   const derived = (d.derive || []).map((x) => x.field);
   const fields: ModelField[] = d.fields
     .filter((f) => mapped.has(f.name) || f.required || f.name === d.currencyField)
     .map(({ synonyms, ...rest }) => ({ ...rest }));
+  // Use the user's own column names ("Client", not "Account"), and let any template field that is
+  // really a category (few distinct values) be filtered and broken down like one.
+  for (const f of fields) {
+    const srcs = dsets.map((ds) => ({ ds, c: ds.columns.find((c) => c.name === ds.mapping?.columns[f.name]?.source) })).filter((x) => x.c);
+    if (!srcs.length) continue;
+    const head = stripPrefix(srcs[0].c!.name.trim(), columnPrefix(srcs[0].ds.columns.map((c) => c.name))).replace(/\s+/g, " ");
+    if (head.length >= 2 && head.length <= 40 && !/^(column|col|field|unnamed)[\s_]*\d*$/i.test(head) && !/^[a-z0-9_.]+$/.test(head) && !/\w\.\w/.test(head)) f.label = head;
+    if (f.type === "string" && f.role === "attribute") {
+      const distinct = Math.max(...srcs.map((x) => x.c!.distinct));
+      const rows = Math.max(1, ...srcs.map((x) => x.ds.rowCount));
+      if (distinct >= 2 && distinct <= 200 && (distinct <= rows * 0.5 || distinct <= 12) && !ID_COL.test(head)) f.role = "dimension";
+    }
+  }
+  // Every other column of the files comes along as its own field, so nothing the user uploaded
+  // is lost: it can be filtered, broken down and shown in the detail table.
+  for (const x of extraFields(dsets, fields, (d.derive || []).map((r) => r.field))) {
+    fields.push(x.field);
+    for (const ds of dsets) {
+      const c = x.sources[ds.id];
+      if (c && ds.mapping) ds.mapping.columns[x.field.name] = { source: c, transform: x.field.type === "string" ? "trim" : "none" };
+    }
+  }
   for (const x of d.derive || []) fields.push({ name: x.field, label: x.label, type: x.type, role: x.role, description: `Calculated (${x.kind.replace("_", " ")} of ${x.args.filter((a) => !a.startsWith("[")).slice(0, 2).join(", ")}).` });
   const existing = list<DataModel>("model", ws.id).find((m) => m.domain === d.key);
   const keyOk = d.keyFields.every((k) => mapped.has(k) || derived.includes(k));
@@ -347,7 +522,7 @@ function upsertDomainModel(ws: Workspace, d: DomainDef, dsets: Dataset[]): { mod
     label: d.label,
     description: d.description,
     fields,
-    timeField: d.timeField && (mapped.has(d.timeField) || derived.includes(d.timeField)) ? d.timeField : fields.find((f) => f.type === "date")?.name,
+    timeField: pickTimeField(d, fields, dsets, mapped, derived),
     currencyField: d.currencyField,
     keyFields: keyOk ? d.keyFields : [],
     dedupeAcrossSources: true,
@@ -358,6 +533,7 @@ function upsertDomainModel(ws: Workspace, d: DomainDef, dsets: Dataset[]): { mod
     derive: (d.derive || []).map(({ field, kind, args }) => ({ field, kind, args })),
     lookups: [],
   };
+  addMonthFields(model);
   put("model", ws.id, model);
   for (const ds of dsets) {
     ds.mapping!.modelId = model.id;
@@ -394,7 +570,7 @@ function upsertDomainModel(ws: Workspace, d: DomainDef, dsets: Dataset[]): { mod
     };
     byName[t.name] = m;
   }
-  for (const m of old) if (!byName[m.name]) del("metric", m.id, ws.id);
+  for (const m of old) if (!byName[m.name] && !m.name.startsWith("x_")) del("metric", m.id, ws.id);
   for (const m of Object.values(byName)) put("metric", ws.id, m);
   return { model, metrics: Object.values(byName) };
 }
@@ -447,6 +623,8 @@ function healthRows(ws: Workspace): Record<string, any>[] {
       rows_rejected: rejected,
       ocr_confidence: /ocr/.test(s.method) && s.ocrConfidence != null ? s.ocrConfidence : null,
       warnings: s.warnings.length,
+      conflicts: table ? own.reduce((a, d) => a + (d.mapping ? d.lastRunStats?.conflicts || 0 : 0), 0) : 0,
+      placeholders: table ? own.reduce((a, d) => a + (d.mapping ? d.lastRunStats?.placeholders || 0 : 0), 0) : 0,
       uploaded: s.uploadedAt.slice(0, 10),
     };
   });
@@ -513,16 +691,17 @@ function makeWidgetBase(model: DataModel, rows: Record<string, any>[], metrics: 
   };
 }
 
+/**
+ * A filter for every sensible categorical field (2–200 distinct values), with all its values
+ * in the dropdown: stage and outcome first, then people and entities, then the rest.
+ */
 function autoFilters(model: DataModel, rows: Record<string, any>[]) {
-  const out: { field: string; label: string }[] = [];
-  for (const f of model.fields) {
-    if (f.type !== "string" || f.role !== "dimension") continue;
-    const n = distinctValues(rows, f.name, 100).length;
-    if (n >= 2 && n <= 60) out.push({ field: f.name, label: f.label });
-    if (out.length >= 6) break;
-  }
-  return out;
+  return profileDims(model, rows)
+    .filter((d) => d.kind !== "month")
+    .sort((a, b) => FILTER_RANK[a.kind] - FILTER_RANK[b.kind] || b.score - a.score)
+    .map((d) => ({ field: d.name, label: d.label }));
 }
+const FILTER_RANK: Record<string, number> = { stage: 0, outcome: 1, owner: 2, entity: 3, category: 4, month: 5 };
 
 const wKey = (w: Widget) => `${w.modelId}|${w.metrics.join(",")}|${w.dimension || ""}|${w.series || ""}|${w.dimension === T ? w.timeGrain : ""}|${w.type === "kpi" ? "k" : RICH_TYPES.includes(w.type) ? w.type : "c"}`;
 
@@ -537,6 +716,9 @@ function boardFrom(ws: Workspace, area: string, bt: BoardTpl, model: DataModel, 
   for (const wt of bt.widgets) {
     const w = makeWidget(model, rows, metrics, wt, P, `${area} profile`);
     if (!w) continue;
+    // A KPI with nothing to show for these files (no on-hold deals → "On hold value" is empty) is left out.
+    if (w.type === "kpi" && kpiEmpty(rows, model, metrics, w.metrics[0])) continue;
+    if (w.dimension === T) w.title = timeTitle(w.title, model);
     const k = wKey(w);
     if (local.has(k) || (w.type !== "kpi" && seen.has(k))) continue;
     local.add(k);
@@ -567,15 +749,34 @@ function boardFrom(ws: Workspace, area: string, bt: BoardTpl, model: DataModel, 
   };
 }
 
+/** A KPI whose metric has no value at all for these rows (no on-hold deals → "On hold value"). */
+function kpiEmpty(rows: Record<string, any>[], model: DataModel, metrics: Record<string, Metric>, id: string | undefined): boolean {
+  const byId: Record<string, Metric> = Object.fromEntries(Object.values(metrics).map((m) => [m.id, m]));
+  if (!id || !byId[id]) return false;
+  try {
+    return runKpi(rows, model, byId, id, undefined, undefined).value == null;
+  } catch {
+    return false;
+  }
+}
+
+/** When the template's date was replaced by a better-filled one, say which date a chart uses. */
+function timeTitle(title: string, model: DataModel): string {
+  const tpl = DEF(model.domain || "")?.timeField;
+  const label = model.fields.find((f) => f.name === model.timeField)?.label;
+  if (!tpl || !model.timeField || model.timeField === tpl || !label) return title;
+  return title.replace(/expected close month|close month|expected close/i, `${label.toLowerCase()} month`).replace(/month month/, "month");
+}
+
 function executiveBoard(ws: Workspace, domainModels: { d: DomainDef; model: DataModel; metrics: Record<string, Metric> }[]): Dashboard | null {
   const kpis: Widget[] = [];
   const used = new Set<string>();
-  for (let round = 0; round < 3 && kpis.length < 8; round++) {
+  for (let round = 0; round < 12 && kpis.length < 8; round++) {
     for (const { d, model, metrics } of domainModels) {
       const name = d.headline[round];
       const m = name && metrics[name];
       if (!m || used.has(m.id) || kpis.length >= 8) continue;
-      if (!modelRows(model.id).length) continue;
+      if (!modelRows(model.id).length || kpiEmpty(modelRows(model.id), model, metrics, m.id)) continue;
       used.add(m.id);
       kpis.push({ id: newId("w"), type: "kpi", title: m.label, modelId: model.id, metrics: [m.id], span: 1 });
     }
@@ -588,7 +789,7 @@ function executiveBoard(ws: Workspace, domainModels: { d: DomainDef; model: Data
     const rows = modelRows(model.id);
     const buckets = new Set(rows.map((r) => String(r[model.timeField!] || "").slice(0, 7)).filter(Boolean));
     if (buckets.size < 2) continue;
-    const tw: Widget = { id: newId("w"), type: d.trend.type, title: d.trend.title, modelId: model.id, metrics: [m.id], dimension: T, timeGrain: d.trend.grain, span: 2 };
+    const tw: Widget = { id: newId("w"), type: d.trend.type, title: timeTitle(d.trend.title, model), modelId: model.id, metrics: [m.id], dimension: T, timeGrain: d.trend.grain, span: 2 };
     const P = profileModel(model, rows, list<Metric>("metric", ws.id).filter((x) => x.modelId === model.id));
     charts.push(fitTemplateWidget(tw, P, `${d.area} headline trend`) || tw);
   }
@@ -886,6 +1087,7 @@ export async function runAnalysis(wsId: string, files: PendingFile[]): Promise<v
     const domainModels: { d: DomainDef; model: DataModel; metrics: Record<string, Metric> }[] = [];
     await step("models", () => {
       const datasets = list<Dataset>("dataset", ws.id);
+      splitUnlikeTables(ws, datasets);
       const byDomain = new Map<string, Dataset[]>();
       for (const ds of datasets) if (ds.domain && DOMAIN[ds.domain] && ds.domain !== "skills" && ds.mapping) byDomain.set(ds.domain, [...(byDomain.get(ds.domain) || []), ds]);
       // Remove auto models whose area disappeared.
@@ -920,7 +1122,8 @@ export async function runAnalysis(wsId: string, files: PendingFile[]): Promise<v
       // Anything unrecognised still gets a model built from its own columns.
       for (const ds of datasets.filter((d) => d.domain === "custom")) {
         const name = `custom_${ds.name.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 40)}`;
-        const label = srcOf(ds)?.label || pretty(ds.name);
+        const sheet = ds.name.includes(" · ") ? ds.name.split(" · ").pop()! : "";
+        const label = sheet ? pretty(sheet) : srcOf(ds)?.label || pretty(ds.name);
         const prev = list<DataModel>("model", ws.id).find((m) => m.name === name);
         const mk = modelFromDataset(ws.id, ds, label);
         mk.model.name = name;
@@ -930,9 +1133,10 @@ export async function runAnalysis(wsId: string, files: PendingFile[]): Promise<v
           for (const m of list<Metric>("metric", ws.id).filter((m) => m.modelId === prev.id)) del("metric", m.id, ws.id);
         }
         mk.model.fields = mk.model.fields.map((f) => ({ ...f, label: f.label.replace(/^(\w+)\.(.+)$/, "$2 ($1)").replace(/^\w/, (c) => c.toUpperCase()) }));
+        addMonthFields(mk.model);
         mk.metrics.forEach((m) => { m.modelId = mk.model.id; m.certified = false; m.goodDirection = "neutral"; put("metric", ws.id, m); });
         put("model", ws.id, mk.model);
-        ds.mapping = { modelId: mk.model.id, columns: Object.fromEntries(mk.model.fields.map((f, i) => [f.name, { source: ds.columns[i].name }])), numberLocale: "auto", dateOrder: "auto", filters: [], suggestedBy: "rules" };
+        ds.mapping = { modelId: mk.model.id, columns: Object.fromEntries(mk.model.fields.slice(0, ds.columns.length).map((f, i) => [f.name, { source: ds.columns[i].name }])), numberLocale: "auto", dateOrder: "auto", filters: [], suggestedBy: "rules" };
         put("dataset", ws.id, ds);
         buildModel(mk.model, ws, true);
       }
@@ -973,6 +1177,19 @@ export async function runAnalysis(wsId: string, files: PendingFile[]): Promise<v
       return `${all.length} governed metrics · ${all.filter((m) => m.type === "ratio").length} ratios recomputed at every level`;
     });
 
+    // 6b. Optional AI planning: the AI reads column profiles (never the full data) and suggests meanings,
+    // synonyms, relationships, KPIs and pages. The engine validates each suggestion and does all the maths.
+    const ai: { out: AiPlanOutcome | null } = { out: null };
+    await step("ai", async () => {
+      if (!aiAvailable(ws)) return "No AI key connected: the built-in analysis is used (it is complete without AI).";
+      const st = run.steps.find((x) => x.key === "ai")!;
+      st.detail = "AI is reviewing your columns… Only column profiles and a few masked sample rows are sent, never your full data.";
+      saveWs(ws);
+      await tick();
+      ai.out = await runAiPlanning(ws, list<DataModel>("model", ws.id), list<Metric>("metric", ws.id));
+      return ai.out.status === "applied" ? ai.out.note : [ai.out.note, "warn"];
+    });
+
     // 7. Dashboards: executive + one or more per area + data health.
     await step("dashboards", () => {
       addDerivedModels(ws);
@@ -988,19 +1205,80 @@ export async function runAnalysis(wsId: string, files: PendingFile[]): Promise<v
         const b = boardFrom(ws, x.d.area, bt, x.model, x.metrics, seen, order++);
         if (b) boards.push(b);
       }
+      // Exhaustive exploration of every recognised area: stages, win/loss, people, concentration,
+      // every breakdown, cross comparisons, trends, relationships and the full detail table.
+      const explored: string[] = [];
+      // Page budget per table, so a workspace with many files stays navigable (one table: 14 pages).
+      const exploreN =
+        sorted.filter((x) => !["skills", "briefing"].includes(x.d.key)).length +
+        list<DataModel>("model", ws.id).filter((m) => (m.domain || "").startsWith("custom_") && !list<Dataset>("dataset", ws.id).some((d) => d.mapping?.modelId === m.id && d.domainReasons?.includes("Generated by the platform"))).length;
+      const maxPages = exploreN <= 1 ? 14 : exploreN === 2 ? 10 : exploreN <= 4 ? 7 : 5;
+      for (const x of sorted) {
+        if (["skills", "briefing"].includes(x.d.key)) continue;
+        const rows = modelRows(x.model.id);
+        if (rows.length < 5) continue;
+        const res = explorePages({ wsId: ws.id, model: x.model, rows, metrics: list<Metric>("metric", ws.id), area: x.d.area, noun: x.d.noun, named: x.metrics, startOrder: order, maxPages, headline: x.d.headline });
+        res.metrics.forEach((m) => put("metric", ws.id, m));
+        order += res.boards.length;
+        boards.push(...res.boards);
+        explored.push(`${x.d.area}: ${res.boards.length} pages`);
+      }
       for (const m of list<DataModel>("model", ws.id).filter((m) => (m.domain || "").startsWith("custom_"))) {
         const metrics = list<Metric>("metric", ws.id).filter((x) => x.modelId === m.id);
-        if (!metrics.length || !modelRows(m.id).length) continue;
+        const rows = modelRows(m.id);
+        if (!metrics.length || !rows.length) continue;
         const b = templateDashboard(ws, m, metrics, m.label);
         b.key = `auto_${m.name}`;
         b.area = "Data";
         b.order = 40;
         boards.push(b);
+        // Tables the platform generated itself (cohorts, segments) keep their one page.
+        const generated = list<Dataset>("dataset", ws.id).some((d) => d.mapping?.modelId === m.id && d.domainReasons?.includes("Generated by the platform"));
+        if (generated || rows.length < 5) continue;
+        const res = explorePages({ wsId: ws.id, model: m, rows, metrics: list<Metric>("metric", ws.id), area: m.label, noun: "record", named: {}, startOrder: 41, maxPages });
+        res.metrics.forEach((x) => put("metric", ws.id, x));
+        boards.push(...res.boards);
+        explored.push(`${m.label}: ${res.boards.length} pages`);
       }
+      // A trend over a single month is a hint, not a chart: drop it.
+      const monthsOf = new Map<string, number>();
+      for (const b of boards)
+        b.widgets = b.widgets.filter((w) => {
+          if (w.dimension !== TIME_DIM || !["line", "area", "combo", "bar", "stacked"].includes(w.type)) return true;
+          const m = get<DataModel>("model", w.modelId, ws.id);
+          if (!m?.timeField) return true;
+          if (!monthsOf.has(m.id)) monthsOf.set(m.id, new Set(modelRows(m.id).map((r) => String(r[m.timeField!] ?? "").slice(0, 7)).filter(Boolean)).size);
+          return monthsOf.get(m.id)! >= 2;
+        });
+      // Page names stay unique when several tables each get e.g. a "Trends over time" page.
+      const names = new Map<string, number>();
+      for (const b of boards) names.set(b.name, (names.get(b.name) || 0) + 1);
+      for (const b of boards) if ((names.get(b.name) || 0) > 1 && b.area && !b.name.includes(b.area)) b.name = `${b.name} · ${b.area}`;
+      // Every page gets a filter for each categorical field of its model, with all values.
+      const filterCache = new Map<string, { field: string; label: string }[]>();
+      for (const b of boards) {
+        const ids = Array.from(new Set(b.widgets.map((w) => w.modelId)));
+        if (ids.length !== 1) continue;
+        const m = get<DataModel>("model", ids[0], ws.id);
+        if (!m || m.domain === HEALTH.key) continue;
+        if (!filterCache.has(m.id)) filterCache.set(m.id, autoFilters(m, modelRows(m.id)));
+        b.filters = filterCache.get(m.id)!;
+      }
+      if (explored.length) audit(ws.id, "dashboards.explored", explored.join(" · "));
       const hm = healthModel as { model: DataModel; metrics: Record<string, Metric> } | null;
       if (hm) {
         const b = boardFrom(ws, "Data health", HEALTH.dashboards[0], hm.model, hm.metrics, seen, 99);
         if (b) boards.push(b);
+      }
+      if (ai.out?.applied) {
+        const ab = aiBoard(ws, ai.out.applied, packSpans);
+        if (ab) {
+          ab.order = 0.5;
+          const ids = Array.from(new Set(ab.widgets.map((w) => w.modelId)));
+          const am = ids.length === 1 ? get<DataModel>("model", ids[0], ws.id) : undefined;
+          if (am) ab.filters = autoFilters(am, modelRows(am.id));
+          boards.splice(Math.min(1, boards.length), 0, ab);
+        }
       }
       const existing = list<Dashboard>("dashboard", ws.id);
       const keep = new Set<string>();
@@ -1025,6 +1303,12 @@ export async function runAnalysis(wsId: string, files: PendingFile[]): Promise<v
       addReconciliation(ws);
       addSegmentFindings(ws);
       addBriefingFindings(ws, domainModels.find((x) => x.d.key === "briefing")?.model);
+      if (ai.out?.applied) {
+        const top = list<import("@shared/schema").Finding>("finding", ws.id).sort((a, b) => a.rank - b.rank).slice(0, 10).map((f) => `${f.title}${f.value ? ` (${f.value})` : ""}. ${f.detail}`.slice(0, 300));
+        const nar = await aiNarrative(ws, ai.out.applied, top);
+        aiFindings(ws, ai.out.applied, nar.sentences);
+        if (nar.dropped) audit(ws.id, "ai.narrative", `${nar.dropped} AI sentence(s) dropped: they contained a number the engine did not calculate`);
+      }
       const fs_ = list<import("@shared/schema").Finding>("finding", ws.id);
       await projectNarrative(ws, domainModels, fs_);
       const risks = fs_.filter((f) => f.severity === "risk").length;

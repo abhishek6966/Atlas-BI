@@ -58,7 +58,20 @@ export function parseSpreadsheet(
       );
     const rows = normalizeTable(pivoted.rows);
     return { name: wb.SheetNames.length > 1 ? `${base} · ${s}` : base, rows };
-  }).filter((t) => t.rows.length > 0);
+  }).filter((t) => {
+    if (!t.rows.length) return false;
+    // Cover sheets and notes ("Read me", one column of text) are not data tables.
+    const cols = Object.keys(t.rows[0] || {}).filter(
+      (k) => !/^column_\d+$/.test(k),
+    ).length;
+    if (wb.SheetNames.length > 1 && (cols < 2 || t.rows.length < 2)) {
+      warnings.push(
+        `Sheet “${t.name.split(" · ").pop()}” looks like notes, not a table, and was skipped.`,
+      );
+      return false;
+    }
+    return true;
+  });
   if (!tables.length) warnings.push("Workbook contained no non-empty sheets.");
   const sourceRows = tables.reduce((a, t) => a + t.rows.length, 0);
   return {

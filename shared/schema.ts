@@ -101,7 +101,7 @@ export interface DataLink {
 
 export interface DeriveRule {
   field: string;
-  kind: "multiply" | "subtract" | "coalesce_diff" | "classify" | "if_true" | "days_since" | "sign_split" | "last_in_group" | "scale";
+  kind: "multiply" | "subtract" | "coalesce_diff" | "classify" | "if_true" | "days_since" | "sign_split" | "last_in_group" | "scale" | "month_of";
   args: string[];
 }
 
@@ -180,7 +180,7 @@ export interface Dataset {
   columns: ColumnProfile[];
   mapping?: DatasetMapping;
   lastRunAt?: string;
-  lastRunStats?: { input: number; output: number; rejected: number; errors: string[] };
+  lastRunStats?: { input: number; output: number; rejected: number; errors: string[]; placeholders?: number; conflicts?: number };
   domain?: string;
   domainLabel?: string;
   domainConfidence?: number;
@@ -275,7 +275,7 @@ export interface Filter {
   value: any;
 }
 
-export type Agg = "sum" | "count" | "count_distinct" | "avg" | "min" | "max" | "last";
+export type Agg = "sum" | "count" | "count_distinct" | "avg" | "min" | "max" | "median" | "last";
 
 export interface Metric {
   id: string;
@@ -283,7 +283,7 @@ export interface Metric {
   modelId: string;
   name: string;
   label: string;
-  type: "simple" | "ratio";
+  type: "simple" | "ratio" | "share";
   agg?: Agg;
   field?: string;
   filters?: Filter[];
@@ -296,6 +296,9 @@ export interface Metric {
   certified?: boolean;
   /** Whether an increase is good news (revenue) or bad news (costs). */
   goodDirection?: "up" | "down" | "neutral";
+  /** share: fraction of the numerator metric held by the top `shareTop` values of `shareField` (concentration). */
+  shareField?: string;
+  shareTop?: number;
 }
 
 export type TimeGrain = "day" | "week" | "month" | "quarter" | "year";
@@ -309,6 +312,10 @@ export interface QuerySpec {
   dateRange?: { from?: string; to?: string };
   sort?: { by: string; dir: "asc" | "desc" };
   limit?: number;
+  /** Natural order of the first dimension's values (e.g. pipeline stages); unknown values follow. */
+  order?: string[];
+  /** Row-level detail: return the filtered rows themselves, these columns only. */
+  detail?: { columns: string[] };
 }
 
 export interface QueryColumn {
@@ -369,8 +376,14 @@ export interface Widget {
   showTrend?: boolean;
   /** line / area: draw a dashed forecast with a shaded 95% band. */
   showForecast?: boolean;
-  /** funnel: stage order, top to bottom. Missing → order by value. */
+  /** funnel: stage order, top to bottom. Bars and tables by the same field also follow it. Missing → order by value. */
   order?: string[];
+  /** combo: draw the running share of the total (Pareto 80/20) as the line. */
+  pareto?: boolean;
+  /** table: row-level detail with these fields as columns (instead of a grouped table). */
+  columns?: string[];
+  /** table with columns: initial sort. */
+  sortBy?: { by: string; dir: "asc" | "desc" };
   /** gauge: fixed target value (same unit as the metric). */
   target?: number;
   /** gauge: top of the scale when the metric isn't a 0–1 rate (e.g. 100 for a 0–100 score). */

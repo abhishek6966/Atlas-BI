@@ -23,18 +23,27 @@ export function cellValue(v: any): any {
   return v ?? null;
 }
 
-/** First row in the top of the sheet that looks like headings, not data. */
+/**
+ * The heading row: the first row near the top that is mostly text and about as wide as the
+ * data under it. Titles, export notes and blank lines above the table are skipped.
+ */
 export function headerIndex(raw: any[][]): number {
-  const h = 0;
-  for (let i = 0; i < Math.min(15, raw.length); i++) {
+  const filledOf = (r: any[] | undefined) =>
+    (r || []).filter((c) => c != null && String(c).trim() !== "").length;
+  const top = raw.slice(0, 40);
+  const width = Math.max(0, ...top.map(filledOf));
+  for (let i = 0; i < Math.min(30, raw.length); i++) {
     const r = raw[i] || [];
-    const filled = r.filter((c) => c != null && String(c).trim() !== "").length;
+    const filled = filledOf(r);
     const texty = r.filter(
       (c) => typeof c === "string" && c.trim() && isNaN(Number(c)),
     ).length;
-    if (filled >= 2 && texty / Math.max(filled, 1) >= 0.5) return i;
+    if (filled < 2 || texty / Math.max(filled, 1) < 0.5) continue;
+    // A title or note row is much narrower than the table.
+    if (width >= 4 && filled < Math.max(2, Math.ceil(width * 0.5))) continue;
+    return i;
   }
-  return h;
+  return 0;
 }
 
 export function normalizeTable(raw: any[][]): Record<string, any>[] {
