@@ -761,3 +761,40 @@ test("trend and forecast", () => {
   ]);
   assert.deepEqual(nextPeriods("2025-03-03", "week", 1), ["2025-03-10"]);
 });
+
+test("forecasts, bands and trend lines never go below zero for non-negative measures", () => {
+  const falling = [500, 320, 210, 140, 90, 60, 40, 25, 12, 6];
+  const tf = trendForecast(falling, 3)!;
+  assert.equal(tf.floor, 0);
+  for (const p of tf.forecast) {
+    assert.ok(
+      p.value >= 0 && p.low >= 0 && p.high >= p.value,
+      JSON.stringify(p),
+    );
+  }
+  assert.ok(tf.trend.every((v) => v == null || v >= 0));
+  // A measure that can be negative keeps its negative projections.
+  const profit = trendForecast([40, 20, 5, -10, -25, -40], 3)!;
+  assert.equal(profit.floor, null);
+  assert.ok(profit.forecast[2].value < 0);
+  assert.equal(
+    trendForecast([40, 20, 5, 1, 0], 2, { floor: null })!.floor,
+    null,
+  );
+});
+
+test("the forecast starts from the last real value and settles onto the trend", () => {
+  // A series that ends well above its fitted line.
+  const v = [10, 12, 14, 16, 18, 20, 22, 24, 40];
+  const tf = trendForecast(v, 3)!;
+  const lastFit = tf.trend[tf.trend.length - 1]!;
+  const gap = v[v.length - 1] - lastFit;
+  assert.ok(gap > 5);
+  const lineAt = (k: number) => lastFit + tf.slope * (k + 1);
+  const off = tf.forecast.map((p, k) => p.value - lineAt(k));
+  assert.ok(
+    off[0] > off[1] && off[1] > off[2] && off[2] > 0,
+    "the carried gap halves every period",
+  );
+  assert.ok(Math.abs(off[0] - gap / 2) < 1e-9);
+});

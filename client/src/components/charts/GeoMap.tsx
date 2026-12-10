@@ -14,7 +14,11 @@ const H = 420;
 
 function load(kind: GeoKind): Promise<Shape[]> {
   if (!cache[kind]) {
-    cache[kind] = (kind === "us" ? import("us-atlas/states-10m.json") : import("world-atlas/countries-110m.json")).then((m: any) => {
+    cache[kind] = (
+      kind === "us"
+        ? import("us-atlas/states-10m.json")
+        : import("world-atlas/countries-110m.json")
+    ).then((m: any) => {
       const topo = m.default || m;
       const obj = kind === "us" ? topo.objects.states : topo.objects.countries;
       const fc = feature(topo, obj) as any;
@@ -23,7 +27,12 @@ function load(kind: GeoKind): Promise<Shape[]> {
       proj.fitSize([W, H], { type: "FeatureCollection", features } as any);
       const path = geoPath(proj);
       return features
-        .map((f: any) => ({ id: String(f.id), name: f.properties?.name || String(f.id), d: path(f) || "", c: path.centroid(f) as [number, number] }))
+        .map((f: any) => ({
+          id: String(f.id),
+          name: f.properties?.name || String(f.id),
+          d: path(f) || "",
+          c: path.centroid(f) as [number, number],
+        }))
         .filter((s: Shape) => s.d);
     });
   }
@@ -52,7 +61,12 @@ export default function GeoMap({
   active?: string | null;
 }) {
   const [shapes, setShapes] = useState<Shape[] | null>(null);
-  const [hover, setHover] = useState<{ x: number; y: number; name: string; value: number | null } | null>(null);
+  const [hover, setHover] = useState<{
+    x: number;
+    y: number;
+    name: string;
+    value: number | null;
+  } | null>(null);
   useEffect(() => {
     let live = true;
     load(kind).then((s) => live && setShapes(s));
@@ -78,15 +92,29 @@ export default function GeoMap({
     return { byId, max, missing };
   }, [rows, dim, metric, kind]);
   const scale = useMemo(() => sequential(base, dark), [base, dark]);
-  if (!shapes) return <div className="h-[260px] animate-pulse rounded-md bg-muted/60" />;
+  if (!shapes)
+    return <div className="h-[260px] animate-pulse rounded-md bg-muted/60" />;
   const shown = new Set(shapes.map((s) => s.id));
-  const offMap = Array.from(byId.keys()).filter((id) => !shown.has(id)).length + missing.length;
+  const offMap =
+    Array.from(byId.keys()).filter((id) => !shown.has(id)).length +
+    missing.length;
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-[260px] w-full" role="img" aria-label="Map">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="xMidYMid meet"
+        className="mx-auto block w-full"
+        style={{ aspectRatio: `${W} / ${H}`, maxHeight: 300 }}
+        role="img"
+        aria-label="Map"
+      >
         {shapes.map((s) => {
           const hit = byId.get(s.id);
-          const fill = hit ? scale(max > 0 ? Math.sqrt(Math.max(0, hit.value) / max) : 0) : dark ? "hsl(220 10% 22%)" : "hsl(220 14% 92%)";
+          const fill = hit
+            ? scale(max > 0 ? Math.sqrt(Math.max(0, hit.value) / max) : 0)
+            : dark
+              ? "hsl(220 10% 22%)"
+              : "hsl(220 14% 92%)";
           const dim_ = active && hit && hit.raw !== active ? 0.35 : 1;
           return (
             <path
@@ -96,10 +124,21 @@ export default function GeoMap({
               opacity={dim_}
               stroke={dark ? "hsl(220 10% 12%)" : "#fff"}
               strokeWidth={0.6}
-              className={hit ? "cursor-pointer transition-opacity hover:opacity-80" : undefined}
+              className={
+                hit
+                  ? "cursor-pointer transition-opacity hover:opacity-80"
+                  : undefined
+              }
               onMouseMove={(e) => {
-                const box = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
-                setHover({ x: e.clientX - box.left, y: e.clientY - box.top, name: s.name, value: hit ? hit.value : null });
+                const box = (
+                  e.currentTarget.ownerSVGElement as SVGSVGElement
+                ).getBoundingClientRect();
+                setHover({
+                  x: e.clientX - box.left,
+                  y: e.clientY - box.top,
+                  name: s.name,
+                  value: hit ? hit.value : null,
+                });
               }}
               onMouseLeave={() => setHover(null)}
               onClick={() => hit && onPick?.(hit.raw)}
@@ -113,16 +152,28 @@ export default function GeoMap({
           style={{ left: Math.min(hover.x + 12, 9999), top: hover.y + 8 }}
         >
           <div className="font-medium">{hover.name}</div>
-          <div className="tabular text-muted-foreground">{hover.value == null ? "No data" : format(hover.value)}</div>
+          <div className="tabular text-muted-foreground">
+            {hover.value == null ? "No data" : format(hover.value)}
+          </div>
         </div>
       )}
       <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <span className="tabular">{format(0)}</span>
-          <span className="h-2 w-24 rounded-full" style={{ background: `linear-gradient(90deg, ${scale(0)}, ${scale(0.5)}, ${scale(1)})` }} />
+          <span
+            className="h-2 w-24 rounded-full"
+            style={{
+              background: `linear-gradient(90deg, ${scale(0)}, ${scale(0.5)}, ${scale(1)})`,
+            }}
+          />
           <span className="tabular">{format(max)}</span>
         </div>
-        {offMap > 0 && <span title={missing.slice(0, 12).join(", ")}>{offMap} place{offMap === 1 ? "" : "s"} too small or unrecognised to draw</span>}
+        {offMap > 0 && (
+          <span title={missing.slice(0, 12).join(", ")}>
+            {offMap} place{offMap === 1 ? "" : "s"} too small or unrecognised to
+            draw
+          </span>
+        )}
       </div>
     </div>
   );

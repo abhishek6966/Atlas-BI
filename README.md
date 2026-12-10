@@ -353,6 +353,16 @@ After you publish the GitHub repository, use Render's Blueprint flow on that rep
 
 `desktop/main.cjs` starts the same server for one local user, with data under the OS app-data folder and higher limits. Two Windows files are produced on a Windows runner when a version tag such as `v3.2.0` is pushed (`.github/workflows/release.yml`): `AtlasBI-Setup-<version>.exe` (installer) and `AtlasBI-portable.exe` (no install). That job rebuilds native modules for Electron and runs `desktop/bundle-tesseract.cjs`, which downloads a pinned, checksum-verified Tesseract (Apache-2.0) and Poppler (GPL, run as separate programs, licence and source link included) and copies only the files the app needs. If either download fails, the app is still built, only without OCR or PDF tools. A failed packaging step uploads its log as a `windows-build-logs` artifact. The installer is not code-signed, so Windows SmartScreen shows a warning: choose More info, then Run anyway. The app has been run on Wine but not yet on a real Windows machine. On Linux the same shell was launched under Xvfb; the window is `docs/assets/electron-linux.png`.
 
+### Automatic updates
+
+The installed app (the NSIS installer, not the portable exe) updates itself from this repository's GitHub Releases. About 8 seconds after it starts, and again every 6 hours, it asks GitHub for `latest.yml`. A newer version downloads in the background (only the changed blocks, from the `.blockmap`), and a small dialog says **"Atlas BI X is ready, restart to update"** with *Restart now* and *Later*; if you choose Later the update installs when you quit. **Help > Check for updates…** checks on demand. Being offline, rate limits or a release without update files are logged quietly and never interrupt the app. The portable exe and development runs never update themselves.
+
+- `desktop/updater.cjs` holds the logic (it uses `electron-updater`, a runtime dependency); `publish:` in `desktop/electron-builder.yml` points at `abhishek6966/Atlas-BI`.
+- The release workflow builds with `--publish never` and uploads `AtlasBI-Setup-<version>.exe`, its `.blockmap` and `latest.yml` as release assets. A release must be published (not a draft or pre-release) for installed apps to see it.
+- The app is unsigned, so there is no signature check on updates (electron-updater only checks the publisher when `win.publisherName` is set). Anyone who can publish to the repository can ship an update; protect the repository accordingly. Windows SmartScreen may still warn on the first manual install.
+- Versions up to 3.2.0 have no updater: install 3.2.1 once by hand; from then on updates arrive by themselves.
+- Set `ATLAS_NO_UPDATE=1` to turn the check off.
+
 ## Categories and further reading
 
 - [docs/categories.md](docs/categories.md) — detection, cleaning, extraction, model, analyses and dashboards for each category

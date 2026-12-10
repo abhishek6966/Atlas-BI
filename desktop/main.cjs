@@ -7,6 +7,7 @@ const { spawn } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
+const { setupAutoUpdate } = require("./updater.cjs");
 
 if (process.env.ATLAS_ELECTRON_SHOT || process.env.ATLAS_ELECTRON_PDF) {
   app.disableHardwareAcceleration();
@@ -214,6 +215,8 @@ app.whenReady().then(async () => {
     },
   });
   registerPdfExport(win);
+  // Installed Windows build only; a no-op for the portable exe and for development.
+  setupAutoUpdate(() => win);
   await win.loadURL(`http://127.0.0.1:${port}/`);
   // Smoke test for packaging: ATLAS_ELECTRON_PDF=<file> saves the first project's report and quits.
   if (process.env.ATLAS_ELECTRON_PDF) {

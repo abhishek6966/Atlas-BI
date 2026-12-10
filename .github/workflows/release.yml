@@ -58,11 +58,20 @@ jobs:
           name: windows-build-logs
           path: build-*.log
           if-no-files-found: ignore
+      - name: Check the auto-update files
+        shell: pwsh
+        run: |
+          # The installed app updates itself from latest.yml + the installer's .blockmap on this release.
+          if (-not (Test-Path desktop/dist/latest.yml)) { Write-Host "::warning title=No latest.yml::The installer target failed, so installed apps will not see this release as an update." }
+          Get-ChildItem desktop/dist -Include latest.yml,*.blockmap -Recurse | ForEach-Object { Write-Host $_.Name }
       - uses: softprops/action-gh-release@v2
         with:
+          # latest.yml and the .blockmap are what electron-updater reads; keep their file names as built.
           files: |
             desktop/dist/*.exe
-          fail_on_unmatched_files: true
+            desktop/dist/latest.yml
+            desktop/dist/*.blockmap
+          fail_on_unmatched_files: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

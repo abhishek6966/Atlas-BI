@@ -1,6 +1,6 @@
 {
   "name": "atlas-bi",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "license": "MIT",
   "author": "Abhishek Mishra",
   "type": "module",
@@ -57,6 +57,7 @@
     "dotenv": "^16.4.7",
     "drizzle-orm": "^0.45.2",
     "drizzle-zod": "^0.7.0",
+    "electron-updater": "^6.8.11",
     "embla-carousel-react": "^8.6.0",
     "express": "^5.0.1",
     "fast-xml-parser": "^4.5.1",

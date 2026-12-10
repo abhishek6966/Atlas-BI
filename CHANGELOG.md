@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.1 (report layout, forecasts, updates)
+
+- **Automatic updates for the installed Windows app.** The installer build checks GitHub Releases (`abhishek6966/Atlas-BI`) a few seconds after it starts and every 6 hours, downloads a newer version in the background, then asks "Atlas BI X is ready, restart to update" (Restart now / Later; Later installs when you quit). Help > Check for updates… checks on demand. Off for the portable exe and development runs; offline or failing checks are logged quietly. Releases now carry `latest.yml` and the `.blockmap` next to the installer. Versions up to 3.2.0 have no updater: install 3.2.1 once by hand.
+- **KPI sparklines stay inside their card**, with padding, clipped to the card's rounded corners, in the app and in the PDF. The report's KPI and gauge cards no longer overflow their own border (a percentage-height bug).
+- **Forecasts and trend lines no longer go below zero** for measures that never do (counts, customers, revenue, quantities): the forecast, its 95% band and the trend are clamped at 0 and those axes start at 0. The dashed forecast now starts at the last real value and settles onto the trend, and its markers are solid dots.
+- **PDF charts fit their boxes.** Every chart in the report is drawn at a fixed pixel size worked out from the paper's content width (A4 or Letter), not from the screen. Heatmap column labels are set sideways, treemap labels end with an ellipsis, scatter points keep clear of the axes, bar-chart category labels are never skipped and the map is centred and scaled to its box.
+- **Fewer, fuller pages.** Cards are packed two to a row and paginated from their measured heights: a card that does not fit is swapped for a later one that does, a lone half-width chart takes the full width, a dashboard starts part-way down a page when at least 40% is free, and tables of any length continue over pages. The sample report went from 51 to 43 pages.
+- **Colour.** One palette slot per measure (the same metric is the same colour on every chart and KPI), categorical bars coloured by category, distinct colours per series, sequential heatmaps in the measure's colour.
+- **Rates are averaged, not summed.** Columns such as retained, retention, churn, conversion, margin %, rate, ratio or share (and any 0–1 decimal column) get an "Avg" metric shown as a percentage; "Total retained 47.32" is now "Avg retained 28%". Projects created before 3.2.1 keep their saved metrics until re-analysed.
+- `script/render-report.ts` also checks that every chart, label and sparkline sits inside its card, that forecast axes stay above zero and that no KPI adds up a rate.
+
 ## 3.2.0 (charts)
 
 - Nine new chart types: scatter/bubble, heatmap, funnel, treemap, gauge, waterfall (contribution, budget-vs-actual variance, period change), map (offline world countries and US states), bar + line combo, and radar. Line and area charts can show a trend line and a 3-period forecast with a 95% band.

@@ -7,7 +7,14 @@ directories:
 # and that process cannot read files inside an asar archive.
 asar: false
 npmRebuild: true
-publish: null
+# Updates come from GitHub Releases. This writes latest.yml and the .blockmap next to the
+# installer and embeds resources/app-update.yml. `--publish never` still builds them;
+# the release workflow uploads the files.
+publish:
+  provider: github
+  owner: abhishek6966
+  repo: Atlas-BI
+  releaseType: release
 electronVersion: 33.4.11
 files:
   - dist/**
@@ -15,6 +22,7 @@ files:
   - node_modules/**
   - desktop/main.cjs
   - desktop/preload.cjs
+  - desktop/updater.cjs
   - desktop/icons/**
   - "!node_modules/electron/**"
   - "!node_modules/electron-builder/**"
