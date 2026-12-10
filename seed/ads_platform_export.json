@@ -1,0 +1,3989 @@
+{
+ "export": "ads",
+ "data": [
+  {
+   "date": "2025-01-01",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 851.05,
+    "clicks": 970,
+    "conversions": 40
+   }
+  },
+  {
+   "date": "2025-01-04",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 359.24,
+    "clicks": 317,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-01-04",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 169.19,
+    "clicks": 304,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2025-01-07",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 252.9,
+    "clicks": 414,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-01-10",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 278.52,
+    "clicks": 622,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2025-01-13",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 239.14,
+    "clicks": 305,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2025-01-16",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 117.82,
+    "clicks": 138,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2025-01-19",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 626.96,
+    "clicks": 954,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2025-01-19",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 381.96,
+    "clicks": 650,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2025-01-22",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 229.06,
+    "clicks": 189,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2025-01-25",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 700.1,
+    "clicks": 1351,
+    "conversions": 24
+   }
+  },
+  {
+   "date": "2025-01-28",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 720.03,
+    "clicks": 917,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2025-02-03",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 809.1,
+    "clicks": 1029,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2025-02-06",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 394.96,
+    "clicks": 917,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-02-06",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 164.41,
+    "clicks": 137,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2025-02-06",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 587.4,
+    "clicks": 1386,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2025-02-09",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 236.11,
+    "clicks": 258,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-02-09",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 195.86,
+    "clicks": 460,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-02-12",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 653.74,
+    "clicks": 1558,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2025-02-15",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 176.53,
+    "clicks": 356,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-02-15",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 442.43,
+    "clicks": 884,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-02-18",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 629.52,
+    "clicks": 1110,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-02-21",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 859.05,
+    "clicks": 877,
+    "conversions": 39
+   }
+  },
+  {
+   "date": "2025-02-27",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 196.81,
+    "clicks": 376,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2025-03-02",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 530.39,
+    "clicks": 1144,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-03-02",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 634.77,
+    "clicks": 948,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2025-03-05",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 390.2,
+    "clicks": 566,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-03-08",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 475.18,
+    "clicks": 703,
+    "conversions": 17
+   }
+  },
+  {
+   "date": "2025-03-08",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 236.04,
+    "clicks": 388,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-03-11",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 237.47,
+    "clicks": 291,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-03-14",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 732.95,
+    "clicks": 950,
+    "conversions": 22
+   }
+  },
+  {
+   "date": "2025-03-14",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 104.15,
+    "clicks": 243,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2025-03-17",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 85.34,
+    "clicks": 184,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2025-03-17",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 805.89,
+    "clicks": 725,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-03-20",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 628.02,
+    "clicks": 1320,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2025-03-23",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 134.3,
+    "clicks": 220,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2025-03-26",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 320.29,
+    "clicks": 567,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2025-03-26",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 451.57,
+    "clicks": 920,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2025-04-01",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 382.06,
+    "clicks": 695,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-04-04",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 571.05,
+    "clicks": 813,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-04-07",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 186.62,
+    "clicks": 190,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2025-04-10",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 592.82,
+    "clicks": 923,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-04-13",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 212.0,
+    "clicks": 406,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-04-13",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 405.77,
+    "clicks": 664,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2025-04-16",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 240.12,
+    "clicks": 269,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2025-04-19",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 666.23,
+    "clicks": 715,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-04-19",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 526.64,
+    "clicks": 488,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-04-22",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 163.36,
+    "clicks": 288,
+    "conversions": 1
+   }
+  },
+  {
+   "date": "2025-04-25",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 695.28,
+    "clicks": 820,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2025-04-25",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 486.51,
+    "clicks": 835,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2025-04-28",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 258.97,
+    "clicks": 237,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-04-28",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 296.97,
+    "clicks": 260,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2025-05-01",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 195.5,
+    "clicks": 280,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-05-01",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 305.82,
+    "clicks": 731,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-05-04",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 285.1,
+    "clicks": 274,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-05-04",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 196.25,
+    "clicks": 302,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-05-07",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 233.05,
+    "clicks": 191,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2025-05-07",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 483.09,
+    "clicks": 1020,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-05-07",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 595.18,
+    "clicks": 724,
+    "conversions": 28
+   }
+  },
+  {
+   "date": "2025-05-10",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 549.47,
+    "clicks": 738,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2025-05-13",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 701.46,
+    "clicks": 1533,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2025-05-13",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 174.29,
+    "clicks": 283,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-05-16",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 357.55,
+    "clicks": 613,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2025-05-19",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 656.31,
+    "clicks": 1096,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2025-05-19",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 840.23,
+    "clicks": 832,
+    "conversions": 24
+   }
+  },
+  {
+   "date": "2025-05-19",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 785.94,
+    "clicks": 1253,
+    "conversions": 36
+   }
+  },
+  {
+   "date": "2025-05-25",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 706.92,
+    "clicks": 990,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2025-05-25",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 263.6,
+    "clicks": 358,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-05-28",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 402.55,
+    "clicks": 884,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-05-31",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 166.02,
+    "clicks": 203,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-06-03",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 885.0,
+    "clicks": 904,
+    "conversions": 28
+   }
+  },
+  {
+   "date": "2025-06-09",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 591.22,
+    "clicks": 985,
+    "conversions": 24
+   }
+  },
+  {
+   "date": "2025-06-12",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 833.24,
+    "clicks": 1800,
+    "conversions": 34
+   }
+  },
+  {
+   "date": "2025-06-15",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 770.25,
+    "clicks": 1150,
+    "conversions": 29
+   }
+  },
+  {
+   "date": "2025-06-18",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 874.63,
+    "clicks": 1607,
+    "conversions": 19
+   }
+  },
+  {
+   "date": "2025-06-24",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 148.89,
+    "clicks": 201,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-06-27",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 616.96,
+    "clicks": 584,
+    "conversions": 28
+   }
+  },
+  {
+   "date": "2025-06-27",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 526.05,
+    "clicks": 797,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-06-30",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 845.8,
+    "clicks": 1288,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2025-07-03",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 583.5,
+    "clicks": 1138,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2025-07-03",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 580.55,
+    "clicks": 921,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2025-07-06",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 487.73,
+    "clicks": 1049,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2025-07-06",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 503.22,
+    "clicks": 560,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2025-07-09",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 607.51,
+    "clicks": 795,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2025-07-09",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 232.71,
+    "clicks": 418,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2025-07-09",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 300.85,
+    "clicks": 255,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2025-07-12",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 895.47,
+    "clicks": 1262,
+    "conversions": 31
+   }
+  },
+  {
+   "date": "2025-07-15",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 182.36,
+    "clicks": 227,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-07-15",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 387.11,
+    "clicks": 465,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2025-07-18",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 566.75,
+    "clicks": 631,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2025-07-18",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 603.41,
+    "clicks": 1094,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-07-21",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 400.94,
+    "clicks": 876,
+    "conversions": 17
+   }
+  },
+  {
+   "date": "2025-07-24",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 867.59,
+    "clicks": 1976,
+    "conversions": 41
+   }
+  },
+  {
+   "date": "2025-07-24",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 214.83,
+    "clicks": 199,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-07-24",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 517.09,
+    "clicks": 693,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2025-07-27",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 829.44,
+    "clicks": 1119,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2025-07-27",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 563.08,
+    "clicks": 1232,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2025-07-30",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 263.31,
+    "clicks": 628,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2025-08-02",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 379.96,
+    "clicks": 882,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2025-08-02",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 396.75,
+    "clicks": 857,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-08-08",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 294.6,
+    "clicks": 239,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2025-08-11",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 762.57,
+    "clicks": 1725,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2025-08-14",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 243.3,
+    "clicks": 518,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-08-14",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 730.63,
+    "clicks": 685,
+    "conversions": 17
+   }
+  },
+  {
+   "date": "2025-08-14",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 152.33,
+    "clicks": 193,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2025-08-17",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 257.61,
+    "clicks": 277,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-08-17",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 423.98,
+    "clicks": 832,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2025-08-20",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 735.02,
+    "clicks": 1114,
+    "conversions": 16
+   }
+  },
+  {
+   "date": "2025-08-20",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 589.03,
+    "clicks": 1369,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-08-23",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 711.2,
+    "clicks": 668,
+    "conversions": 29
+   }
+  },
+  {
+   "date": "2025-08-23",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 394.0,
+    "clicks": 648,
+    "conversions": 19
+   }
+  },
+  {
+   "date": "2025-09-01",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 526.41,
+    "clicks": 619,
+    "conversions": 16
+   }
+  },
+  {
+   "date": "2025-09-04",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1133.93,
+    "clicks": 2603,
+    "conversions": 36
+   }
+  },
+  {
+   "date": "2025-09-07",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1208.97,
+    "clicks": 2638,
+    "conversions": 40
+   }
+  },
+  {
+   "date": "2025-09-07",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 977.92,
+    "clicks": 1625,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2025-09-10",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 922.6,
+    "clicks": 1491,
+    "conversions": 45
+   }
+  },
+  {
+   "date": "2025-09-10",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 837.73,
+    "clicks": 1652,
+    "conversions": 22
+   }
+  },
+  {
+   "date": "2025-09-13",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1107.08,
+    "clicks": 2280,
+    "conversions": 48
+   }
+  },
+  {
+   "date": "2025-09-13",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 688.33,
+    "clicks": 886,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2025-09-13",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 207.26,
+    "clicks": 395,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2025-09-16",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1182.6,
+    "clicks": 957,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2025-09-16",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 464.25,
+    "clicks": 846,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-09-19",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 383.41,
+    "clicks": 700,
+    "conversions": 16
+   }
+  },
+  {
+   "date": "2025-09-19",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 486.22,
+    "clicks": 635,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-09-22",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 663.65,
+    "clicks": 1084,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2025-09-22",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 959.4,
+    "clicks": 1814,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2025-09-22",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 708.74,
+    "clicks": 1266,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2025-09-25",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 1217.63,
+    "clicks": 2319,
+    "conversions": 57
+   }
+  },
+  {
+   "date": "2025-09-28",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1143.9,
+    "clicks": 2358,
+    "conversions": 44
+   }
+  },
+  {
+   "date": "2025-09-28",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 586.44,
+    "clicks": 1169,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-10-04",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1202.26,
+    "clicks": 1095,
+    "conversions": 22
+   }
+  },
+  {
+   "date": "2025-10-07",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 265.52,
+    "clicks": 567,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2025-10-13",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 959.56,
+    "clicks": 2127,
+    "conversions": 29
+   }
+  },
+  {
+   "date": "2025-10-13",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 673.99,
+    "clicks": 759,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2025-10-16",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 723.33,
+    "clicks": 1466,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2025-10-19",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 319.4,
+    "clicks": 434,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-10-19",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 1229.34,
+    "clicks": 2088,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2025-10-19",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 289.66,
+    "clicks": 496,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2025-10-22",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 215.59,
+    "clicks": 454,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-10-22",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 867.01,
+    "clicks": 1028,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2025-10-25",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1109.65,
+    "clicks": 2162,
+    "conversions": 53
+   }
+  },
+  {
+   "date": "2025-10-25",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 636.83,
+    "clicks": 728,
+    "conversions": 17
+   }
+  },
+  {
+   "date": "2025-10-28",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 760.03,
+    "clicks": 1316,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2025-10-31",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 320.69,
+    "clicks": 336,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-10-31",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 584.91,
+    "clicks": 628,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2025-11-03",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 348.1,
+    "clicks": 754,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2025-11-03",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 533.57,
+    "clicks": 549,
+    "conversions": 24
+   }
+  },
+  {
+   "date": "2025-11-03",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 378.23,
+    "clicks": 886,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-11-06",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 850.55,
+    "clicks": 1043,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2025-11-09",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 689.8,
+    "clicks": 1096,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2025-11-09",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 282.65,
+    "clicks": 234,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2025-11-15",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 666.7,
+    "clicks": 657,
+    "conversions": 30
+   }
+  },
+  {
+   "date": "2025-11-18",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 548.26,
+    "clicks": 824,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-11-18",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 626.71,
+    "clicks": 1098,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2025-11-21",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 660.49,
+    "clicks": 1392,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2025-11-27",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 103.02,
+    "clicks": 193,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2025-11-27",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 378.73,
+    "clicks": 744,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2025-11-27",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 234.52,
+    "clicks": 201,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2025-11-30",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 744.88,
+    "clicks": 1413,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2025-12-03",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 640.55,
+    "clicks": 1223,
+    "conversions": 24
+   }
+  },
+  {
+   "date": "2025-12-06",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 274.17,
+    "clicks": 454,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2025-12-12",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 94.22,
+    "clicks": 222,
+    "conversions": 1
+   }
+  },
+  {
+   "date": "2025-12-12",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 147.25,
+    "clicks": 252,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2025-12-12",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 457.38,
+    "clicks": 619,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2025-12-18",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 718.73,
+    "clicks": 1314,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2025-12-24",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 243.05,
+    "clicks": 302,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2025-12-24",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 755.06,
+    "clicks": 1705,
+    "conversions": 24
+   }
+  },
+  {
+   "date": "2025-12-27",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 643.15,
+    "clicks": 1028,
+    "conversions": 22
+   }
+  },
+  {
+   "date": "2025-12-27",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 406.21,
+    "clicks": 736,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2025-12-30",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 209.07,
+    "clicks": 457,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2025-12-30",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 697.18,
+    "clicks": 713,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2026-01-02",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 393.72,
+    "clicks": 380,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-01-05",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 586.36,
+    "clicks": 499,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2026-01-05",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 688.92,
+    "clicks": 1134,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-01-05",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 838.9,
+    "clicks": 1673,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2026-01-08",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 237.8,
+    "clicks": 334,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-01-08",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 226.65,
+    "clicks": 417,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2026-01-08",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 507.21,
+    "clicks": 527,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2026-01-11",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 153.88,
+    "clicks": 128,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-01-11",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 510.35,
+    "clicks": 1161,
+    "conversions": 22
+   }
+  },
+  {
+   "date": "2026-01-14",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 190.4,
+    "clicks": 333,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-01-14",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 755.06,
+    "clicks": 838,
+    "conversions": 33
+   }
+  },
+  {
+   "date": "2026-01-17",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 392.01,
+    "clicks": 809,
+    "conversions": 16
+   }
+  },
+  {
+   "date": "2026-01-17",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 843.17,
+    "clicks": 1640,
+    "conversions": 27
+   }
+  },
+  {
+   "date": "2026-01-20",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 718.96,
+    "clicks": 1246,
+    "conversions": 30
+   }
+  },
+  {
+   "date": "2026-01-20",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 452.06,
+    "clicks": 464,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-01-26",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 705.31,
+    "clicks": 711,
+    "conversions": 30
+   }
+  },
+  {
+   "date": "2026-01-26",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 141.46,
+    "clicks": 281,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2026-01-26",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 475.12,
+    "clicks": 421,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-01-29",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 537.17,
+    "clicks": 668,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2026-02-01",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 671.67,
+    "clicks": 629,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-02-01",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 186.59,
+    "clicks": 406,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-02-04",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 341.94,
+    "clicks": 794,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-02-07",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 654.98,
+    "clicks": 1432,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-02-07",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 93.83,
+    "clicks": 129,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-02-13",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 427.02,
+    "clicks": 879,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2026-02-13",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 563.9,
+    "clicks": 1153,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2026-02-13",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 771.67,
+    "clicks": 1785,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 744.27,
+    "clicks": 1145,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-02-16",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 128.71,
+    "clicks": 127,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-02-19",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 249.92,
+    "clicks": 522,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2026-02-19",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 268.48,
+    "clicks": 407,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-02-22",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 427.52,
+    "clicks": 371,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-02-22",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 675.95,
+    "clicks": 936,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2026-02-25",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 361.03,
+    "clicks": 323,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-02-28",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 163.37,
+    "clicks": 144,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2026-02-28",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 874.4,
+    "clicks": 1836,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-03-03",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 243.59,
+    "clicks": 351,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2026-03-03",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 94.29,
+    "clicks": 141,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2026-03-06",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 656.79,
+    "clicks": 1151,
+    "conversions": 19
+   }
+  },
+  {
+   "date": "2026-03-09",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 540.23,
+    "clicks": 720,
+    "conversions": 27
+   }
+  },
+  {
+   "date": "2026-03-12",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 744.09,
+    "clicks": 1712,
+    "conversions": 34
+   }
+  },
+  {
+   "date": "2026-03-15",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 202.11,
+    "clicks": 275,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2026-03-15",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 193.34,
+    "clicks": 418,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2026-03-18",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 298.12,
+    "clicks": 436,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-03-21",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 135.61,
+    "clicks": 133,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2026-03-21",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 463.23,
+    "clicks": 1047,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-03-24",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 273.48,
+    "clicks": 554,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2026-03-30",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 627.52,
+    "clicks": 1212,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2026-03-30",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 289.53,
+    "clicks": 513,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2026-04-05",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 828.31,
+    "clicks": 1700,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2026-04-05",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 263.42,
+    "clicks": 238,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-04-05",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 178.63,
+    "clicks": 261,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 824.62,
+    "clicks": 1920,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2026-04-08",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 861.09,
+    "clicks": 1357,
+    "conversions": 28
+   }
+  },
+  {
+   "date": "2026-04-11",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 761.35,
+    "clicks": 1537,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2026-04-11",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 644.89,
+    "clicks": 1047,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2026-04-11",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 546.14,
+    "clicks": 536,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-04-14",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 754.49,
+    "clicks": 922,
+    "conversions": 34
+   }
+  },
+  {
+   "date": "2026-04-17",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 255.76,
+    "clicks": 225,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-04-20",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 416.81,
+    "clicks": 894,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2026-04-23",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 776.69,
+    "clicks": 1742,
+    "conversions": 24
+   }
+  },
+  {
+   "date": "2026-04-26",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 382.89,
+    "clicks": 736,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2026-05-02",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 444.45,
+    "clicks": 371,
+    "conversions": 19
+   }
+  },
+  {
+   "date": "2026-05-05",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 622.42,
+    "clicks": 528,
+    "conversions": 26
+   }
+  },
+  {
+   "date": "2026-05-08",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 528.23,
+    "clicks": 759,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2026-05-08",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 178.6,
+    "clicks": 413,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2026-05-11",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 885.94,
+    "clicks": 2087,
+    "conversions": 22
+   }
+  },
+  {
+   "date": "2026-05-14",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 101.07,
+    "clicks": 168,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2026-05-17",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 626.6,
+    "clicks": 1332,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2026-05-17",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 542.01,
+    "clicks": 693,
+    "conversions": 14
+   }
+  },
+  {
+   "date": "2026-05-23",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 750.06,
+    "clicks": 924,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2026-05-26",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 696.77,
+    "clicks": 1202,
+    "conversions": 34
+   }
+  },
+  {
+   "date": "2026-05-29",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 601.02,
+    "clicks": 737,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2026-05-29",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 176.69,
+    "clicks": 397,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2026-06-01",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 430.26,
+    "clicks": 684,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2026-06-01",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 479.76,
+    "clicks": 901,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 672.75,
+    "clicks": 919,
+    "conversions": 27
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 734.25,
+    "clicks": 1532,
+    "conversions": 27
+   }
+  },
+  {
+   "date": "2026-06-04",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 320.14,
+    "clicks": 279,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2026-06-07",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 604.52,
+    "clicks": 1291,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 297.83,
+    "clicks": 482,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-06-10",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 205.42,
+    "clicks": 275,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-06-13",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 845.4,
+    "clicks": 1460,
+    "conversions": 16
+   }
+  },
+  {
+   "date": "2026-06-13",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 528.3,
+    "clicks": 422,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2026-06-16",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 408.11,
+    "clicks": 781,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-06-19",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 437.44,
+    "clicks": 1039,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2026-06-19",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 889.77,
+    "clicks": 1462,
+    "conversions": 30
+   }
+  },
+  {
+   "date": "2026-06-19",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 98.08,
+    "clicks": 209,
+    "conversions": 1
+   }
+  },
+  {
+   "date": "2026-06-22",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 898.94,
+    "clicks": 881,
+    "conversions": 41
+   }
+  },
+  {
+   "date": "2026-06-22",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 622.17,
+    "clicks": 1480,
+    "conversions": 22
+   }
+  },
+  {
+   "date": "2026-06-25",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 753.01,
+    "clicks": 848,
+    "conversions": 19
+   }
+  },
+  {
+   "date": "2026-06-25",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 469.59,
+    "clicks": 681,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-06-25",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 283.87,
+    "clicks": 644,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2026-06-28",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 719.4,
+    "clicks": 1381,
+    "conversions": 33
+   }
+  },
+  {
+   "date": "2026-06-28",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 864.04,
+    "clicks": 1728,
+    "conversions": 25
+   }
+  },
+  {
+   "date": "2026-07-01",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 585.35,
+    "clicks": 869,
+    "conversions": 21
+   }
+  },
+  {
+   "date": "2026-07-04",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 725.91,
+    "clicks": 1064,
+    "conversions": 31
+   }
+  },
+  {
+   "date": "2026-07-04",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 687.08,
+    "clicks": 1535,
+    "conversions": 32
+   }
+  },
+  {
+   "date": "2026-07-04",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 502.95,
+    "clicks": 965,
+    "conversions": 16
+   }
+  },
+  {
+   "date": "2026-07-07",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 523.65,
+    "clicks": 1179,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-07-10",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 763.33,
+    "clicks": 788,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2026-07-10",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 419.23,
+    "clicks": 904,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-07-10",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 347.69,
+    "clicks": 380,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2026-07-13",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 297.32,
+    "clicks": 438,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2026-07-19",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 495.51,
+    "clicks": 846,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-07-22",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 562.45,
+    "clicks": 1330,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2026-07-22",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 181.78,
+    "clicks": 184,
+    "conversions": 6
+   }
+  },
+  {
+   "date": "2026-07-22",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 772.75,
+    "clicks": 1583,
+    "conversions": 38
+   }
+  },
+  {
+   "date": "2026-07-25",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 841.57,
+    "clicks": 1870,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2026-07-25",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 469.07,
+    "clicks": 692,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-07-25",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 568.73,
+    "clicks": 1139,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-07-28",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 425.42,
+    "clicks": 509,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2026-07-28",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 555.0,
+    "clicks": 734,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-07-31",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 86.3,
+    "clicks": 72,
+    "conversions": 3
+   }
+  },
+  {
+   "date": "2026-08-03",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 876.45,
+    "clicks": 1052,
+    "conversions": 10
+   }
+  },
+  {
+   "date": "2026-08-06",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 820.48,
+    "clicks": 1787,
+    "conversions": 28
+   }
+  },
+  {
+   "date": "2026-08-06",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 416.58,
+    "clicks": 551,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2026-08-09",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 752.56,
+    "clicks": 1723,
+    "conversions": 17
+   }
+  },
+  {
+   "date": "2026-08-09",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 443.34,
+    "clicks": 735,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 861.45,
+    "clicks": 1747,
+    "conversions": 41
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 495.27,
+    "clicks": 878,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 721.43,
+    "clicks": 875,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-08-15",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 187.26,
+    "clicks": 339,
+    "conversions": 7
+   }
+  },
+  {
+   "date": "2026-08-15",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 317.14,
+    "clicks": 308,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2026-08-18",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 838.79,
+    "clicks": 683,
+    "conversions": 39
+   }
+  },
+  {
+   "date": "2026-08-18",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 781.57,
+    "clicks": 773,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2026-08-18",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 704.87,
+    "clicks": 1073,
+    "conversions": 34
+   }
+  },
+  {
+   "date": "2026-08-21",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 618.45,
+    "clicks": 802,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2026-08-21",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 135.21,
+    "clicks": 114,
+    "conversions": 1
+   }
+  },
+  {
+   "date": "2026-08-21",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 886.47,
+    "clicks": 840,
+    "conversions": 41
+   }
+  },
+  {
+   "date": "2026-08-24",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 733.44,
+    "clicks": 1337,
+    "conversions": 36
+   }
+  },
+  {
+   "date": "2026-08-27",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 821.64,
+    "clicks": 1363,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2026-08-30",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 485.52,
+    "clicks": 822,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2026-08-30",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 553.83,
+    "clicks": 1225,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2026-09-02",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 266.88,
+    "clicks": 520,
+    "conversions": 11
+   }
+  },
+  {
+   "date": "2026-09-05",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 281.07,
+    "clicks": 274,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-09-08",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 400.41,
+    "clicks": 791,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-09-08",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 605.74,
+    "clicks": 1159,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2026-09-11",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 514.21,
+    "clicks": 1085,
+    "conversions": 8
+   }
+  },
+  {
+   "date": "2026-09-14",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 258.85,
+    "clicks": 485,
+    "conversions": 9
+   }
+  },
+  {
+   "date": "2026-09-14",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 484.3,
+    "clicks": 583,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2026-09-17",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 148.09,
+    "clicks": 342,
+    "conversions": 2
+   }
+  },
+  {
+   "date": "2026-09-20",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 648.37,
+    "clicks": 1286,
+    "conversions": 29
+   }
+  },
+  {
+   "date": "2026-09-20",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 272.66,
+    "clicks": 302,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2026-09-23",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 728.78,
+    "clicks": 1475,
+    "conversions": 28
+   }
+  },
+  {
+   "date": "2026-09-23",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 1191.22,
+    "clicks": 2350,
+    "conversions": 58
+   }
+  },
+  {
+   "date": "2026-09-26",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 1146.54,
+    "clicks": 1647,
+    "conversions": 20
+   }
+  },
+  {
+   "date": "2026-09-29",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 306.84,
+    "clicks": 339,
+    "conversions": 13
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 126.48,
+    "clicks": 211,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 1012.08,
+    "clicks": 2367,
+    "conversions": 43
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 932.54,
+    "clicks": 1036,
+    "conversions": 23
+   }
+  },
+  {
+   "date": "2026-10-08",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 738.03,
+    "clicks": 1570,
+    "conversions": 15
+   }
+  },
+  {
+   "date": "2026-10-11",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 375.49,
+    "clicks": 483,
+    "conversions": 4
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 191.35,
+    "clicks": 420,
+    "conversions": 5
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "campaign": {
+    "name": "B2B Retarget",
+    "channel": "LinkedIn"
+   },
+   "metrics": {
+    "spend": 599.88,
+    "clicks": 1429,
+    "conversions": 12
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 881.19,
+    "clicks": 1211,
+    "conversions": 18
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 722.43,
+    "clicks": 1525,
+    "conversions": 32
+   }
+  },
+  {
+   "date": "2026-10-23",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 823.23,
+    "clicks": 1251,
+    "conversions": 34
+   }
+  },
+  {
+   "date": "2026-10-23",
+   "campaign": {
+    "name": "Ergo Week",
+    "channel": "Meta"
+   },
+   "metrics": {
+    "spend": 848.77,
+    "clicks": 1562,
+    "conversions": 39
+   }
+  },
+  {
+   "date": "2026-10-26",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 850.91,
+    "clicks": 848,
+    "conversions": 26
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "campaign": {
+    "name": "Back to Office",
+    "channel": "Google Ads"
+   },
+   "metrics": {
+    "spend": 730.62,
+    "clicks": 1035,
+    "conversions": 25
+   }
+  }
+ ]
+}

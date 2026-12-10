@@ -1,0 +1,33 @@
+appId: com.atlasbi.desktop
+productName: Atlas BI
+directories:
+  output: desktop/dist
+# Unpacked on purpose. The Express server is spawned with ELECTRON_RUN_AS_NODE,
+# and that process cannot read files inside an asar archive.
+asar: false
+npmRebuild: true
+files:
+  - dist/**
+  - package.json
+  - node_modules/**
+  - desktop/main.cjs
+  - "!node_modules/electron/**"
+  - "!node_modules/electron-builder/**"
+  - "!node_modules/.cache/**"
+  - "!**/*.map"
+win:
+  target:
+    - nsis
+    - portable
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+portable:
+  artifactName: AtlasBI-portable.exe
+extraResources:
+  - from: desktop/vendor/tesseract
+    to: tesseract
+extraMetadata:
+  main: desktop/main.cjs

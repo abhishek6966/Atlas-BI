@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Atlas BI. Drop in documents. Get the analysis.">
+  <rect width="1200" height="420" fill="#141a24"/>
+  <rect x="48" y="48" width="64" height="64" rx="14" fill="#e7d7b1"/>
+  <text x="80" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#141a24">A</text>
+  <text x="132" y="86" font-family="Georgia, serif" font-size="42" fill="#f4efe4">Atlas BI</text>
+  <text x="132" y="118" font-family="Georgia, serif" font-size="18" fill="#c8bfae">Drop in the documents. Get the analysis.</text>
+  <g transform="translate(132,180)">
+    <rect x="0" y="90" width="36" height="10" rx="2" fill="#e7d7b1">
+      <animate attributeName="height" values="10;70;10" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="90;30;90" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="48" y="70" width="36" height="30" rx="2" fill="#e7d7b1">
+      <animate attributeName="height" values="30;90;30" dur="3.2s" begin="0.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="70;10;70" dur="3.2s" begin="0.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="96" y="50" width="36" height="50" rx="2" fill="#8a7355">
+      <animate attributeName="height" values="50;100;50" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="50;0;50" dur="3.2s" begin="0.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="144" y="64" width="36" height="36" rx="2" fill="#e7d7b1">
+      <animate attributeName="height" values="36;80;36" dur="3.2s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="64;20;64" dur="3.2s" begin="0.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="192" y="40" width="36" height="60" rx="2" fill="#e7d7b1">
+      <animate attributeName="height" values="60;96;60" dur="3.2s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="40;4;40" dur="3.2s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g font-family="Georgia, serif" font-size="15" fill="#c8bfae">
+    <text x="720" y="200">Spreadsheets, PDF, mail, scans</text>
+    <text x="720" y="228">Recognised, cleaned, linked</text>
+    <text x="720" y="256">Dashboards with the working shown</text>
+  </g>
+</svg>

@@ -1,0 +1,3279 @@
+[
+  {
+    "key": "invoice",
+    "label": "Supplier invoice",
+    "family": "text",
+    "area": "Spend",
+    "keywords": [
+      "invoice",
+      "rechnung",
+      "facture",
+      "factura",
+      "fattura"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(tax invoice|invoice number|invoice no\\.?|rechnung|facture|fattura|factura)\\b",
+        "weight": 4,
+        "note": "invoice"
+      },
+      {
+        "pattern": "\\b(amount due|balance due|total due|bill to|gstin|vat no)\\b",
+        "weight": 3,
+        "note": "amount due"
+      },
+      {
+        "pattern": "\\b(subtotal|sales tax|vat|mwst|tva)\\b",
+        "weight": 2,
+        "note": "tax"
+      }
+    ],
+    "negative": [
+      "\\bminutes of\\b",
+      "\\bresolved that\\b",
+      "\\babstract\\b"
+    ],
+    "questions": [
+      "Spend by vendor",
+      "Which invoices are the largest?"
+    ],
+    "detection": {
+      "keywords": [
+        "invoice",
+        "rechnung",
+        "facture",
+        "factura",
+        "fattura"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(tax invoice|invoice number|invoice no\\.?|rechnung|facture|fattura|factura)\\b",
+          "weight": 4,
+          "note": "invoice"
+        },
+        {
+          "pattern": "\\b(amount due|balance due|total due|bill to|gstin|vat no)\\b",
+          "weight": 3,
+          "note": "amount due"
+        },
+        {
+          "pattern": "\\b(subtotal|sales tax|vat|mwst|tva)\\b",
+          "weight": 2,
+          "note": "tax"
+        }
+      ],
+      "negative": [
+        "\\bminutes of\\b",
+        "\\bresolved that\\b",
+        "\\babstract\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "obligation",
+        "deadline",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "vendor"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "org",
+          "links": "expenses.vendor"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "total_spend",
+        "label": "Total",
+        "field": "amount"
+      },
+      {
+        "kind": "check",
+        "name": "missing_total",
+        "match": "total_amount",
+        "description": "Invoice is flagged when the total or date cannot be read."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "receipt",
+    "label": "Receipt",
+    "family": "text",
+    "area": "Spend",
+    "keywords": [
+      "receipt",
+      "quittung",
+      "recibo"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(receipt|quittung|recibo|reçu)\\b",
+        "weight": 4,
+        "note": "receipt"
+      },
+      {
+        "pattern": "\\b(thank you for your (purchase|payment)|change due|tendered)\\b",
+        "weight": 3,
+        "note": "purchase"
+      }
+    ],
+    "negative": [
+      "\\binvoice number\\b",
+      "\\bminutes of\\b"
+    ],
+    "detection": {
+      "keywords": [
+        "receipt",
+        "quittung",
+        "recibo"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(receipt|quittung|recibo|reçu)\\b",
+          "weight": 4,
+          "note": "receipt"
+        },
+        {
+          "pattern": "\\b(thank you for your (purchase|payment)|change due|tendered)\\b",
+          "weight": 3,
+          "note": "purchase"
+        }
+      ],
+      "negative": [
+        "\\binvoice number\\b",
+        "\\bminutes of\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "org"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "credit_note",
+    "label": "Credit note",
+    "family": "text",
+    "area": "Spend",
+    "keywords": [
+      "credit note",
+      "gutschrift"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(credit note|gutschrift|avoir)\\b",
+        "weight": 5,
+        "note": "credit note"
+      }
+    ],
+    "detection": {
+      "keywords": [
+        "credit note",
+        "gutschrift"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(credit note|gutschrift|avoir)\\b",
+          "weight": 5,
+          "note": "credit note"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "org",
+          "links": "expenses.vendor"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "purchase_order",
+    "label": "Purchase order",
+    "family": "text",
+    "area": "Spend",
+    "keywords": [
+      "purchase order",
+      "bestellung"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(purchase order|bestellung|bon de commande)\\b",
+        "weight": 5,
+        "note": "purchase order"
+      }
+    ],
+    "negative": [
+      "\\binvoice number\\b"
+    ],
+    "detection": {
+      "keywords": [
+        "purchase order",
+        "bestellung"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(purchase order|bestellung|bon de commande)\\b",
+          "weight": 5,
+          "note": "purchase order"
+        }
+      ],
+      "negative": [
+        "\\binvoice number\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "obligation",
+        "deadline",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "org"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "minutes",
+    "label": "Meeting minutes",
+    "family": "text",
+    "area": "Meetings",
+    "keywords": [
+      "minutes",
+      "board meeting",
+      "agenda"
+    ],
+    "cues": [
+      {
+        "pattern": "\\bminutes of\\b",
+        "weight": 5,
+        "note": "minutes of"
+      },
+      {
+        "pattern": "\\b(attendees|apologies|quorum|agenda)\\b",
+        "weight": 3,
+        "note": "attendees"
+      },
+      {
+        "pattern": "\\b(resolved that|it was resolved|motion carried|the board (agreed|resolved))\\b",
+        "weight": 4,
+        "note": "resolved"
+      },
+      {
+        "pattern": "\\baction items?\\b",
+        "weight": 3,
+        "note": "action item"
+      }
+    ],
+    "negative": [
+      "\\binvoice number\\b",
+      "\\bamount due\\b"
+    ],
+    "questions": [
+      "What was decided?",
+      "Which action items are open?"
+    ],
+    "detection": {
+      "keywords": [
+        "minutes",
+        "board meeting",
+        "agenda"
+      ],
+      "cues": [
+        {
+          "pattern": "\\bminutes of\\b",
+          "weight": 5,
+          "note": "minutes of"
+        },
+        {
+          "pattern": "\\b(attendees|apologies|quorum|agenda)\\b",
+          "weight": 3,
+          "note": "attendees"
+        },
+        {
+          "pattern": "\\b(resolved that|it was resolved|motion carried|the board (agreed|resolved))\\b",
+          "weight": 4,
+          "note": "resolved"
+        },
+        {
+          "pattern": "\\baction items?\\b",
+          "weight": 3,
+          "note": "action item"
+        }
+      ],
+      "negative": [
+        "\\binvoice number\\b",
+        "\\bamount due\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "decision",
+        "action",
+        "deadline",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "decisions",
+        "label": "Decisions",
+        "match": "decision"
+      },
+      {
+        "kind": "check",
+        "name": "actions",
+        "match": "action",
+        "description": "Action items with an owner when one is named."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "contract",
+    "label": "Contract",
+    "family": "text",
+    "area": "Legal",
+    "keywords": [
+      "contract",
+      "agreement",
+      "vertrag"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(hereinafter|parties agree|governing law|in witness whereof)\\b",
+        "weight": 4,
+        "note": "contract language"
+      },
+      {
+        "pattern": "\\b(this agreement|this contract|terms and conditions)\\b",
+        "weight": 3,
+        "note": "agreement"
+      },
+      {
+        "pattern": "\\b(termination|indemnif|confidentiality)\\b",
+        "weight": 1,
+        "note": "clause"
+      }
+    ],
+    "negative": [
+      "\\bminutes of\\b",
+      "\\bresolved that\\b",
+      "\\binvoice number\\b"
+    ],
+    "questions": [
+      "What are the obligations?",
+      "When does it end?"
+    ],
+    "detection": {
+      "keywords": [
+        "contract",
+        "agreement",
+        "vertrag"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(hereinafter|parties agree|governing law|in witness whereof)\\b",
+          "weight": 4,
+          "note": "contract language"
+        },
+        {
+          "pattern": "\\b(this agreement|this contract|terms and conditions)\\b",
+          "weight": 3,
+          "note": "agreement"
+        },
+        {
+          "pattern": "\\b(termination|indemnif|confidentiality)\\b",
+          "weight": 1,
+          "note": "clause"
+        }
+      ],
+      "negative": [
+        "\\bminutes of\\b",
+        "\\bresolved that\\b",
+        "\\binvoice number\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "obligation",
+        "risk",
+        "deadline",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "party"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "org"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "check",
+        "name": "obligations",
+        "match": "obligation",
+        "description": "Clauses that say shall, must, or required."
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Liability, penalty, or breach language."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "policy",
+    "label": "Policy",
+    "family": "text",
+    "area": "Legal",
+    "keywords": [
+      "policy",
+      "handbook"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(policy|code of conduct|acceptable use)\\b",
+        "weight": 3,
+        "note": "policy"
+      },
+      {
+        "pattern": "\\b(employees must|staff must|it is the policy)\\b",
+        "weight": 3,
+        "note": "rule"
+      }
+    ],
+    "negative": [
+      "\\binvoice number\\b"
+    ],
+    "detection": {
+      "keywords": [
+        "policy",
+        "handbook"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(policy|code of conduct|acceptable use)\\b",
+          "weight": 3,
+          "note": "policy"
+        },
+        {
+          "pattern": "\\b(employees must|staff must|it is the policy)\\b",
+          "weight": 3,
+          "note": "rule"
+        }
+      ],
+      "negative": [
+        "\\binvoice number\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "obligation",
+        "risk",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "research_paper",
+    "label": "Research paper",
+    "family": "text",
+    "area": "Research",
+    "keywords": [
+      "paper",
+      "study",
+      "journal"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(abstract|doi:|et al\\.|references)\\b",
+        "weight": 3,
+        "note": "paper"
+      },
+      {
+        "pattern": "\\b(methodology|we (propose|present|find)|p\\s?<\\s?0\\.\\d+)\\b",
+        "weight": 3,
+        "note": "study"
+      }
+    ],
+    "negative": [
+      "\\binvoice number\\b",
+      "\\bminutes of\\b"
+    ],
+    "questions": [
+      "What did the paper find?"
+    ],
+    "detection": {
+      "keywords": [
+        "paper",
+        "study",
+        "journal"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(abstract|doi:|et al\\.|references)\\b",
+          "weight": 3,
+          "note": "paper"
+        },
+        {
+          "pattern": "\\b(methodology|we (propose|present|find)|p\\s?<\\s?0\\.\\d+)\\b",
+          "weight": 3,
+          "note": "study"
+        }
+      ],
+      "negative": [
+        "\\binvoice number\\b",
+        "\\bminutes of\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "author"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "email",
+    "label": "Email",
+    "family": "text",
+    "area": "Correspondence",
+    "keywords": [
+      "email",
+      "e-mail"
+    ],
+    "cues": [
+      {
+        "pattern": "^from:",
+        "weight": 3,
+        "flags": "im",
+        "note": "from"
+      },
+      {
+        "pattern": "^subject:",
+        "weight": 3,
+        "flags": "im",
+        "note": "subject"
+      },
+      {
+        "pattern": "\\b(regards|sincerely|best wishes)\\b",
+        "weight": 1,
+        "note": "sign-off"
+      }
+    ],
+    "questions": [
+      "What was asked in the email?"
+    ],
+    "detection": {
+      "keywords": [
+        "email",
+        "e-mail"
+      ],
+      "cues": [
+        {
+          "pattern": "^from:",
+          "weight": 3,
+          "flags": "im",
+          "note": "from"
+        },
+        {
+          "pattern": "^subject:",
+          "weight": 3,
+          "flags": "im",
+          "note": "subject"
+        },
+        {
+          "pattern": "\\b(regards|sincerely|best wishes)\\b",
+          "weight": 1,
+          "note": "sign-off"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "action",
+        "deadline",
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "bank_statement",
+    "label": "Bank statement",
+    "family": "text",
+    "area": "Cash",
+    "keywords": [
+      "bank statement",
+      "account statement",
+      "kontoauszug"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(bank statement|account statement|opening balance|closing balance|kontoauszug)\\b",
+        "weight": 4,
+        "note": "statement"
+      },
+      {
+        "pattern": "\\b(sort code|iban|ifsc|routing number)\\b",
+        "weight": 2,
+        "note": "account"
+      }
+    ],
+    "detection": {
+      "keywords": [
+        "bank statement",
+        "account statement",
+        "kontoauszug"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(bank statement|account statement|opening balance|closing balance|kontoauszug)\\b",
+          "weight": 4,
+          "note": "statement"
+        },
+        {
+          "pattern": "\\b(sort code|iban|ifsc|routing number)\\b",
+          "weight": 2,
+          "note": "account"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "org",
+          "links": "cash.counterparty"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "financial_statement",
+    "label": "Financial statement",
+    "family": "text",
+    "area": "Finance",
+    "keywords": [
+      "balance sheet",
+      "profit and loss",
+      "p&l",
+      "income statement"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(balance sheet|profit and loss|income statement|cash flow statement|statement of (financial|operations))\\b",
+        "weight": 4,
+        "note": "statement"
+      },
+      {
+        "pattern": "\\b(assets|liabilities|equity|ebitda|retained earnings)\\b",
+        "weight": 2,
+        "note": "accounts"
+      }
+    ],
+    "questions": [
+      "What changed in profit?"
+    ],
+    "detection": {
+      "keywords": [
+        "balance sheet",
+        "profit and loss",
+        "p&l",
+        "income statement"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(balance sheet|profit and loss|income statement|cash flow statement|statement of (financial|operations))\\b",
+          "weight": 4,
+          "note": "statement"
+        },
+        {
+          "pattern": "\\b(assets|liabilities|equity|ebitda|retained earnings)\\b",
+          "weight": 2,
+          "note": "accounts"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "syllabus",
+    "label": "Syllabus",
+    "family": "text",
+    "area": "Education",
+    "keywords": [
+      "syllabus",
+      "course outline"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(syllabus|learning outcomes?|course objectives?)\\b",
+        "weight": 4,
+        "note": "syllabus"
+      },
+      {
+        "pattern": "\\b(week \\d+|lecture|assignment|grading)\\b",
+        "weight": 2,
+        "note": "course"
+      }
+    ],
+    "negative": [
+      "\\binvoice number\\b"
+    ],
+    "detection": {
+      "keywords": [
+        "syllabus",
+        "course outline"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(syllabus|learning outcomes?|course objectives?)\\b",
+          "weight": 4,
+          "note": "syllabus"
+        },
+        {
+          "pattern": "\\b(week \\d+|lecture|assignment|grading)\\b",
+          "weight": 2,
+          "note": "course"
+        }
+      ],
+      "negative": [
+        "\\binvoice number\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "deadline",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "lab_report",
+    "label": "Lab report",
+    "family": "text",
+    "area": "Health",
+    "keywords": [
+      "lab report",
+      "laboratory",
+      "pathology"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(lab(?:oratory)? report|specimen|reference range|collected on)\\b",
+        "weight": 4,
+        "note": "lab report"
+      },
+      {
+        "pattern": "\\b(mmol|mg/dl|g/dl|positive|negative|within range)\\b",
+        "weight": 2,
+        "note": "result"
+      }
+    ],
+    "negative": [
+      "\\bdiagnos(is|e) you\\b"
+    ],
+    "questions": [
+      "Which results are outside the reference range?"
+    ],
+    "detection": {
+      "keywords": [
+        "lab report",
+        "laboratory",
+        "pathology"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(lab(?:oratory)? report|specimen|reference range|collected on)\\b",
+          "weight": 4,
+          "note": "lab report"
+        },
+        {
+          "pattern": "\\b(mmol|mg/dl|g/dl|positive|negative|within range)\\b",
+          "weight": 2,
+          "note": "result"
+        }
+      ],
+      "negative": [
+        "\\bdiagnos(is|e) you\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "as written"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "check",
+        "name": "results",
+        "match": "fact",
+        "description": "Values as written. Not a diagnosis."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "government_form",
+    "label": "Government form",
+    "family": "text",
+    "area": "Government",
+    "keywords": [
+      "form",
+      "application",
+      "return"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(form \\w+-?\\d+|department of|ministry of|hmrc|irs|income tax return)\\b",
+        "weight": 4,
+        "note": "form"
+      },
+      {
+        "pattern": "\\b(declaration|signatory|national insurance|social security number|pan\\b)\\b",
+        "weight": 2,
+        "note": "declaration"
+      }
+    ],
+    "detection": {
+      "keywords": [
+        "form",
+        "application",
+        "return"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(form \\w+-?\\d+|department of|ministry of|hmrc|irs|income tax return)\\b",
+          "weight": 4,
+          "note": "form"
+        },
+        {
+          "pattern": "\\b(declaration|signatory|national insurance|social security number|pan\\b)\\b",
+          "weight": 2,
+          "note": "declaration"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "obligation",
+        "deadline",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "real_estate",
+    "label": "Property document",
+    "family": "text",
+    "area": "Property",
+    "keywords": [
+      "lease",
+      "tenancy",
+      "deed"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(lease|tenancy|landlord|tenant|premises|deed of)\\b",
+        "weight": 3,
+        "note": "property"
+      },
+      {
+        "pattern": "\\b(rent|security deposit|square feet|sq\\.?\\s?ft|bhk)\\b",
+        "weight": 2,
+        "note": "rent"
+      }
+    ],
+    "negative": [
+      "\\binvoice number\\b"
+    ],
+    "detection": {
+      "keywords": [
+        "lease",
+        "tenancy",
+        "deed"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(lease|tenancy|landlord|tenant|premises|deed of)\\b",
+          "weight": 3,
+          "note": "property"
+        },
+        {
+          "pattern": "\\b(rent|security deposit|square feet|sq\\.?\\s?ft|bhk)\\b",
+          "weight": 2,
+          "note": "rent"
+        }
+      ],
+      "negative": [
+        "\\binvoice number\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "obligation",
+        "deadline",
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "org"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "project_plan",
+    "label": "Project plan",
+    "family": "text",
+    "area": "Projects",
+    "keywords": [
+      "project plan",
+      "roadmap",
+      "milestone"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(milestone|workstream|deliverable|gantt|sprint)\\b",
+        "weight": 3,
+        "note": "plan"
+      },
+      {
+        "pattern": "\\b(project (plan|charter)|in scope|out of scope)\\b",
+        "weight": 3,
+        "note": "charter"
+      }
+    ],
+    "detection": {
+      "keywords": [
+        "project plan",
+        "roadmap",
+        "milestone"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(milestone|workstream|deliverable|gantt|sprint)\\b",
+          "weight": 3,
+          "note": "plan"
+        },
+        {
+          "pattern": "\\b(project (plan|charter)|in scope|out of scope)\\b",
+          "weight": 3,
+          "note": "charter"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "action",
+        "deadline",
+        "decision",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person",
+          "links": "employees.name"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "survey",
+    "label": "Survey",
+    "family": "text",
+    "area": "Feedback",
+    "keywords": [
+      "survey",
+      "questionnaire",
+      "nps"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(survey|questionnaire|how satisfied|net promoter|strongly agree)\\b",
+        "weight": 4,
+        "note": "survey"
+      }
+    ],
+    "detection": {
+      "keywords": [
+        "survey",
+        "questionnaire",
+        "nps"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(survey|questionnaire|how satisfied|net promoter|strongly agree)\\b",
+          "weight": 4,
+          "note": "survey"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "log",
+    "label": "Log",
+    "family": "text",
+    "area": "Operations",
+    "keywords": [
+      "log",
+      "syslog"
+    ],
+    "cues": [
+      {
+        "pattern": "\\b(ERROR|WARN|INFO|FATAL)\\b",
+        "weight": 2,
+        "note": "log level"
+      },
+      {
+        "pattern": "\\b(stack trace|exception|timeout|status=\\d{3})\\b",
+        "weight": 3,
+        "note": "error"
+      }
+    ],
+    "negative": [
+      "\\bminutes of\\b",
+      "\\binvoice number\\b"
+    ],
+    "detection": {
+      "keywords": [
+        "log",
+        "syslog"
+      ],
+      "cues": [
+        {
+          "pattern": "\\b(ERROR|WARN|INFO|FATAL)\\b",
+          "weight": 2,
+          "note": "log level"
+        },
+        {
+          "pattern": "\\b(stack trace|exception|timeout|status=\\d{3})\\b",
+          "weight": 3,
+          "note": "error"
+        }
+      ],
+      "negative": [
+        "\\bminutes of\\b",
+        "\\binvoice number\\b"
+      ]
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "risk",
+        "fact"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "presentation",
+    "label": "Presentation",
+    "family": "text",
+    "area": "Presentations",
+    "keywords": [
+      "slides",
+      "deck",
+      "presentation"
+    ],
+    "cues": [
+      {
+        "pattern": "^slide \\d+",
+        "weight": 4,
+        "flags": "im",
+        "note": "slides"
+      }
+    ],
+    "detection": {
+      "keywords": [
+        "slides",
+        "deck",
+        "presentation"
+      ],
+      "cues": [
+        {
+          "pattern": "^slide \\d+",
+          "weight": 4,
+          "flags": "im",
+          "note": "slides"
+        }
+      ],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse"
+    },
+    "extraction": {
+      "schema": [
+        "document",
+        "category",
+        "kind",
+        "detail",
+        "who",
+        "when_date",
+        "amount"
+      ],
+      "insightKinds": [
+        "fact",
+        "decision",
+        "entity"
+      ]
+    },
+    "model": {
+      "entities": [
+        "who"
+      ],
+      "grain": "day",
+      "keys": [
+        "document",
+        "kind",
+        "detail"
+      ],
+      "relationships": [
+        {
+          "field": "who",
+          "kind": "person"
+        }
+      ],
+      "units": {
+        "amount": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "items",
+        "label": "Statements"
+      },
+      {
+        "kind": "check",
+        "name": "risks",
+        "match": "risk",
+        "description": "Risk language quoted from the document."
+      },
+      {
+        "kind": "check",
+        "name": "deadlines",
+        "match": "deadline",
+        "description": "Dates tied to a deadline phrase."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Statements",
+        "metrics": [
+          "items"
+        ],
+        "span": 1
+      },
+      {
+        "type": "pie",
+        "title": "By kind",
+        "metrics": [
+          "items"
+        ],
+        "dim": "kind",
+        "span": 1
+      },
+      {
+        "type": "table",
+        "title": "What the document says",
+        "metrics": [
+          "items"
+        ],
+        "dim": "detail",
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "attendance",
+    "label": "Attendance",
+    "family": "table",
+    "area": "Education",
+    "keywords": [
+      "attendance",
+      "absent",
+      "present"
+    ],
+    "fields": [
+      {
+        "name": "student",
+        "label": "Student",
+        "type": "string",
+        "role": "dimension",
+        "synonyms": [
+          "student",
+          "pupil",
+          "learner",
+          "name",
+          "roll no",
+          "roll"
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "date",
+        "role": "time",
+        "synonyms": [
+          "date",
+          "day",
+          "session"
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "role": "dimension",
+        "synonyms": [
+          "status",
+          "attendance",
+          "present",
+          "absent",
+          "mark"
+        ]
+      }
+    ],
+    "signature": {
+      "student": 2,
+      "status": 2,
+      "date": 1
+    },
+    "required": [
+      "student"
+    ],
+    "timeField": "date",
+    "metrics": [
+      {
+        "name": "records",
+        "label": "Marks",
+        "agg": "count",
+        "format": "integer",
+        "description": "Attendance rows."
+      }
+    ],
+    "primary": "records",
+    "questions": [
+      "Who was absent most often?"
+    ],
+    "detection": {
+      "keywords": [
+        "attendance",
+        "absent",
+        "present"
+      ],
+      "cues": [],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse",
+      "numberLocale": "auto",
+      "dateOrder": "auto",
+      "transforms": {
+        "student": "trim",
+        "status": "trim"
+      }
+    },
+    "extraction": {
+      "schema": [
+        "student",
+        "date",
+        "status"
+      ]
+    },
+    "model": {
+      "entities": [
+        "student",
+        "status"
+      ],
+      "grain": "day",
+      "keys": [
+        "student",
+        "date"
+      ],
+      "relationships": [
+        {
+          "field": "student",
+          "kind": "person",
+          "links": "employees.name"
+        },
+        {
+          "field": "status",
+          "kind": "document"
+        }
+      ],
+      "units": {}
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "records",
+        "label": "Marks",
+        "description": "Attendance rows."
+      },
+      {
+        "kind": "trend",
+        "name": "records",
+        "grain": "month",
+        "label": "Change over time"
+      },
+      {
+        "kind": "anomaly",
+        "name": "spike",
+        "description": "A month far from the typical level."
+      },
+      {
+        "kind": "check",
+        "name": "concentration",
+        "match": "student",
+        "description": "Share held by the largest group."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Marks",
+        "metrics": [
+          "records"
+        ],
+        "span": 1
+      },
+      {
+        "type": "area",
+        "title": "Over time",
+        "metrics": [
+          "records"
+        ],
+        "dim": "__time",
+        "grain": "month",
+        "span": 2
+      },
+      {
+        "type": "hbar",
+        "title": "By Student",
+        "metrics": [
+          "records"
+        ],
+        "dim": "student",
+        "limit": 12,
+        "span": 2
+      },
+      {
+        "type": "table",
+        "title": "Attendance detail",
+        "metrics": [
+          "records"
+        ],
+        "dim": "student",
+        "limit": 25,
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "marksheet",
+    "label": "Marksheet",
+    "family": "table",
+    "area": "Education",
+    "keywords": [
+      "marks",
+      "grades",
+      "score",
+      "marksheet"
+    ],
+    "fields": [
+      {
+        "name": "student",
+        "label": "Student",
+        "type": "string",
+        "role": "dimension",
+        "synonyms": [
+          "student",
+          "name",
+          "candidate",
+          "pupil"
+        ]
+      },
+      {
+        "name": "subject",
+        "label": "Subject",
+        "type": "string",
+        "role": "dimension",
+        "synonyms": [
+          "subject",
+          "course",
+          "paper",
+          "module"
+        ]
+      },
+      {
+        "name": "score",
+        "label": "Score",
+        "type": "number",
+        "role": "measure",
+        "synonyms": [
+          "score",
+          "marks",
+          "mark",
+          "grade points",
+          "points",
+          "result"
+        ]
+      }
+    ],
+    "signature": {
+      "student": 2,
+      "score": 2,
+      "subject": 1
+    },
+    "required": [
+      "score"
+    ],
+    "metrics": [
+      {
+        "name": "records",
+        "label": "Results",
+        "agg": "count",
+        "format": "integer",
+        "description": "Result rows."
+      },
+      {
+        "name": "total_score",
+        "label": "Total score",
+        "agg": "sum",
+        "field": "score",
+        "format": "number",
+        "description": "Sum of scores."
+      }
+    ],
+    "primary": "total_score",
+    "questions": [
+      "Which subject has the highest scores?"
+    ],
+    "detection": {
+      "keywords": [
+        "marks",
+        "grades",
+        "score",
+        "marksheet"
+      ],
+      "cues": [],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse",
+      "numberLocale": "auto",
+      "dateOrder": "auto",
+      "transforms": {
+        "student": "trim",
+        "subject": "trim"
+      }
+    },
+    "extraction": {
+      "schema": [
+        "student",
+        "subject",
+        "score"
+      ]
+    },
+    "model": {
+      "entities": [
+        "student",
+        "subject"
+      ],
+      "keys": [
+        "student"
+      ],
+      "relationships": [
+        {
+          "field": "student",
+          "kind": "person",
+          "links": "employees.name"
+        },
+        {
+          "field": "subject",
+          "kind": "place"
+        }
+      ],
+      "units": {
+        "score": "number"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "records",
+        "label": "Results",
+        "description": "Result rows."
+      },
+      {
+        "kind": "kpi",
+        "name": "total_score",
+        "label": "Total score",
+        "field": "score",
+        "description": "Sum of scores."
+      },
+      {
+        "kind": "anomaly",
+        "name": "spike",
+        "description": "A month far from the typical level."
+      },
+      {
+        "kind": "check",
+        "name": "concentration",
+        "match": "student",
+        "description": "Share held by the largest group."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Results",
+        "metrics": [
+          "total_score"
+        ],
+        "span": 1
+      },
+      {
+        "type": "hbar",
+        "title": "By Student",
+        "metrics": [
+          "total_score"
+        ],
+        "dim": "student",
+        "limit": 12,
+        "span": 2
+      },
+      {
+        "type": "table",
+        "title": "Marksheet detail",
+        "metrics": [
+          "total_score"
+        ],
+        "dim": "student",
+        "limit": 25,
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "sensor",
+    "label": "Sensor log",
+    "family": "table",
+    "area": "Operations",
+    "keywords": [
+      "sensor",
+      "telemetry",
+      "reading",
+      "iot"
+    ],
+    "fields": [
+      {
+        "name": "timestamp",
+        "label": "Time",
+        "type": "date",
+        "role": "time",
+        "synonyms": [
+          "timestamp",
+          "time",
+          "datetime",
+          "ts"
+        ]
+      },
+      {
+        "name": "sensor",
+        "label": "Sensor",
+        "type": "string",
+        "role": "dimension",
+        "synonyms": [
+          "sensor",
+          "device",
+          "meter",
+          "probe"
+        ]
+      },
+      {
+        "name": "value",
+        "label": "Reading",
+        "type": "number",
+        "role": "measure",
+        "synonyms": [
+          "value",
+          "reading",
+          "measurement",
+          "celsius",
+          "temp",
+          "temperature"
+        ]
+      }
+    ],
+    "signature": {
+      "timestamp": 2,
+      "value": 2,
+      "sensor": 1
+    },
+    "required": [
+      "value"
+    ],
+    "timeField": "timestamp",
+    "metrics": [
+      {
+        "name": "readings",
+        "label": "Readings",
+        "agg": "count",
+        "format": "integer",
+        "description": "Sensor rows."
+      },
+      {
+        "name": "total_value",
+        "label": "Sum of readings",
+        "agg": "sum",
+        "field": "value",
+        "format": "number",
+        "description": "Sum of the reading column."
+      }
+    ],
+    "primary": "total_value",
+    "questions": [
+      "How did the reading change over time?"
+    ],
+    "detection": {
+      "keywords": [
+        "sensor",
+        "telemetry",
+        "reading",
+        "iot"
+      ],
+      "cues": [],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse",
+      "numberLocale": "auto",
+      "dateOrder": "auto",
+      "transforms": {
+        "sensor": "trim"
+      }
+    },
+    "extraction": {
+      "schema": [
+        "timestamp",
+        "sensor",
+        "value"
+      ]
+    },
+    "model": {
+      "entities": [
+        "sensor"
+      ],
+      "grain": "day",
+      "keys": [
+        "sensor",
+        "timestamp"
+      ],
+      "relationships": [
+        {
+          "field": "sensor",
+          "kind": "place"
+        }
+      ],
+      "units": {
+        "value": "number"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "readings",
+        "label": "Readings",
+        "description": "Sensor rows."
+      },
+      {
+        "kind": "kpi",
+        "name": "total_value",
+        "label": "Sum of readings",
+        "field": "value",
+        "description": "Sum of the reading column."
+      },
+      {
+        "kind": "trend",
+        "name": "total_value",
+        "grain": "month",
+        "label": "Change over time"
+      },
+      {
+        "kind": "anomaly",
+        "name": "spike",
+        "description": "A month far from the typical level."
+      },
+      {
+        "kind": "check",
+        "name": "concentration",
+        "match": "sensor",
+        "description": "Share held by the largest group."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Readings",
+        "metrics": [
+          "total_value"
+        ],
+        "span": 1
+      },
+      {
+        "type": "area",
+        "title": "Over time",
+        "metrics": [
+          "total_value"
+        ],
+        "dim": "__time",
+        "grain": "month",
+        "span": 2
+      },
+      {
+        "type": "hbar",
+        "title": "By Sensor",
+        "metrics": [
+          "total_value"
+        ],
+        "dim": "sensor",
+        "limit": 12,
+        "span": 2
+      },
+      {
+        "type": "table",
+        "title": "Sensor log detail",
+        "metrics": [
+          "total_value"
+        ],
+        "dim": "sensor",
+        "limit": 25,
+        "span": 4
+      }
+    ]
+  },
+  {
+    "key": "rent_roll",
+    "label": "Rent roll",
+    "family": "table",
+    "area": "Property",
+    "keywords": [
+      "rent roll",
+      "tenancy schedule",
+      "lease"
+    ],
+    "fields": [
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "string",
+        "role": "dimension",
+        "synonyms": [
+          "unit",
+          "suite",
+          "flat",
+          "apartment",
+          "property"
+        ]
+      },
+      {
+        "name": "tenant",
+        "label": "Tenant",
+        "type": "string",
+        "role": "dimension",
+        "synonyms": [
+          "tenant",
+          "lessee",
+          "occupant"
+        ]
+      },
+      {
+        "name": "rent",
+        "label": "Rent",
+        "type": "money",
+        "role": "measure",
+        "synonyms": [
+          "rent",
+          "monthly rent",
+          "passing rent"
+        ]
+      }
+    ],
+    "signature": {
+      "rent": 2,
+      "tenant": 1.5,
+      "unit": 1
+    },
+    "required": [
+      "rent"
+    ],
+    "metrics": [
+      {
+        "name": "records",
+        "label": "Units",
+        "agg": "count",
+        "format": "integer",
+        "description": "Rent-roll rows."
+      },
+      {
+        "name": "total_rent",
+        "label": "Rent",
+        "agg": "sum",
+        "field": "rent",
+        "format": "currency",
+        "description": "Sum of rent."
+      }
+    ],
+    "primary": "total_rent",
+    "detection": {
+      "keywords": [
+        "rent roll",
+        "tenancy schedule",
+        "lease"
+      ],
+      "cues": [],
+      "negative": []
+    },
+    "cleaning": {
+      "whitespace": "collapse",
+      "numberLocale": "auto",
+      "dateOrder": "auto",
+      "transforms": {
+        "unit": "trim",
+        "tenant": "trim"
+      }
+    },
+    "extraction": {
+      "schema": [
+        "unit",
+        "tenant",
+        "rent"
+      ]
+    },
+    "model": {
+      "entities": [
+        "unit",
+        "tenant"
+      ],
+      "keys": [
+        "unit"
+      ],
+      "relationships": [
+        {
+          "field": "unit",
+          "kind": "place"
+        },
+        {
+          "field": "tenant",
+          "kind": "org",
+          "links": "customers.name"
+        }
+      ],
+      "units": {
+        "rent": "currency"
+      }
+    },
+    "analyses": [
+      {
+        "kind": "kpi",
+        "name": "records",
+        "label": "Units",
+        "description": "Rent-roll rows."
+      },
+      {
+        "kind": "kpi",
+        "name": "total_rent",
+        "label": "Rent",
+        "field": "rent",
+        "description": "Sum of rent."
+      },
+      {
+        "kind": "anomaly",
+        "name": "spike",
+        "description": "A month far from the typical level."
+      },
+      {
+        "kind": "check",
+        "name": "concentration",
+        "match": "unit",
+        "description": "Share held by the largest group."
+      }
+    ],
+    "visuals": [
+      {
+        "type": "kpi",
+        "title": "Units",
+        "metrics": [
+          "total_rent"
+        ],
+        "span": 1
+      },
+      {
+        "type": "hbar",
+        "title": "By Unit",
+        "metrics": [
+          "total_rent"
+        ],
+        "dim": "unit",
+        "limit": 12,
+        "span": 2
+      },
+      {
+        "type": "table",
+        "title": "Rent roll detail",
+        "metrics": [
+          "total_rent"
+        ],
+        "dim": "unit",
+        "limit": 25,
+        "span": 4
+      }
+    ]
+  }
+]

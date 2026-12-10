@@ -1,0 +1,745 @@
+Belegnummer;Buchungsdatum;Kunde;Material;Warengruppe;Menge;Nettowert;Währung;Land;Vertriebsweg
+90000100;02.10.2025;Dupont & Fils SARL;Ergo Office Chair;Furniture;5;1.329,40;EUR;FR;Direktvertrieb
+90000100;02.10.2025;Dupont & Fils SARL;Recycled Paper A4 (5 reams);Supplies;5;110,40;EUR;FR;Direktvertrieb
+90000101;10.10.2026;VanderBerg Kantoor;Standing Desk Frame;Furniture;25;10.327,00;EUR;NL;Distributor
+90000101;10.10.2026;VanderBerg Kantoor;Desk Lamp LED;Accessories;5;207,00;EUR;NL;Distributor
+90000102;29.10.2025;Mueller Handels GmbH;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;DE;Distributor
+90000103;14.10.2025;Muller Handels;Desk Lamp LED;Accessories;20;828,00;EUR;DE;Distributor
+90000104;04.10.2026;Alpen Büro AG;Filing Cabinet 3-Drawer;Furniture;5;1.099,40;EUR;AT;Distributor
+90000104;04.10.2026;Alpen Buro;Laser Printer M2;Electronics;5;1.513,40;EUR;AT;Distributor
+90000105;09.02.2026;Dupont & Fils SARL;Noise-Cancel Headset;Electronics;2;274,16;EUR;FR;Direktvertrieb
+90000105;09.02.2026;Dupont et Fils;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;FR;Direktvertrieb
+90000105;09.02.2026;DUPONT & FILS;Laser Printer M2;Electronics;5;1.513,40;EUR;FR;Distributor
+90000106;22.01.2025;Dupont et Fils;Whiteboard 120x90;Supplies;2;163,76;EUR;FR;Direktvertrieb
+90000106;22.01.2025;Dupont et Fils;Gel Pens (12);Supplies;20;174,80;EUR;FR;Distributor
+90000106;22.01.2025;Dupont et Fils;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Distributor
+90000107;24.06.2026;Mueller Handels GmbH;Wireless Keyboard;Electronics;20;1.269,60;EUR;DE;Direktvertrieb
+90000108;22.10.2026;Dupont et Fils;Cable Tray;Accessories;10;266,80;EUR;FR;Distributor
+90000108;22.10.2026;Dupont et Fils;Standing Desk Frame;Furniture;25;10.327,00;EUR;FR;Direktvertrieb
+90000109;29.03.2025;Rossi Ufficio;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;IT;Direktvertrieb
+90000109;29.03.2025;Rossi Ufficio S.p.A.;Oak Desktop 160cm;Furniture;5;915,40;EUR;IT;Distributor
+90000109;29.03.2025;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;10;1.646,80;EUR;IT;Distributor
+90000110;07.05.2025;Mueller Handels GmbH;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;DE;Distributor
+90000111;02.03.2026;Dupont & Fils SARL;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Direktvertrieb
+90000112;23.04.2025;Van der Berg Kantoor B.V.;Standing Desk Frame;Furniture;10;4.130,80;EUR;NL;Distributor
+90000112;23.04.2025;Van der Berg Kantoor B.V.;Gel Pens (12);Supplies;2;17,48;EUR;NL;Distributor
+90000113;04.06.2025;Alpen Buero AG;Gel Pens (12);Supplies;20;174,80;EUR;AT;Distributor
+90000113;04.06.2025;Alpen Buro;Oak Desktop 160cm;Furniture;10;1.830,80;EUR;AT;Distributor
+90000114;31.05.2025;Rossi Ufficio S.p.A.;Desk Lamp LED;Accessories;20;828,00;EUR;IT;Direktvertrieb
+90000114;31.05.2025;Rossi Ufficio;Cable Tray;Accessories;25;667,00;EUR;IT;Distributor
+90000114;31.05.2025;Rossi Ufficio S.p.A.;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;IT;Direktvertrieb
+90000115;28.12.2025;Rossi Ufficio S.p.A.;Desk Lamp LED;Accessories;10;414,00;EUR;IT;Distributor
+90000115;28.12.2025;Rossi Ufficio;Wireless Keyboard;Electronics;5;317,40;EUR;IT;Distributor
+90000115;28.12.2025;Rossi Ufficio;Gel Pens (12);Supplies;25;218,50;EUR;IT;Distributor
+90000116;01.07.2026;Alpen Buro;Wireless Keyboard;Electronics;25;1.587,00;EUR;AT;Distributor
+90000116;01.07.2026;Alpen Buro;Standing Desk Frame;Furniture;25;10.327,00;EUR;AT;Distributor
+90000117;29.08.2025;Dupont & Fils SARL;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;FR;Direktvertrieb
+90000118;23.04.2025;VanderBerg Kantoor;Filing Cabinet 3-Drawer;Furniture;5;1.099,40;EUR;NL;Distributor
+90000118;23.04.2025;Van der Berg Kantoor BV;Webcam 4K;Electronics;5;547,40;EUR;NL;Distributor
+90000119;06.09.2025;Dupont et Fils;Desk Lamp LED;Accessories;5;207,00;EUR;FR;Distributor
+90000120;27.05.2025;Muller Handels;Noise-Cancel Headset;Electronics;2;274,16;EUR;DE;Distributor
+90000120;27.05.2025;Müller Handels GmbH;Ergo Office Chair;Furniture;2;531,76;EUR;DE;Distributor
+90000120;27.05.2025;Mueller Handels GmbH;Desk Lamp LED;Accessories;5;207,00;EUR;DE;Direktvertrieb
+90000121;10.01.2026;Dupont & Fils SARL;Ergo Office Chair;Furniture;25;6.647,00;EUR;FR;Direktvertrieb
+90000122;03.11.2025;VanderBerg Kantoor;Cable Tray;Accessories;2;53,36;EUR;NL;Direktvertrieb
+90000122;03.11.2025;Van der Berg Kantoor B.V.;Whiteboard 120x90;Supplies;5;409,40;EUR;NL;Distributor
+90000122;03.11.2025;Van der Berg Kantoor BV;Desk Lamp LED;Accessories;2;82,80;EUR;NL;Direktvertrieb
+90000123;31.05.2026;ROSSI UFFICIO SPA;Whiteboard 120x90;Supplies;10;818,80;EUR;IT;Distributor
+90000123;31.05.2026;ROSSI UFFICIO SPA;Laser Printer M2;Electronics;10;3.026,80;EUR;IT;Direktvertrieb
+90000123;31.05.2026;Rossi Ufficio S.p.A.;Recycled Paper A4 (5 reams);Supplies;20;441,60;EUR;IT;Distributor
+90000124;13.08.2025;Alpen Büro AG;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;AT;Distributor
+90000125;31.10.2026;ROSSI UFFICIO SPA;Ergo Office Chair;Furniture;10;2.658,80;EUR;IT;Distributor
+90000125;31.10.2026;Rossi Ufficio;Cable Tray;Accessories;5;133,40;EUR;IT;Direktvertrieb
+90000126;17.04.2025;Alpen Buero AG;Ergo Office Chair;Furniture;10;2.658,80;EUR;AT;Distributor
+90000126;17.04.2025;Alpen Buero AG;Monitor Arm Dual;Accessories;2;237,36;EUR;AT;Direktvertrieb
+90000127;04.09.2026;Van der Berg Kantoor B.V.;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;NL;Distributor
+90000127;04.09.2026;Van der Berg Kantoor BV;Monitor Arm Dual;Accessories;2;237,36;EUR;NL;Distributor
+90000128;11.05.2026;VanderBerg Kantoor;USB-C Dock Pro;Electronics;2;329,36;EUR;NL;Distributor
+90000129;12.02.2026;VanderBerg Kantoor;Desk Lamp LED;Accessories;2;82,80;EUR;NL;Distributor
+90000129;12.02.2026;Van der Berg Kantoor B.V.;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;NL;Distributor
+90000129;12.02.2026;Van der Berg Kantoor B.V.;Oak Desktop 160cm;Furniture;5;915,40;EUR;NL;Distributor
+90000130;27.01.2026;Mueller Handels GmbH;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;DE;Distributor
+90000130;27.01.2026;Muller Handels;Webcam 4K;Electronics;2;218,96;EUR;DE;Direktvertrieb
+90000131;29.05.2026;Alpen Büro AG;Laser Printer M2;Electronics;5;1.513,40;EUR;AT;Distributor
+90000131;29.05.2026;Alpen Buro;Cable Tray;Accessories;10;266,80;EUR;AT;Distributor
+90000132;01.02.2026;Alpen Buro;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;AT;Distributor
+90000133;13.11.2025;Müller Handels GmbH;Standing Desk Frame;Furniture;5;2.065,40;EUR;DE;Direktvertrieb
+90000133;13.11.2025;Müller Handels GmbH;Laser Printer M2;Electronics;2;605,36;EUR;DE;Distributor
+90000133;13.11.2025;Müller Handels GmbH;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;DE;Direktvertrieb
+90000134;14.03.2025;ROSSI UFFICIO SPA;Laser Printer M2;Electronics;20;6.053,60;EUR;IT;Direktvertrieb
+90000134;14.03.2025;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;2;329,36;EUR;IT;Distributor
+90000135;10.02.2025;VanderBerg Kantoor;Wireless Keyboard;Electronics;5;317,40;EUR;NL;Distributor
+90000135;10.02.2025;Van der Berg Kantoor BV;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;NL;Distributor
+90000135;10.02.2025;Van der Berg Kantoor B.V.;Gel Pens (12);Supplies;10;87,40;EUR;NL;Distributor
+90000136;28.02.2026;Van der Berg Kantoor BV;Gel Pens (12);Supplies;2;17,48;EUR;NL;Direktvertrieb
+90000137;29.07.2026;Müller Handels GmbH;Wireless Keyboard;Electronics;25;1.587,00;EUR;DE;Direktvertrieb
+90000137;29.07.2026;Müller Handels GmbH;Oak Desktop 160cm;Furniture;5;915,40;EUR;DE;Distributor
+90000138;06.04.2025;Rossi Ufficio;Standing Desk Frame;Furniture;2;826,16;EUR;IT;Distributor
+90000138;06.04.2025;Rossi Ufficio;Webcam 4K;Electronics;5;547,40;EUR;IT;Distributor
+90000138;06.04.2025;Rossi Ufficio;Oak Desktop 160cm;Furniture;2;366,16;EUR;IT;Distributor
+90000139;11.09.2026;Rossi Ufficio S.p.A.;USB-C Dock Pro;Electronics;20;3.293,60;EUR;IT;Distributor
+90000140;24.11.2025;Alpen Büro AG;Ergo Office Chair;Furniture;20;5.317,60;EUR;AT;Direktvertrieb
+90000140;24.11.2025;Alpen Buero AG;Cable Tray;Accessories;2;53,36;EUR;AT;Direktvertrieb
+90000140;24.11.2025;Alpen Büro AG;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;AT;Distributor
+90000141;13.10.2026;Dupont et Fils;USB-C Dock Pro;Electronics;20;3.293,60;EUR;FR;Distributor
+90000142;22.06.2026;VanderBerg Kantoor;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;NL;Distributor
+90000142;22.06.2026;Van der Berg Kantoor B.V.;Ergo Office Chair;Furniture;10;2.658,80;EUR;NL;Direktvertrieb
+90000143;09.05.2026;Dupont et Fils;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;FR;Distributor
+90000143;09.05.2026;Dupont et Fils;Desk Lamp LED;Accessories;25;1.035,00;EUR;FR;Direktvertrieb
+90000143;09.05.2026;DUPONT & FILS;Gel Pens (12);Supplies;25;218,50;EUR;FR;Direktvertrieb
+90000144;28.11.2025;Van der Berg Kantoor B.V.;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;NL;Distributor
+90000145;21.11.2025;Rossi Ufficio;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;IT;Direktvertrieb
+90000145;21.11.2025;ROSSI UFFICIO SPA;Desk Lamp LED;Accessories;20;828,00;EUR;IT;Distributor
+90000146;10.04.2025;DUPONT & FILS;Desk Lamp LED;Accessories;5;207,00;EUR;FR;Distributor
+90000146;10.04.2025;Dupont & Fils SARL;Recycled Paper A4 (5 reams);Supplies;5;110,40;EUR;FR;Direktvertrieb
+90000146;10.04.2025;DUPONT & FILS;Cable Tray;Accessories;5;133,40;EUR;FR;Distributor
+90000147;15.01.2025;Van der Berg Kantoor BV;USB-C Dock Pro;Electronics;10;1.646,80;EUR;NL;Direktvertrieb
+90000148;12.04.2026;Van der Berg Kantoor BV;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;NL;Distributor
+90000148;12.04.2026;Van der Berg Kantoor B.V.;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;NL;Distributor
+90000149;15.03.2026;Alpen Büro AG;Recycled Paper A4 (5 reams);Supplies;20;441,60;EUR;AT;Distributor
+90000149;15.03.2026;Alpen Buro;Wireless Keyboard;Electronics;20;1.269,60;EUR;AT;Distributor
+90000150;28.09.2026;Mueller Handels GmbH;Cable Tray;Accessories;2;53,36;EUR;DE;Distributor
+90000151;26.02.2026;Alpen Buro;Whiteboard 120x90;Supplies;20;1.637,60;EUR;AT;Distributor
+90000152;07.03.2026;Rossi Ufficio;Standing Desk Frame;Furniture;2;826,16;EUR;IT;Distributor
+90000152;07.03.2026;ROSSI UFFICIO SPA;Monitor Arm Dual;Accessories;20;2.373,60;EUR;IT;Distributor
+90000152;07.03.2026;Rossi Ufficio S.p.A.;Laser Printer M2;Electronics;20;6.053,60;EUR;IT;Distributor
+90000153;28.09.2025;Rossi Ufficio S.p.A.;Ergo Office Chair;Furniture;2;531,76;EUR;IT;Direktvertrieb
+90000153;28.09.2025;Rossi Ufficio;Wireless Keyboard;Electronics;5;317,40;EUR;IT;Distributor
+90000154;07.09.2026;DUPONT & FILS;Monitor Arm Dual;Accessories;5;593,40;EUR;FR;Distributor
+90000154;07.09.2026;Dupont et Fils;Recycled Paper A4 (5 reams);Supplies;20;441,60;EUR;FR;Distributor
+90000154;07.09.2026;Dupont et Fils;Wireless Keyboard;Electronics;20;1.269,60;EUR;FR;Distributor
+90000155;27.06.2025;Van der Berg Kantoor BV;Wireless Keyboard;Electronics;2;126,96;EUR;NL;Direktvertrieb
+90000155;27.06.2025;Van der Berg Kantoor B.V.;Monitor Arm Dual;Accessories;25;2.967,00;EUR;NL;Distributor
+90000156;05.10.2026;Alpen Buero AG;Noise-Cancel Headset;Electronics;2;274,16;EUR;AT;Direktvertrieb
+90000156;05.10.2026;Alpen Buero AG;Monitor Arm Dual;Accessories;20;2.373,60;EUR;AT;Distributor
+90000157;31.08.2026;Alpen Buero AG;Gel Pens (12);Supplies;20;174,80;EUR;AT;Distributor
+90000158;12.10.2026;VanderBerg Kantoor;Monitor Arm Dual;Accessories;5;593,40;EUR;NL;Direktvertrieb
+90000158;12.10.2026;Van der Berg Kantoor B.V.;Whiteboard 120x90;Supplies;25;2.047,00;EUR;NL;Distributor
+90000159;22.02.2025;Dupont et Fils;Whiteboard 120x90;Supplies;25;2.047,00;EUR;FR;Direktvertrieb
+90000160;06.05.2025;Van der Berg Kantoor B.V.;Webcam 4K;Electronics;2;218,96;EUR;NL;Distributor
+90000160;06.05.2025;Van der Berg Kantoor B.V.;Oak Desktop 160cm;Furniture;10;1.830,80;EUR;NL;Distributor
+90000161;20.03.2025;Rossi Ufficio S.p.A.;Webcam 4K;Electronics;20;2.189,60;EUR;IT;Direktvertrieb
+90000161;20.03.2025;Rossi Ufficio S.p.A.;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;IT;Direktvertrieb
+90000161;20.03.2025;ROSSI UFFICIO SPA;Whiteboard 120x90;Supplies;25;2.047,00;EUR;IT;Distributor
+90000162;02.02.2025;Van der Berg Kantoor BV;Laser Printer M2;Electronics;25;7.567,00;EUR;NL;Direktvertrieb
+90000162;02.02.2025;Van der Berg Kantoor BV;Gel Pens (12);Supplies;5;43,70;EUR;NL;Distributor
+90000163;03.07.2026;Alpen Buero AG;Monitor Arm Dual;Accessories;10;1.186,80;EUR;AT;Direktvertrieb
+90000163;03.07.2026;Alpen Büro AG;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;AT;Direktvertrieb
+90000164;14.08.2025;Dupont et Fils;USB-C Dock Pro;Electronics;5;823,40;EUR;FR;Distributor
+90000164;14.08.2025;DUPONT & FILS;Laser Printer M2;Electronics;25;7.567,00;EUR;FR;Distributor
+90000165;23.05.2026;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;5;823,40;EUR;IT;Distributor
+90000165;23.05.2026;Rossi Ufficio;Oak Desktop 160cm;Furniture;10;1.830,80;EUR;IT;Direktvertrieb
+90000166;25.08.2026;DUPONT & FILS;Wireless Keyboard;Electronics;25;1.587,00;EUR;FR;Distributor
+90000166;25.08.2026;DUPONT & FILS;Laser Printer M2;Electronics;10;3.026,80;EUR;FR;Direktvertrieb
+90000166;25.08.2026;Dupont & Fils SARL;Webcam 4K;Electronics;25;2.737,00;EUR;FR;Distributor
+90000167;17.09.2025;Van der Berg Kantoor B.V.;Wireless Keyboard;Electronics;2;126,96;EUR;NL;Distributor
+90000167;17.09.2025;Van der Berg Kantoor B.V.;Ergo Office Chair;Furniture;20;5.317,60;EUR;NL;Distributor
+90000168;09.09.2025;Van der Berg Kantoor B.V.;Oak Desktop 160cm;Furniture;10;1.830,80;EUR;NL;Direktvertrieb
+90000168;09.09.2025;Van der Berg Kantoor BV;Cable Tray;Accessories;10;266,80;EUR;NL;Direktvertrieb
+90000169;03.12.2025;Alpen Buero AG;Webcam 4K;Electronics;25;2.737,00;EUR;AT;Distributor
+90000169;03.12.2025;Alpen Buro;Monitor Arm Dual;Accessories;10;1.186,80;EUR;AT;Direktvertrieb
+90000170;24.06.2026;Alpen Buro;Desk Lamp LED;Accessories;2;82,80;EUR;AT;Distributor
+90000170;24.06.2026;Alpen Buro;Gel Pens (12);Supplies;20;174,80;EUR;AT;Distributor
+90000171;22.07.2025;Rossi Ufficio S.p.A.;Ergo Office Chair;Furniture;2;531,76;EUR;IT;Distributor
+90000171;22.07.2025;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;5;823,40;EUR;IT;Distributor
+90000171;22.07.2025;Rossi Ufficio;Wireless Keyboard;Electronics;25;1.587,00;EUR;IT;Direktvertrieb
+90000172;14.08.2026;Müller Handels GmbH;Webcam 4K;Electronics;20;2.189,60;EUR;DE;Direktvertrieb
+90000173;17.02.2026;Alpen Buero AG;Noise-Cancel Headset;Electronics;2;274,16;EUR;AT;Distributor
+90000174;09.10.2025;VanderBerg Kantoor;Standing Desk Frame;Furniture;10;4.130,80;EUR;NL;Distributor
+90000174;09.10.2025;VanderBerg Kantoor;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;NL;Distributor
+90000174;09.10.2025;VanderBerg Kantoor;Cable Tray;Accessories;20;533,60;EUR;NL;Distributor
+90000175;25.09.2026;Dupont et Fils;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;FR;Direktvertrieb
+90000176;23.03.2026;Muller Handels;Desk Lamp LED;Accessories;10;414,00;EUR;DE;Direktvertrieb
+90000176;23.03.2026;Müller Handels GmbH;Cable Tray;Accessories;2;53,36;EUR;DE;Direktvertrieb
+90000177;24.04.2025;Van der Berg Kantoor BV;USB-C Dock Pro;Electronics;10;1.646,80;EUR;NL;Distributor
+90000178;24.01.2026;Dupont et Fils;Gel Pens (12);Supplies;2;17,48;EUR;FR;Distributor
+90000178;24.01.2026;DUPONT & FILS;Laser Printer M2;Electronics;5;1.513,40;EUR;FR;Distributor
+90000179;15.10.2026;Müller Handels GmbH;Gel Pens (12);Supplies;20;174,80;EUR;DE;Distributor
+90000179;15.10.2026;Mueller Handels GmbH;Laser Printer M2;Electronics;20;6.053,60;EUR;DE;Direktvertrieb
+90000180;26.03.2025;Dupont & Fils SARL;Desk Lamp LED;Accessories;2;82,80;EUR;FR;Direktvertrieb
+90000180;26.03.2025;Dupont et Fils;Standing Desk Frame;Furniture;5;2.065,40;EUR;FR;Distributor
+90000181;30.01.2026;Muller Handels;Monitor Arm Dual;Accessories;25;2.967,00;EUR;DE;Distributor
+90000181;30.01.2026;Müller Handels GmbH;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;DE;Distributor
+90000182;01.06.2026;Dupont & Fils SARL;Webcam 4K;Electronics;20;2.189,60;EUR;FR;Distributor
+90000182;01.06.2026;Dupont et Fils;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;FR;Distributor
+90000183;12.07.2025;ROSSI UFFICIO SPA;Whiteboard 120x90;Supplies;25;2.047,00;EUR;IT;Direktvertrieb
+90000183;12.07.2025;Rossi Ufficio;USB-C Dock Pro;Electronics;5;823,40;EUR;IT;Direktvertrieb
+90000184;23.04.2025;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;20;3.293,60;EUR;IT;Distributor
+90000184;23.04.2025;Rossi Ufficio;Ergo Office Chair;Furniture;20;5.317,60;EUR;IT;Distributor
+90000185;28.03.2025;DUPONT & FILS;Wireless Keyboard;Electronics;20;1.269,60;EUR;FR;Distributor
+90000185;28.03.2025;Dupont & Fils SARL;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;FR;Distributor
+90000186;14.01.2026;Rossi Ufficio S.p.A.;Monitor Arm Dual;Accessories;20;2.373,60;EUR;IT;Distributor
+90000186;14.01.2026;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;10;1.646,80;EUR;IT;Distributor
+90000186;14.01.2026;ROSSI UFFICIO SPA;Webcam 4K;Electronics;20;2.189,60;EUR;IT;Distributor
+90000187;24.10.2026;Muller Handels;Standing Desk Frame;Furniture;2;826,16;EUR;DE;Distributor
+90000187;24.10.2026;Mueller Handels GmbH;Ergo Office Chair;Furniture;5;1.329,40;EUR;DE;Distributor
+90000188;14.04.2025;Alpen Buro;Wireless Keyboard;Electronics;5;317,40;EUR;AT;Distributor
+90000188;14.04.2025;Alpen Büro AG;Webcam 4K;Electronics;10;1.094,80;EUR;AT;Direktvertrieb
+90000188;14.04.2025;Alpen Buero AG;Standing Desk Frame;Furniture;5;2.065,40;EUR;AT;Distributor
+90000189;15.10.2026;Alpen Buero AG;Desk Lamp LED;Accessories;2;82,80;EUR;AT;Distributor
+90000189;15.10.2026;Alpen Büro AG;Ergo Office Chair;Furniture;25;6.647,00;EUR;AT;Distributor
+90000190;02.09.2025;Mueller Handels GmbH;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;DE;Direktvertrieb
+90000190;02.09.2025;Müller Handels GmbH;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;DE;Distributor
+90000191;22.01.2025;Van der Berg Kantoor BV;Oak Desktop 160cm;Furniture;2;366,16;EUR;NL;Distributor
+90000192;01.05.2026;Rossi Ufficio S.p.A.;Laser Printer M2;Electronics;2;605,36;EUR;IT;Distributor
+90000192;01.05.2026;Rossi Ufficio S.p.A.;Standing Desk Frame;Furniture;10;4.130,80;EUR;IT;Distributor
+90000193;31.05.2026;DUPONT & FILS;Standing Desk Frame;Furniture;10;4.130,80;EUR;FR;Distributor
+90000194;09.04.2026;VanderBerg Kantoor;Whiteboard 120x90;Supplies;10;818,80;EUR;NL;Distributor
+90000194;09.04.2026;VanderBerg Kantoor;Laser Printer M2;Electronics;2;605,36;EUR;NL;Distributor
+90000195;03.09.2026;Van der Berg Kantoor B.V.;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;NL;Distributor
+90000196;26.05.2025;Müller Handels GmbH;Gel Pens (12);Supplies;20;174,80;EUR;DE;Direktvertrieb
+90000196;26.05.2025;Mueller Handels GmbH;Desk Lamp LED;Accessories;2;82,80;EUR;DE;Distributor
+90000197;17.10.2026;Van der Berg Kantoor BV;Webcam 4K;Electronics;10;1.094,80;EUR;NL;Distributor
+90000197;17.10.2026;VanderBerg Kantoor;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;NL;Distributor
+90000197;17.10.2026;VanderBerg Kantoor;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;NL;Distributor
+90000198;15.07.2025;Alpen Büro AG;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;AT;Distributor
+90000198;15.07.2025;Alpen Büro AG;Gel Pens (12);Supplies;25;218,50;EUR;AT;Distributor
+90000199;24.10.2025;Dupont & Fils SARL;Laser Printer M2;Electronics;2;605,36;EUR;FR;Direktvertrieb
+90000199;24.10.2025;Dupont et Fils;USB-C Dock Pro;Electronics;20;3.293,60;EUR;FR;Direktvertrieb
+90000200;07.05.2025;Van der Berg Kantoor BV;Wireless Keyboard;Electronics;10;634,80;EUR;NL;Direktvertrieb
+90000201;21.02.2025;Van der Berg Kantoor BV;Cable Tray;Accessories;25;667,00;EUR;NL;Distributor
+90000201;21.02.2025;Van der Berg Kantoor B.V.;Filing Cabinet 3-Drawer;Furniture;5;1.099,40;EUR;NL;Distributor
+90000202;05.10.2025;Dupont et Fils;Gel Pens (12);Supplies;5;43,70;EUR;FR;Distributor
+90000202;05.10.2025;Dupont et Fils;Standing Desk Frame;Furniture;10;4.130,80;EUR;FR;Distributor
+90000202;05.10.2025;Dupont & Fils SARL;USB-C Dock Pro;Electronics;20;3.293,60;EUR;FR;Distributor
+90000203;06.11.2025;Dupont et Fils;Whiteboard 120x90;Supplies;25;2.047,00;EUR;FR;Distributor
+90000203;06.11.2025;Dupont & Fils SARL;Noise-Cancel Headset;Electronics;5;685,40;EUR;FR;Direktvertrieb
+90000203;06.11.2025;DUPONT & FILS;Cable Tray;Accessories;20;533,60;EUR;FR;Direktvertrieb
+90000204;05.11.2025;Van der Berg Kantoor B.V.;Recycled Paper A4 (5 reams);Supplies;20;441,60;EUR;NL;Direktvertrieb
+90000204;05.11.2025;VanderBerg Kantoor;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;NL;Distributor
+90000204;05.11.2025;Van der Berg Kantoor BV;Wireless Keyboard;Electronics;10;634,80;EUR;NL;Distributor
+90000205;02.01.2026;ROSSI UFFICIO SPA;Wireless Keyboard;Electronics;2;126,96;EUR;IT;Direktvertrieb
+90000205;02.01.2026;Rossi Ufficio S.p.A.;Webcam 4K;Electronics;20;2.189,60;EUR;IT;Direktvertrieb
+90000205;02.01.2026;Rossi Ufficio;Laser Printer M2;Electronics;25;7.567,00;EUR;IT;Direktvertrieb
+90000206;18.08.2026;Dupont et Fils;Ergo Office Chair;Furniture;20;5.317,60;EUR;FR;Distributor
+90000206;18.08.2026;Dupont & Fils SARL;Cable Tray;Accessories;2;53,36;EUR;FR;Distributor
+90000207;28.03.2025;Muller Handels;Gel Pens (12);Supplies;10;87,40;EUR;DE;Distributor
+90000207;28.03.2025;Mueller Handels GmbH;Standing Desk Frame;Furniture;10;4.130,80;EUR;DE;Direktvertrieb
+90000208;13.06.2026;Rossi Ufficio;Monitor Arm Dual;Accessories;5;593,40;EUR;IT;Distributor
+90000208;13.06.2026;ROSSI UFFICIO SPA;Whiteboard 120x90;Supplies;10;818,80;EUR;IT;Direktvertrieb
+90000209;12.05.2026;Dupont et Fils;Standing Desk Frame;Furniture;2;826,16;EUR;FR;Distributor
+90000210;11.09.2025;Rossi Ufficio;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;IT;Distributor
+90000211;04.11.2025;Dupont & Fils SARL;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;FR;Distributor
+90000211;04.11.2025;DUPONT & FILS;Webcam 4K;Electronics;20;2.189,60;EUR;FR;Distributor
+90000212;07.05.2025;Mueller Handels GmbH;Oak Desktop 160cm;Furniture;5;915,40;EUR;DE;Distributor
+90000212;07.05.2025;Mueller Handels GmbH;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;DE;Distributor
+90000213;07.05.2026;Müller Handels GmbH;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;DE;Distributor
+90000213;07.05.2026;Müller Handels GmbH;Whiteboard 120x90;Supplies;2;163,76;EUR;DE;Distributor
+90000213;07.05.2026;Mueller Handels GmbH;USB-C Dock Pro;Electronics;20;3.293,60;EUR;DE;Direktvertrieb
+90000214;18.10.2025;Alpen Buro;Ergo Office Chair;Furniture;2;531,76;EUR;AT;Distributor
+90000214;18.10.2025;Alpen Büro AG;Gel Pens (12);Supplies;25;218,50;EUR;AT;Direktvertrieb
+90000214;18.10.2025;Alpen Buero AG;USB-C Dock Pro;Electronics;10;1.646,80;EUR;AT;Distributor
+90000215;15.04.2026;Dupont et Fils;Recycled Paper A4 (5 reams);Supplies;25;552,00;EUR;FR;Distributor
+90000215;15.04.2026;Dupont & Fils SARL;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;FR;Distributor
+90000216;06.03.2025;Dupont & Fils SARL;Whiteboard 120x90;Supplies;25;2.047,00;EUR;FR;Distributor
+90000216;06.03.2025;Dupont & Fils SARL;Desk Lamp LED;Accessories;5;207,00;EUR;FR;Distributor
+90000217;23.10.2026;ROSSI UFFICIO SPA;Gel Pens (12);Supplies;25;218,50;EUR;IT;Distributor
+90000217;23.10.2026;Rossi Ufficio S.p.A.;Desk Lamp LED;Accessories;10;414,00;EUR;IT;Distributor
+90000218;28.11.2025;Alpen Buero AG;Gel Pens (12);Supplies;20;174,80;EUR;AT;Direktvertrieb
+90000218;28.11.2025;Alpen Buro;Webcam 4K;Electronics;2;218,96;EUR;AT;Direktvertrieb
+90000219;26.08.2025;Mueller Handels GmbH;Webcam 4K;Electronics;10;1.094,80;EUR;DE;Distributor
+90000219;26.08.2025;Mueller Handels GmbH;Whiteboard 120x90;Supplies;5;409,40;EUR;DE;Direktvertrieb
+90000219;26.08.2025;Müller Handels GmbH;Laser Printer M2;Electronics;20;6.053,60;EUR;DE;Direktvertrieb
+90000220;28.04.2025;Mueller Handels GmbH;Cable Tray;Accessories;2;53,36;EUR;DE;Distributor
+90000220;28.04.2025;Muller Handels;Noise-Cancel Headset;Electronics;2;274,16;EUR;DE;Distributor
+90000220;28.04.2025;Mueller Handels GmbH;Gel Pens (12);Supplies;20;174,80;EUR;DE;Distributor
+90000221;20.07.2025;Rossi Ufficio;Monitor Arm Dual;Accessories;5;593,40;EUR;IT;Distributor
+90000221;20.07.2025;Rossi Ufficio S.p.A.;Webcam 4K;Electronics;5;547,40;EUR;IT;Distributor
+90000222;09.04.2025;DUPONT & FILS;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;FR;Distributor
+90000223;15.03.2025;Alpen Büro AG;Monitor Arm Dual;Accessories;25;2.967,00;EUR;AT;Distributor
+90000223;15.03.2025;Alpen Büro AG;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;AT;Distributor
+90000223;15.03.2025;Alpen Buero AG;Webcam 4K;Electronics;25;2.737,00;EUR;AT;Direktvertrieb
+90000224;26.03.2026;Rossi Ufficio S.p.A.;Gel Pens (12);Supplies;2;17,48;EUR;IT;Distributor
+90000225;02.11.2025;Rossi Ufficio;Ergo Office Chair;Furniture;25;6.647,00;EUR;IT;Direktvertrieb
+90000225;02.11.2025;Rossi Ufficio;Gel Pens (12);Supplies;5;43,70;EUR;IT;Distributor
+90000226;18.09.2026;ROSSI UFFICIO SPA;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;IT;Distributor
+90000227;27.09.2025;Müller Handels GmbH;Wireless Keyboard;Electronics;5;317,40;EUR;DE;Direktvertrieb
+90000227;27.09.2025;Mueller Handels GmbH;USB-C Dock Pro;Electronics;5;823,40;EUR;DE;Distributor
+90000228;05.03.2025;Müller Handels GmbH;Noise-Cancel Headset;Electronics;2;274,16;EUR;DE;Distributor
+90000229;20.09.2026;Alpen Buero AG;Oak Desktop 160cm;Furniture;2;366,16;EUR;AT;Direktvertrieb
+90000229;20.09.2026;Alpen Buro;USB-C Dock Pro;Electronics;20;3.293,60;EUR;AT;Direktvertrieb
+90000229;20.09.2026;Alpen Büro AG;Desk Lamp LED;Accessories;10;414,00;EUR;AT;Distributor
+90000230;22.08.2025;Muller Handels;Cable Tray;Accessories;5;133,40;EUR;DE;Distributor
+90000231;23.02.2025;ROSSI UFFICIO SPA;Wireless Keyboard;Electronics;20;1.269,60;EUR;IT;Direktvertrieb
+90000231;23.02.2025;Rossi Ufficio;Desk Lamp LED;Accessories;2;82,80;EUR;IT;Direktvertrieb
+90000232;12.01.2026;Van der Berg Kantoor B.V.;Webcam 4K;Electronics;5;547,40;EUR;NL;Distributor
+90000232;12.01.2026;Van der Berg Kantoor B.V.;Ergo Office Chair;Furniture;2;531,76;EUR;NL;Distributor
+90000232;12.01.2026;Van der Berg Kantoor BV;Monitor Arm Dual;Accessories;25;2.967,00;EUR;NL;Direktvertrieb
+90000233;20.03.2025;Rossi Ufficio;USB-C Dock Pro;Electronics;10;1.646,80;EUR;IT;Distributor
+90000233;20.03.2025;Rossi Ufficio;Ergo Office Chair;Furniture;5;1.329,40;EUR;IT;Direktvertrieb
+90000234;13.09.2026;Muller Handels;Standing Desk Frame;Furniture;10;4.130,80;EUR;DE;Direktvertrieb
+90000235;19.07.2026;DUPONT & FILS;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;FR;Direktvertrieb
+90000235;19.07.2026;Dupont & Fils SARL;Desk Lamp LED;Accessories;2;82,80;EUR;FR;Distributor
+90000236;29.09.2026;Mueller Handels GmbH;Webcam 4K;Electronics;25;2.737,00;EUR;DE;Distributor
+90000236;29.09.2026;Mueller Handels GmbH;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;DE;Direktvertrieb
+90000237;26.05.2025;Dupont et Fils;Whiteboard 120x90;Supplies;2;163,76;EUR;FR;Distributor
+90000237;26.05.2025;Dupont & Fils SARL;Cable Tray;Accessories;2;53,36;EUR;FR;Distributor
+90000237;26.05.2025;Dupont & Fils SARL;Laser Printer M2;Electronics;25;7.567,00;EUR;FR;Distributor
+90000238;28.03.2025;Alpen Büro AG;Laser Printer M2;Electronics;20;6.053,60;EUR;AT;Direktvertrieb
+90000238;28.03.2025;Alpen Buero AG;Ergo Office Chair;Furniture;5;1.329,40;EUR;AT;Distributor
+90000238;28.03.2025;Alpen Buro;Wireless Keyboard;Electronics;5;317,40;EUR;AT;Distributor
+90000239;30.06.2026;Van der Berg Kantoor B.V.;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;NL;Distributor
+90000240;29.08.2026;Müller Handels GmbH;Desk Lamp LED;Accessories;25;1.035,00;EUR;DE;Distributor
+90000240;29.08.2026;Mueller Handels GmbH;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;DE;Distributor
+90000241;02.07.2026;Alpen Buro;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;AT;Direktvertrieb
+90000241;02.07.2026;Alpen Buero AG;Wireless Keyboard;Electronics;5;317,40;EUR;AT;Distributor
+90000242;08.10.2025;Dupont et Fils;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;FR;Distributor
+90000242;08.10.2025;Dupont & Fils SARL;Gel Pens (12);Supplies;10;87,40;EUR;FR;Distributor
+90000243;15.09.2026;VanderBerg Kantoor;Filing Cabinet 3-Drawer;Furniture;5;1.099,40;EUR;NL;Distributor
+90000243;15.09.2026;VanderBerg Kantoor;USB-C Dock Pro;Electronics;2;329,36;EUR;NL;Direktvertrieb
+90000244;23.04.2026;VanderBerg Kantoor;Whiteboard 120x90;Supplies;5;409,40;EUR;NL;Direktvertrieb
+90000244;23.04.2026;Van der Berg Kantoor B.V.;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;NL;Distributor
+90000244;23.04.2026;Van der Berg Kantoor BV;Recycled Paper A4 (5 reams);Supplies;25;552,00;EUR;NL;Distributor
+90000245;10.10.2025;Rossi Ufficio S.p.A.;Monitor Arm Dual;Accessories;5;593,40;EUR;IT;Distributor
+90000245;10.10.2025;Rossi Ufficio S.p.A.;Whiteboard 120x90;Supplies;2;163,76;EUR;IT;Direktvertrieb
+90000246;09.02.2025;Alpen Buro;Gel Pens (12);Supplies;25;218,50;EUR;AT;Direktvertrieb
+90000246;09.02.2025;Alpen Buro;Noise-Cancel Headset;Electronics;2;274,16;EUR;AT;Distributor
+90000246;09.02.2025;Alpen Buero AG;Ergo Office Chair;Furniture;10;2.658,80;EUR;AT;Distributor
+90000247;28.12.2025;Muller Handels;Noise-Cancel Headset;Electronics;2;274,16;EUR;DE;Distributor
+90000247;28.12.2025;Muller Handels;Standing Desk Frame;Furniture;2;826,16;EUR;DE;Direktvertrieb
+90000248;31.08.2025;Alpen Buero AG;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;AT;Distributor
+90000248;31.08.2025;Alpen Büro AG;Webcam 4K;Electronics;20;2.189,60;EUR;AT;Direktvertrieb
+90000249;26.01.2025;VanderBerg Kantoor;Wireless Keyboard;Electronics;10;634,80;EUR;NL;Distributor
+90000249;26.01.2025;Van der Berg Kantoor B.V.;Whiteboard 120x90;Supplies;25;2.047,00;EUR;NL;Direktvertrieb
+90000250;13.01.2026;Dupont et Fils;Standing Desk Frame;Furniture;25;10.327,00;EUR;FR;Distributor
+90000251;03.06.2025;Muller Handels;Webcam 4K;Electronics;5;547,40;EUR;DE;Distributor
+90000252;05.03.2026;Muller Handels;Gel Pens (12);Supplies;20;174,80;EUR;DE;Distributor
+90000253;17.06.2026;Van der Berg Kantoor B.V.;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;NL;Distributor
+90000253;17.06.2026;VanderBerg Kantoor;Gel Pens (12);Supplies;5;43,70;EUR;NL;Direktvertrieb
+90000254;12.04.2026;Müller Handels GmbH;Laser Printer M2;Electronics;20;6.053,60;EUR;DE;Direktvertrieb
+90000254;12.04.2026;Muller Handels;Desk Lamp LED;Accessories;10;414,00;EUR;DE;Distributor
+90000255;11.05.2026;Rossi Ufficio S.p.A.;Monitor Arm Dual;Accessories;25;2.967,00;EUR;IT;Distributor
+90000255;11.05.2026;ROSSI UFFICIO SPA;Gel Pens (12);Supplies;25;218,50;EUR;IT;Direktvertrieb
+90000255;11.05.2026;Rossi Ufficio;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;IT;Distributor
+90000256;16.12.2025;Müller Handels GmbH;Wireless Keyboard;Electronics;25;1.587,00;EUR;DE;Distributor
+90000256;16.12.2025;Mueller Handels GmbH;Recycled Paper A4 (5 reams);Supplies;5;110,40;EUR;DE;Distributor
+90000256;16.12.2025;Mueller Handels GmbH;Oak Desktop 160cm;Furniture;2;366,16;EUR;DE;Direktvertrieb
+90000257;05.03.2026;Alpen Büro AG;Desk Lamp LED;Accessories;2;82,80;EUR;AT;Direktvertrieb
+90000257;05.03.2026;Alpen Buero AG;Standing Desk Frame;Furniture;5;2.065,40;EUR;AT;Direktvertrieb
+90000257;05.03.2026;Alpen Buro;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;AT;Distributor
+90000258;09.03.2026;Rossi Ufficio;Desk Lamp LED;Accessories;2;82,80;EUR;IT;Distributor
+90000258;09.03.2026;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;25;4.117,00;EUR;IT;Distributor
+90000259;16.02.2025;Van der Berg Kantoor BV;Webcam 4K;Electronics;20;2.189,60;EUR;NL;Distributor
+90000259;16.02.2025;VanderBerg Kantoor;Wireless Keyboard;Electronics;10;634,80;EUR;NL;Distributor
+90000259;16.02.2025;Van der Berg Kantoor BV;Whiteboard 120x90;Supplies;5;409,40;EUR;NL;Direktvertrieb
+90000260;06.06.2026;Müller Handels GmbH;Whiteboard 120x90;Supplies;20;1.637,60;EUR;DE;Distributor
+90000260;06.06.2026;Mueller Handels GmbH;Webcam 4K;Electronics;20;2.189,60;EUR;DE;Distributor
+90000261;26.08.2026;Mueller Handels GmbH;USB-C Dock Pro;Electronics;10;1.646,80;EUR;DE;Distributor
+90000261;26.08.2026;Muller Handels;Laser Printer M2;Electronics;25;7.567,00;EUR;DE;Distributor
+90000262;13.03.2026;Rossi Ufficio S.p.A.;Cable Tray;Accessories;5;133,40;EUR;IT;Distributor
+90000262;13.03.2026;Rossi Ufficio;Oak Desktop 160cm;Furniture;5;915,40;EUR;IT;Distributor
+90000263;12.10.2025;Alpen Buero AG;Standing Desk Frame;Furniture;10;4.130,80;EUR;AT;Direktvertrieb
+90000263;12.10.2025;Alpen Büro AG;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;AT;Distributor
+90000264;26.03.2026;Dupont et Fils;Webcam 4K;Electronics;25;2.737,00;EUR;FR;Direktvertrieb
+90000264;26.03.2026;Dupont et Fils;USB-C Dock Pro;Electronics;10;1.646,80;EUR;FR;Direktvertrieb
+90000265;19.07.2025;Müller Handels GmbH;Monitor Arm Dual;Accessories;25;2.967,00;EUR;DE;Distributor
+90000265;19.07.2025;Muller Handels;USB-C Dock Pro;Electronics;20;3.293,60;EUR;DE;Direktvertrieb
+90000266;10.04.2026;Müller Handels GmbH;Laser Printer M2;Electronics;20;6.053,60;EUR;DE;Distributor
+90000267;01.12.2025;Van der Berg Kantoor BV;Laser Printer M2;Electronics;25;7.567,00;EUR;NL;Direktvertrieb
+90000267;01.12.2025;Van der Berg Kantoor B.V.;Whiteboard 120x90;Supplies;10;818,80;EUR;NL;Distributor
+90000268;18.06.2026;Alpen Buero AG;Whiteboard 120x90;Supplies;2;163,76;EUR;AT;Direktvertrieb
+90000269;24.08.2026;Dupont & Fils SARL;USB-C Dock Pro;Electronics;5;823,40;EUR;FR;Direktvertrieb
+90000269;24.08.2026;Dupont & Fils SARL;Laser Printer M2;Electronics;20;6.053,60;EUR;FR;Direktvertrieb
+90000270;08.08.2025;Mueller Handels GmbH;Recycled Paper A4 (5 reams);Supplies;5;110,40;EUR;DE;Distributor
+90000270;08.08.2025;Muller Handels;Gel Pens (12);Supplies;10;87,40;EUR;DE;Distributor
+90000270;08.08.2025;Mueller Handels GmbH;Monitor Arm Dual;Accessories;25;2.967,00;EUR;DE;Distributor
+90000271;24.12.2025;DUPONT & FILS;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;FR;Distributor
+90000271;24.12.2025;DUPONT & FILS;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Distributor
+90000272;05.09.2026;Rossi Ufficio;Standing Desk Frame;Furniture;2;826,16;EUR;IT;Distributor
+90000272;05.09.2026;Rossi Ufficio;Monitor Arm Dual;Accessories;20;2.373,60;EUR;IT;Direktvertrieb
+90000273;12.03.2026;ROSSI UFFICIO SPA;Whiteboard 120x90;Supplies;10;818,80;EUR;IT;Distributor
+90000273;12.03.2026;Rossi Ufficio;Standing Desk Frame;Furniture;5;2.065,40;EUR;IT;Distributor
+90000274;08.09.2026;DUPONT & FILS;USB-C Dock Pro;Electronics;10;1.646,80;EUR;FR;Direktvertrieb
+90000275;23.02.2026;VanderBerg Kantoor;Whiteboard 120x90;Supplies;20;1.637,60;EUR;NL;Distributor
+90000275;23.02.2026;VanderBerg Kantoor;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;NL;Distributor
+90000276;25.02.2025;Dupont & Fils SARL;Whiteboard 120x90;Supplies;2;163,76;EUR;FR;Distributor
+90000276;25.02.2025;Dupont et Fils;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;FR;Distributor
+90000277;03.10.2026;Alpen Buero AG;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;AT;Distributor
+90000277;03.10.2026;Alpen Büro AG;Gel Pens (12);Supplies;2;17,48;EUR;AT;Direktvertrieb
+90000278;21.07.2026;Mueller Handels GmbH;Noise-Cancel Headset;Electronics;5;685,40;EUR;DE;Distributor
+90000278;21.07.2026;Muller Handels;Recycled Paper A4 (5 reams);Supplies;20;441,60;EUR;DE;Direktvertrieb
+90000279;18.01.2026;DUPONT & FILS;Ergo Office Chair;Furniture;2;531,76;EUR;FR;Direktvertrieb
+90000279;18.01.2026;Dupont & Fils SARL;Webcam 4K;Electronics;25;2.737,00;EUR;FR;Distributor
+90000280;13.02.2025;Van der Berg Kantoor B.V.;Monitor Arm Dual;Accessories;5;593,40;EUR;NL;Distributor
+90000281;20.03.2025;ROSSI UFFICIO SPA;Ergo Office Chair;Furniture;25;6.647,00;EUR;IT;Direktvertrieb
+90000282;05.02.2026;Alpen Buro;Cable Tray;Accessories;20;533,60;EUR;AT;Distributor
+90000282;05.02.2026;Alpen Büro AG;Noise-Cancel Headset;Electronics;2;274,16;EUR;AT;Distributor
+90000283;15.04.2026;Van der Berg Kantoor B.V.;Wireless Keyboard;Electronics;2;126,96;EUR;NL;Distributor
+90000283;15.04.2026;VanderBerg Kantoor;USB-C Dock Pro;Electronics;25;4.117,00;EUR;NL;Distributor
+90000283;15.04.2026;Van der Berg Kantoor BV;Webcam 4K;Electronics;10;1.094,80;EUR;NL;Distributor
+90000284;03.06.2026;Muller Handels;Desk Lamp LED;Accessories;25;1.035,00;EUR;DE;Direktvertrieb
+90000284;03.06.2026;Mueller Handels GmbH;Wireless Keyboard;Electronics;20;1.269,60;EUR;DE;Distributor
+90000284;03.06.2026;Müller Handels GmbH;Noise-Cancel Headset;Electronics;2;274,16;EUR;DE;Direktvertrieb
+90000285;03.04.2026;Alpen Büro AG;Whiteboard 120x90;Supplies;10;818,80;EUR;AT;Direktvertrieb
+90000286;17.05.2026;Muller Handels;Wireless Keyboard;Electronics;20;1.269,60;EUR;DE;Distributor
+90000286;17.05.2026;Mueller Handels GmbH;Gel Pens (12);Supplies;25;218,50;EUR;DE;Direktvertrieb
+90000287;21.05.2026;VanderBerg Kantoor;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;NL;Distributor
+90000287;21.05.2026;Van der Berg Kantoor BV;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;NL;Distributor
+90000288;06.01.2025;Dupont & Fils SARL;Recycled Paper A4 (5 reams);Supplies;5;110,40;EUR;FR;Distributor
+90000288;06.01.2025;DUPONT & FILS;Laser Printer M2;Electronics;20;6.053,60;EUR;FR;Distributor
+90000288;06.01.2025;Dupont et Fils;Noise-Cancel Headset;Electronics;2;274,16;EUR;FR;Distributor
+90000289;21.03.2025;Mueller Handels GmbH;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;DE;Direktvertrieb
+90000289;21.03.2025;Mueller Handels GmbH;Desk Lamp LED;Accessories;20;828,00;EUR;DE;Direktvertrieb
+90000290;11.03.2026;Alpen Büro AG;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;AT;Direktvertrieb
+90000290;11.03.2026;Alpen Buero AG;Desk Lamp LED;Accessories;10;414,00;EUR;AT;Distributor
+90000290;11.03.2026;Alpen Buro;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;AT;Distributor
+90000291;05.10.2025;Alpen Buero AG;Gel Pens (12);Supplies;5;43,70;EUR;AT;Distributor
+90000291;05.10.2025;Alpen Buro;Whiteboard 120x90;Supplies;25;2.047,00;EUR;AT;Direktvertrieb
+90000292;16.01.2026;Van der Berg Kantoor B.V.;Laser Printer M2;Electronics;5;1.513,40;EUR;NL;Distributor
+90000292;16.01.2026;Van der Berg Kantoor B.V.;Monitor Arm Dual;Accessories;20;2.373,60;EUR;NL;Distributor
+90000292;16.01.2026;Van der Berg Kantoor B.V.;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;NL;Direktvertrieb
+90000293;27.04.2026;Muller Handels;Desk Lamp LED;Accessories;5;207,00;EUR;DE;Direktvertrieb
+90000293;27.04.2026;Müller Handels GmbH;Monitor Arm Dual;Accessories;25;2.967,00;EUR;DE;Distributor
+90000294;07.04.2025;Rossi Ufficio S.p.A.;Standing Desk Frame;Furniture;25;10.327,00;EUR;IT;Distributor
+90000294;07.04.2025;Rossi Ufficio S.p.A.;Noise-Cancel Headset;Electronics;2;274,16;EUR;IT;Distributor
+90000295;13.03.2026;VanderBerg Kantoor;Gel Pens (12);Supplies;20;174,80;EUR;NL;Distributor
+90000295;13.03.2026;Van der Berg Kantoor BV;Cable Tray;Accessories;25;667,00;EUR;NL;Distributor
+90000296;27.07.2025;Dupont & Fils SARL;Desk Lamp LED;Accessories;5;207,00;EUR;FR;Direktvertrieb
+90000297;27.09.2025;DUPONT & FILS;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;FR;Distributor
+90000297;27.09.2025;DUPONT & FILS;Gel Pens (12);Supplies;25;218,50;EUR;FR;Distributor
+90000297;27.09.2025;Dupont et Fils;Cable Tray;Accessories;5;133,40;EUR;FR;Direktvertrieb
+90000298;22.09.2026;Dupont et Fils;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;FR;Direktvertrieb
+90000298;22.09.2026;Dupont & Fils SARL;Ergo Office Chair;Furniture;25;6.647,00;EUR;FR;Distributor
+90000298;22.09.2026;Dupont & Fils SARL;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;FR;Distributor
+90000299;04.09.2025;ROSSI UFFICIO SPA;Desk Lamp LED;Accessories;10;414,00;EUR;IT;Distributor
+90000299;04.09.2025;Rossi Ufficio S.p.A.;Laser Printer M2;Electronics;25;7.567,00;EUR;IT;Distributor
+90000299;04.09.2025;Rossi Ufficio S.p.A.;Noise-Cancel Headset;Electronics;5;685,40;EUR;IT;Distributor
+90000300;12.10.2025;ROSSI UFFICIO SPA;Laser Printer M2;Electronics;10;3.026,80;EUR;IT;Direktvertrieb
+90000300;12.10.2025;Rossi Ufficio;Desk Lamp LED;Accessories;25;1.035,00;EUR;IT;Distributor
+90000300;12.10.2025;Rossi Ufficio S.p.A.;Cable Tray;Accessories;10;266,80;EUR;IT;Direktvertrieb
+90000301;15.07.2025;Dupont & Fils SARL;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Distributor
+90000302;19.07.2025;Van der Berg Kantoor BV;Standing Desk Frame;Furniture;10;4.130,80;EUR;NL;Direktvertrieb
+90000302;19.07.2025;VanderBerg Kantoor;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;NL;Direktvertrieb
+90000303;25.10.2026;Rossi Ufficio;Ergo Office Chair;Furniture;10;2.658,80;EUR;IT;Distributor
+90000303;25.10.2026;ROSSI UFFICIO SPA;Desk Lamp LED;Accessories;2;82,80;EUR;IT;Direktvertrieb
+90000303;25.10.2026;ROSSI UFFICIO SPA;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;IT;Distributor
+90000304;11.04.2026;Rossi Ufficio S.p.A.;Ergo Office Chair;Furniture;10;2.658,80;EUR;IT;Distributor
+90000305;15.05.2025;Müller Handels GmbH;Laser Printer M2;Electronics;2;605,36;EUR;DE;Direktvertrieb
+90000306;12.07.2026;DUPONT & FILS;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;FR;Direktvertrieb
+90000307;11.01.2026;Rossi Ufficio S.p.A.;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;IT;Direktvertrieb
+90000307;11.01.2026;Rossi Ufficio S.p.A.;Whiteboard 120x90;Supplies;25;2.047,00;EUR;IT;Distributor
+90000307;11.01.2026;Rossi Ufficio S.p.A.;Webcam 4K;Electronics;10;1.094,80;EUR;IT;Direktvertrieb
+90000308;31.03.2026;Alpen Buero AG;Desk Lamp LED;Accessories;20;828,00;EUR;AT;Distributor
+90000308;31.03.2026;Alpen Büro AG;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;AT;Distributor
+90000309;29.07.2026;Van der Berg Kantoor BV;Gel Pens (12);Supplies;2;17,48;EUR;NL;Distributor
+90000309;29.07.2026;Van der Berg Kantoor B.V.;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;NL;Direktvertrieb
+90000309;29.07.2026;Van der Berg Kantoor BV;Desk Lamp LED;Accessories;5;207,00;EUR;NL;Direktvertrieb
+90000310;10.07.2025;Muller Handels;Cable Tray;Accessories;5;133,40;EUR;DE;Distributor
+90000310;10.07.2025;Mueller Handels GmbH;Ergo Office Chair;Furniture;20;5.317,60;EUR;DE;Distributor
+90000311;10.09.2025;DUPONT & FILS;USB-C Dock Pro;Electronics;20;3.293,60;EUR;FR;Distributor
+90000311;10.09.2025;Dupont & Fils SARL;Ergo Office Chair;Furniture;5;1.329,40;EUR;FR;Direktvertrieb
+90000312;02.08.2026;Dupont & Fils SARL;USB-C Dock Pro;Electronics;5;823,40;EUR;FR;Distributor
+90000312;02.08.2026;Dupont & Fils SARL;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Direktvertrieb
+90000313;17.05.2026;VanderBerg Kantoor;Cable Tray;Accessories;25;667,00;EUR;NL;Distributor
+90000313;17.05.2026;Van der Berg Kantoor B.V.;Whiteboard 120x90;Supplies;5;409,40;EUR;NL;Distributor
+90000314;30.01.2026;Alpen Buro;Desk Lamp LED;Accessories;10;414,00;EUR;AT;Distributor
+90000314;30.01.2026;Alpen Buero AG;Wireless Keyboard;Electronics;10;634,80;EUR;AT;Distributor
+90000315;31.05.2026;VanderBerg Kantoor;Recycled Paper A4 (5 reams);Supplies;5;110,40;EUR;NL;Direktvertrieb
+90000316;24.04.2026;Muller Handels;Laser Printer M2;Electronics;20;6.053,60;EUR;DE;Distributor
+90000316;24.04.2026;Muller Handels;Oak Desktop 160cm;Furniture;10;1.830,80;EUR;DE;Distributor
+90000317;27.11.2025;VanderBerg Kantoor;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;NL;Distributor
+90000318;13.04.2025;Van der Berg Kantoor B.V.;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;NL;Direktvertrieb
+90000318;13.04.2025;Van der Berg Kantoor BV;Laser Printer M2;Electronics;20;6.053,60;EUR;NL;Distributor
+90000319;08.09.2026;Rossi Ufficio S.p.A.;Ergo Office Chair;Furniture;25;6.647,00;EUR;IT;Distributor
+90000319;08.09.2026;Rossi Ufficio;Monitor Arm Dual;Accessories;20;2.373,60;EUR;IT;Distributor
+90000320;15.02.2026;DUPONT & FILS;Webcam 4K;Electronics;25;2.737,00;EUR;FR;Distributor
+90000320;15.02.2026;DUPONT & FILS;USB-C Dock Pro;Electronics;5;823,40;EUR;FR;Direktvertrieb
+90000321;15.04.2026;Rossi Ufficio S.p.A.;Whiteboard 120x90;Supplies;5;409,40;EUR;IT;Direktvertrieb
+90000322;05.11.2025;Dupont et Fils;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;FR;Distributor
+90000322;05.11.2025;Dupont et Fils;Monitor Arm Dual;Accessories;5;593,40;EUR;FR;Distributor
+90000323;19.01.2026;DUPONT & FILS;Standing Desk Frame;Furniture;25;10.327,00;EUR;FR;Distributor
+90000323;19.01.2026;Dupont & Fils SARL;Laser Printer M2;Electronics;5;1.513,40;EUR;FR;Distributor
+90000324;09.04.2025;VanderBerg Kantoor;Wireless Keyboard;Electronics;10;634,80;EUR;NL;Distributor
+90000324;09.04.2025;Van der Berg Kantoor BV;Cable Tray;Accessories;20;533,60;EUR;NL;Distributor
+90000325;01.07.2026;Rossi Ufficio S.p.A.;Monitor Arm Dual;Accessories;25;2.967,00;EUR;IT;Direktvertrieb
+90000326;13.01.2026;Alpen Büro AG;Gel Pens (12);Supplies;25;218,50;EUR;AT;Direktvertrieb
+90000327;24.10.2026;Rossi Ufficio;Ergo Office Chair;Furniture;10;2.658,80;EUR;IT;Direktvertrieb
+90000327;24.10.2026;Rossi Ufficio;Monitor Arm Dual;Accessories;10;1.186,80;EUR;IT;Distributor
+90000328;19.10.2025;Rossi Ufficio S.p.A.;USB-C Dock Pro;Electronics;20;3.293,60;EUR;IT;Direktvertrieb
+90000329;26.03.2025;Müller Handels GmbH;Cable Tray;Accessories;5;133,40;EUR;DE;Direktvertrieb
+90000329;26.03.2025;Muller Handels;Webcam 4K;Electronics;25;2.737,00;EUR;DE;Distributor
+90000329;26.03.2025;Mueller Handels GmbH;Ergo Office Chair;Furniture;20;5.317,60;EUR;DE;Distributor
+90000330;16.02.2026;Muller Handels;Wireless Keyboard;Electronics;2;126,96;EUR;DE;Distributor
+90000330;16.02.2026;Müller Handels GmbH;USB-C Dock Pro;Electronics;25;4.117,00;EUR;DE;Distributor
+90000331;09.01.2026;Dupont et Fils;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;FR;Direktvertrieb
+90000331;09.01.2026;DUPONT & FILS;Cable Tray;Accessories;10;266,80;EUR;FR;Distributor
+90000331;09.01.2026;Dupont et Fils;Wireless Keyboard;Electronics;10;634,80;EUR;FR;Distributor
+90000332;22.09.2026;Rossi Ufficio S.p.A.;Ergo Office Chair;Furniture;2;531,76;EUR;IT;Distributor
+90000332;22.09.2026;Rossi Ufficio;Laser Printer M2;Electronics;20;6.053,60;EUR;IT;Direktvertrieb
+90000332;22.09.2026;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;25;4.117,00;EUR;IT;Distributor
+90000333;16.09.2025;Van der Berg Kantoor B.V.;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;NL;Distributor
+90000334;01.01.2026;ROSSI UFFICIO SPA;USB-C Dock Pro;Electronics;2;329,36;EUR;IT;Direktvertrieb
+90000334;01.01.2026;ROSSI UFFICIO SPA;Whiteboard 120x90;Supplies;10;818,80;EUR;IT;Direktvertrieb
+90000335;12.09.2025;Alpen Buro;Oak Desktop 160cm;Furniture;5;915,40;EUR;AT;Distributor
+90000336;25.09.2026;Alpen Buero AG;Ergo Office Chair;Furniture;10;2.658,80;EUR;AT;Direktvertrieb
+90000336;25.09.2026;Alpen Buro;Standing Desk Frame;Furniture;25;10.327,00;EUR;AT;Distributor
+90000336;25.09.2026;Alpen Büro AG;Noise-Cancel Headset;Electronics;2;274,16;EUR;AT;Distributor
+90000337;22.03.2025;Van der Berg Kantoor BV;Wireless Keyboard;Electronics;10;634,80;EUR;NL;Distributor
+90000337;22.03.2025;VanderBerg Kantoor;Ergo Office Chair;Furniture;2;531,76;EUR;NL;Direktvertrieb
+90000337;22.03.2025;Van der Berg Kantoor BV;Oak Desktop 160cm;Furniture;5;915,40;EUR;NL;Distributor
+90000338;07.11.2025;Alpen Büro AG;Desk Lamp LED;Accessories;2;82,80;EUR;AT;Distributor
+90000338;07.11.2025;Alpen Buero AG;Cable Tray;Accessories;20;533,60;EUR;AT;Distributor
+90000339;10.07.2025;Müller Handels GmbH;Webcam 4K;Electronics;10;1.094,80;EUR;DE;Direktvertrieb
+90000339;10.07.2025;Mueller Handels GmbH;Oak Desktop 160cm;Furniture;20;3.661,60;EUR;DE;Direktvertrieb
+90000339;10.07.2025;Muller Handels;Whiteboard 120x90;Supplies;20;1.637,60;EUR;DE;Direktvertrieb
+90000340;09.10.2025;Alpen Buero AG;Standing Desk Frame;Furniture;5;2.065,40;EUR;AT;Distributor
+90000340;09.10.2025;Alpen Buero AG;Monitor Arm Dual;Accessories;10;1.186,80;EUR;AT;Direktvertrieb
+90000341;19.09.2026;Alpen Büro AG;Gel Pens (12);Supplies;25;218,50;EUR;AT;Distributor
+90000341;19.09.2026;Alpen Büro AG;Wireless Keyboard;Electronics;20;1.269,60;EUR;AT;Distributor
+90000341;19.09.2026;Alpen Büro AG;Whiteboard 120x90;Supplies;2;163,76;EUR;AT;Distributor
+90000342;24.11.2025;Rossi Ufficio S.p.A.;Laser Printer M2;Electronics;20;6.053,60;EUR;IT;Distributor
+90000342;24.11.2025;ROSSI UFFICIO SPA;Filing Cabinet 3-Drawer;Furniture;5;1.099,40;EUR;IT;Distributor
+90000343;19.09.2025;Alpen Buro;Whiteboard 120x90;Supplies;20;1.637,60;EUR;AT;Distributor
+90000344;27.03.2025;Alpen Büro AG;USB-C Dock Pro;Electronics;10;1.646,80;EUR;AT;Distributor
+90000344;27.03.2025;Alpen Buero AG;Webcam 4K;Electronics;20;2.189,60;EUR;AT;Direktvertrieb
+90000345;02.10.2026;Alpen Buero AG;Gel Pens (12);Supplies;20;174,80;EUR;AT;Distributor
+90000345;02.10.2026;Alpen Buro;Wireless Keyboard;Electronics;25;1.587,00;EUR;AT;Distributor
+90000346;29.08.2025;Alpen Buero AG;Wireless Keyboard;Electronics;2;126,96;EUR;AT;Distributor
+90000346;29.08.2025;Alpen Buero AG;Gel Pens (12);Supplies;5;43,70;EUR;AT;Direktvertrieb
+90000347;08.08.2026;Dupont & Fils SARL;Recycled Paper A4 (5 reams);Supplies;5;110,40;EUR;FR;Distributor
+90000347;08.08.2026;Dupont & Fils SARL;Wireless Keyboard;Electronics;10;634,80;EUR;FR;Distributor
+90000347;08.08.2026;DUPONT & FILS;Noise-Cancel Headset;Electronics;2;274,16;EUR;FR;Distributor
+90000348;11.10.2026;VanderBerg Kantoor;Monitor Arm Dual;Accessories;20;2.373,60;EUR;NL;Distributor
+90000348;11.10.2026;Van der Berg Kantoor B.V.;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;NL;Direktvertrieb
+90000348;11.10.2026;VanderBerg Kantoor;Wireless Keyboard;Electronics;20;1.269,60;EUR;NL;Direktvertrieb
+90000349;11.04.2025;ROSSI UFFICIO SPA;Wireless Keyboard;Electronics;2;126,96;EUR;IT;Direktvertrieb
+90000349;11.04.2025;ROSSI UFFICIO SPA;Monitor Arm Dual;Accessories;5;593,40;EUR;IT;Distributor
+90000349;11.04.2025;Rossi Ufficio S.p.A.;Whiteboard 120x90;Supplies;25;2.047,00;EUR;IT;Distributor
+90000350;24.01.2025;DUPONT & FILS;Gel Pens (12);Supplies;20;174,80;EUR;FR;Direktvertrieb
+90000350;24.01.2025;Dupont et Fils;Whiteboard 120x90;Supplies;10;818,80;EUR;FR;Distributor
+90000351;08.09.2026;Rossi Ufficio;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;IT;Distributor
+90000351;08.09.2026;Rossi Ufficio S.p.A.;Oak Desktop 160cm;Furniture;5;915,40;EUR;IT;Distributor
+90000352;24.07.2025;Van der Berg Kantoor B.V.;Webcam 4K;Electronics;2;218,96;EUR;NL;Distributor
+90000353;18.04.2026;Alpen Buro;Monitor Arm Dual;Accessories;20;2.373,60;EUR;AT;Distributor
+90000353;18.04.2026;Alpen Buro;Cable Tray;Accessories;2;53,36;EUR;AT;Distributor
+90000353;18.04.2026;Alpen Buero AG;Oak Desktop 160cm;Furniture;5;915,40;EUR;AT;Distributor
+90000354;13.03.2025;Mueller Handels GmbH;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;DE;Distributor
+90000354;13.03.2025;Muller Handels;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;DE;Distributor
+90000354;13.03.2025;Muller Handels;Laser Printer M2;Electronics;2;605,36;EUR;DE;Distributor
+90000355;03.03.2025;ROSSI UFFICIO SPA;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;IT;Distributor
+90000356;07.10.2026;Rossi Ufficio;Standing Desk Frame;Furniture;5;2.065,40;EUR;IT;Distributor
+90000357;11.01.2026;Van der Berg Kantoor B.V.;Webcam 4K;Electronics;20;2.189,60;EUR;NL;Distributor
+90000357;11.01.2026;VanderBerg Kantoor;Monitor Arm Dual;Accessories;2;237,36;EUR;NL;Distributor
+90000358;24.09.2025;ROSSI UFFICIO SPA;Cable Tray;Accessories;10;266,80;EUR;IT;Distributor
+90000358;24.09.2025;Rossi Ufficio S.p.A.;Laser Printer M2;Electronics;25;7.567,00;EUR;IT;Direktvertrieb
+90000359;27.01.2025;Van der Berg Kantoor BV;Desk Lamp LED;Accessories;10;414,00;EUR;NL;Direktvertrieb
+90000359;27.01.2025;Van der Berg Kantoor BV;USB-C Dock Pro;Electronics;25;4.117,00;EUR;NL;Distributor
+90000360;29.10.2025;Dupont & Fils SARL;Gel Pens (12);Supplies;20;174,80;EUR;FR;Distributor
+90000360;29.10.2025;Dupont et Fils;USB-C Dock Pro;Electronics;5;823,40;EUR;FR;Direktvertrieb
+90000361;21.08.2026;Alpen Buro;USB-C Dock Pro;Electronics;10;1.646,80;EUR;AT;Distributor
+90000362;14.06.2026;Alpen Buro;Noise-Cancel Headset;Electronics;5;685,40;EUR;AT;Distributor
+90000362;14.06.2026;Alpen Buro;Whiteboard 120x90;Supplies;10;818,80;EUR;AT;Distributor
+90000363;22.06.2026;Rossi Ufficio S.p.A.;Ergo Office Chair;Furniture;10;2.658,80;EUR;IT;Distributor
+90000363;22.06.2026;Rossi Ufficio S.p.A.;Whiteboard 120x90;Supplies;5;409,40;EUR;IT;Direktvertrieb
+90000363;22.06.2026;ROSSI UFFICIO SPA;Standing Desk Frame;Furniture;10;4.130,80;EUR;IT;Distributor
+90000364;01.01.2026;Alpen Buero AG;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;AT;Distributor
+90000365;27.07.2025;Mueller Handels GmbH;Whiteboard 120x90;Supplies;25;2.047,00;EUR;DE;Distributor
+90000365;27.07.2025;Muller Handels;Standing Desk Frame;Furniture;25;10.327,00;EUR;DE;Distributor
+90000365;27.07.2025;Mueller Handels GmbH;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;DE;Direktvertrieb
+90000366;03.04.2026;DUPONT & FILS;USB-C Dock Pro;Electronics;5;823,40;EUR;FR;Distributor
+90000366;03.04.2026;Dupont et Fils;Cable Tray;Accessories;5;133,40;EUR;FR;Distributor
+90000367;13.04.2026;Alpen Buro;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;AT;Direktvertrieb
+90000367;13.04.2026;Alpen Buero AG;USB-C Dock Pro;Electronics;2;329,36;EUR;AT;Distributor
+90000368;07.11.2025;Dupont & Fils SARL;Gel Pens (12);Supplies;25;218,50;EUR;FR;Distributor
+90000368;07.11.2025;DUPONT & FILS;Cable Tray;Accessories;2;53,36;EUR;FR;Direktvertrieb
+90000369;16.03.2025;Muller Handels;Standing Desk Frame;Furniture;2;826,16;EUR;DE;Distributor
+90000369;16.03.2025;Muller Handels;Laser Printer M2;Electronics;5;1.513,40;EUR;DE;Distributor
+90000369;16.03.2025;Muller Handels;Monitor Arm Dual;Accessories;10;1.186,80;EUR;DE;Direktvertrieb
+90000370;19.08.2026;Muller Handels;Cable Tray;Accessories;25;667,00;EUR;DE;Distributor
+90000370;19.08.2026;Mueller Handels GmbH;Whiteboard 120x90;Supplies;20;1.637,60;EUR;DE;Distributor
+90000370;19.08.2026;Muller Handels;Monitor Arm Dual;Accessories;20;2.373,60;EUR;DE;Distributor
+90000371;20.05.2026;VanderBerg Kantoor;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;NL;Distributor
+90000371;20.05.2026;VanderBerg Kantoor;USB-C Dock Pro;Electronics;5;823,40;EUR;NL;Distributor
+90000371;20.05.2026;Van der Berg Kantoor BV;Whiteboard 120x90;Supplies;25;2.047,00;EUR;NL;Distributor
+90000372;03.10.2026;Dupont & Fils SARL;Ergo Office Chair;Furniture;20;5.317,60;EUR;FR;Direktvertrieb
+90000372;03.10.2026;Dupont et Fils;Noise-Cancel Headset;Electronics;5;685,40;EUR;FR;Distributor
+90000372;03.10.2026;Dupont et Fils;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;FR;Distributor
+90000373;26.08.2025;Alpen Büro AG;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;AT;Direktvertrieb
+90000373;26.08.2025;Alpen Buro;Cable Tray;Accessories;10;266,80;EUR;AT;Direktvertrieb
+90000374;28.11.2025;ROSSI UFFICIO SPA;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;IT;Direktvertrieb
+90000374;28.11.2025;ROSSI UFFICIO SPA;Oak Desktop 160cm;Furniture;10;1.830,80;EUR;IT;Distributor
+90000375;02.09.2026;VanderBerg Kantoor;Webcam 4K;Electronics;20;2.189,60;EUR;NL;Distributor
+90000375;02.09.2026;VanderBerg Kantoor;USB-C Dock Pro;Electronics;5;823,40;EUR;NL;Distributor
+90000376;19.11.2025;Rossi Ufficio S.p.A.;Cable Tray;Accessories;20;533,60;EUR;IT;Distributor
+90000376;19.11.2025;ROSSI UFFICIO SPA;Wireless Keyboard;Electronics;10;634,80;EUR;IT;Direktvertrieb
+90000376;19.11.2025;Rossi Ufficio;Ergo Office Chair;Furniture;20;5.317,60;EUR;IT;Direktvertrieb
+90000377;27.07.2025;VanderBerg Kantoor;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;NL;Distributor
+90000377;27.07.2025;VanderBerg Kantoor;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;NL;Distributor
+90000378;20.04.2025;Dupont & Fils SARL;Desk Lamp LED;Accessories;25;1.035,00;EUR;FR;Direktvertrieb
+90000378;20.04.2025;DUPONT & FILS;Laser Printer M2;Electronics;20;6.053,60;EUR;FR;Distributor
+90000379;14.05.2026;Alpen Büro AG;Ergo Office Chair;Furniture;10;2.658,80;EUR;AT;Distributor
+90000379;14.05.2026;Alpen Büro AG;Standing Desk Frame;Furniture;10;4.130,80;EUR;AT;Distributor
+90000379;14.05.2026;Alpen Büro AG;Webcam 4K;Electronics;2;218,96;EUR;AT;Direktvertrieb
+90000380;17.03.2025;Rossi Ufficio;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;IT;Distributor
+90000380;17.03.2025;ROSSI UFFICIO SPA;Oak Desktop 160cm;Furniture;5;915,40;EUR;IT;Direktvertrieb
+90000381;25.03.2026;Alpen Buro;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;AT;Direktvertrieb
+90000381;25.03.2026;Alpen Buero AG;Webcam 4K;Electronics;5;547,40;EUR;AT;Distributor
+90000382;08.08.2025;Rossi Ufficio S.p.A.;Laser Printer M2;Electronics;10;3.026,80;EUR;IT;Distributor
+90000382;08.08.2025;Rossi Ufficio;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;IT;Distributor
+90000383;24.01.2025;ROSSI UFFICIO SPA;Wireless Keyboard;Electronics;2;126,96;EUR;IT;Direktvertrieb
+90000383;24.01.2025;Rossi Ufficio;Cable Tray;Accessories;25;667,00;EUR;IT;Direktvertrieb
+90000383;24.01.2025;Rossi Ufficio;Laser Printer M2;Electronics;25;7.567,00;EUR;IT;Direktvertrieb
+90000384;19.05.2026;Van der Berg Kantoor BV;Desk Lamp LED;Accessories;2;82,80;EUR;NL;Direktvertrieb
+90000385;29.06.2026;Alpen Buro;Gel Pens (12);Supplies;20;174,80;EUR;AT;Distributor
+90000386;22.04.2026;Dupont & Fils SARL;Standing Desk Frame;Furniture;25;10.327,00;EUR;FR;Distributor
+90000386;22.04.2026;DUPONT & FILS;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;FR;Distributor
+90000387;16.02.2026;Müller Handels GmbH;Ergo Office Chair;Furniture;10;2.658,80;EUR;DE;Direktvertrieb
+90000387;16.02.2026;Mueller Handels GmbH;Webcam 4K;Electronics;10;1.094,80;EUR;DE;Distributor
+90000387;16.02.2026;Muller Handels;Monitor Arm Dual;Accessories;10;1.186,80;EUR;DE;Distributor
+90000388;14.08.2026;Dupont et Fils;USB-C Dock Pro;Electronics;2;329,36;EUR;FR;Distributor
+90000388;14.08.2026;Dupont et Fils;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;FR;Direktvertrieb
+90000389;08.07.2026;Muller Handels;Filing Cabinet 3-Drawer;Furniture;5;1.099,40;EUR;DE;Direktvertrieb
+90000389;08.07.2026;Müller Handels GmbH;Noise-Cancel Headset;Electronics;5;685,40;EUR;DE;Direktvertrieb
+90000390;28.01.2025;Rossi Ufficio S.p.A.;Filing Cabinet 3-Drawer;Furniture;20;4.397,60;EUR;IT;Distributor
+90000391;02.08.2025;ROSSI UFFICIO SPA;Wireless Keyboard;Electronics;20;1.269,60;EUR;IT;Direktvertrieb
+90000391;02.08.2025;Rossi Ufficio S.p.A.;Monitor Arm Dual;Accessories;2;237,36;EUR;IT;Distributor
+90000391;02.08.2025;ROSSI UFFICIO SPA;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;IT;Distributor
+90000392;05.05.2025;Dupont & Fils SARL;Laser Printer M2;Electronics;25;7.567,00;EUR;FR;Distributor
+90000393;21.11.2025;Dupont & Fils SARL;Cable Tray;Accessories;25;667,00;EUR;FR;Distributor
+90000394;19.09.2025;Rossi Ufficio;Ergo Office Chair;Furniture;20;5.317,60;EUR;IT;Distributor
+90000395;13.04.2025;Van der Berg Kantoor B.V.;Wireless Keyboard;Electronics;10;634,80;EUR;NL;Distributor
+90000396;28.11.2025;DUPONT & FILS;Gel Pens (12);Supplies;5;43,70;EUR;FR;Direktvertrieb
+90000396;28.11.2025;DUPONT & FILS;Ergo Office Chair;Furniture;5;1.329,40;EUR;FR;Distributor
+90000397;09.02.2025;Dupont et Fils;Noise-Cancel Headset;Electronics;20;2.741,60;EUR;FR;Distributor
+90000397;09.02.2025;Dupont et Fils;Gel Pens (12);Supplies;5;43,70;EUR;FR;Distributor
+90000398;05.07.2025;Müller Handels GmbH;Ergo Office Chair;Furniture;5;1.329,40;EUR;DE;Distributor
+90000398;05.07.2025;Müller Handels GmbH;Laser Printer M2;Electronics;10;3.026,80;EUR;DE;Distributor
+90000399;25.11.2025;Muller Handels;Ergo Office Chair;Furniture;2;531,76;EUR;DE;Direktvertrieb
+90000399;25.11.2025;Mueller Handels GmbH;Laser Printer M2;Electronics;20;6.053,60;EUR;DE;Distributor
+90000400;22.06.2026;Mueller Handels GmbH;Noise-Cancel Headset;Electronics;5;685,40;EUR;DE;Distributor
+90000401;09.03.2025;Rossi Ufficio S.p.A.;Wireless Keyboard;Electronics;20;1.269,60;EUR;IT;Distributor
+90000401;09.03.2025;Rossi Ufficio;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;IT;Distributor
+90000401;09.03.2025;Rossi Ufficio;Recycled Paper A4 (5 reams);Supplies;20;441,60;EUR;IT;Direktvertrieb
+90000402;27.11.2025;Van der Berg Kantoor BV;Laser Printer M2;Electronics;20;6.053,60;EUR;NL;Distributor
+90000403;20.07.2025;Alpen Buro;Cable Tray;Accessories;5;133,40;EUR;AT;Direktvertrieb
+90000403;20.07.2025;Alpen Buro;Oak Desktop 160cm;Furniture;2;366,16;EUR;AT;Distributor
+90000404;18.04.2025;VanderBerg Kantoor;Desk Lamp LED;Accessories;10;414,00;EUR;NL;Distributor
+90000404;18.04.2025;Van der Berg Kantoor BV;Whiteboard 120x90;Supplies;20;1.637,60;EUR;NL;Distributor
+90000405;17.06.2026;Van der Berg Kantoor BV;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;NL;Direktvertrieb
+90000405;17.06.2026;Van der Berg Kantoor BV;Wireless Keyboard;Electronics;25;1.587,00;EUR;NL;Direktvertrieb
+90000406;15.01.2025;Mueller Handels GmbH;Oak Desktop 160cm;Furniture;10;1.830,80;EUR;DE;Distributor
+90000406;15.01.2025;Müller Handels GmbH;Wireless Keyboard;Electronics;20;1.269,60;EUR;DE;Distributor
+90000407;15.08.2026;Dupont et Fils;Gel Pens (12);Supplies;20;174,80;EUR;FR;Distributor
+90000407;15.08.2026;DUPONT & FILS;USB-C Dock Pro;Electronics;10;1.646,80;EUR;FR;Distributor
+90000407;15.08.2026;Dupont & Fils SARL;Recycled Paper A4 (5 reams);Supplies;10;220,80;EUR;FR;Direktvertrieb
+90000408;19.09.2025;ROSSI UFFICIO SPA;Whiteboard 120x90;Supplies;10;818,80;EUR;IT;Distributor
+90000408;19.09.2025;Rossi Ufficio;Standing Desk Frame;Furniture;2;826,16;EUR;IT;Distributor
+90000408;19.09.2025;ROSSI UFFICIO SPA;Webcam 4K;Electronics;2;218,96;EUR;IT;Direktvertrieb
+90000409;07.04.2025;ROSSI UFFICIO SPA;Standing Desk Frame;Furniture;25;10.327,00;EUR;IT;Distributor
+90000410;11.11.2025;Alpen Buero AG;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;AT;Distributor
+90000411;08.06.2026;DUPONT & FILS;Monitor Arm Dual;Accessories;10;1.186,80;EUR;FR;Distributor
+90000412;28.06.2026;Alpen Buero AG;Recycled Paper A4 (5 reams);Supplies;25;552,00;EUR;AT;Distributor
+90000412;28.06.2026;Alpen Buero AG;Monitor Arm Dual;Accessories;5;593,40;EUR;AT;Distributor
+90000413;26.09.2026;Dupont & Fils SARL;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;FR;Distributor
+90000413;26.09.2026;DUPONT & FILS;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Distributor
+90000413;26.09.2026;Dupont & Fils SARL;USB-C Dock Pro;Electronics;20;3.293,60;EUR;FR;Distributor
+90000414;04.11.2025;Van der Berg Kantoor BV;Monitor Arm Dual;Accessories;25;2.967,00;EUR;NL;Direktvertrieb
+90000414;04.11.2025;VanderBerg Kantoor;Desk Lamp LED;Accessories;2;82,80;EUR;NL;Direktvertrieb
+90000415;06.09.2025;Dupont & Fils SARL;Wireless Keyboard;Electronics;5;317,40;EUR;FR;Direktvertrieb
+90000415;06.09.2025;Dupont & Fils SARL;Gel Pens (12);Supplies;5;43,70;EUR;FR;Direktvertrieb
+90000415;06.09.2025;Dupont et Fils;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Distributor
+90000416;05.06.2025;DUPONT & FILS;Cable Tray;Accessories;2;53,36;EUR;FR;Direktvertrieb
+90000416;05.06.2025;Dupont & Fils SARL;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;FR;Distributor
+90000417;05.09.2026;ROSSI UFFICIO SPA;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;IT;Distributor
+90000417;05.09.2026;Rossi Ufficio S.p.A.;Standing Desk Frame;Furniture;20;8.261,60;EUR;IT;Direktvertrieb
+90000418;11.02.2025;VanderBerg Kantoor;Whiteboard 120x90;Supplies;20;1.637,60;EUR;NL;Distributor
+90000419;07.01.2026;Rossi Ufficio;Wireless Keyboard;Electronics;2;126,96;EUR;IT;Distributor
+90000419;07.01.2026;Rossi Ufficio;Ergo Office Chair;Furniture;10;2.658,80;EUR;IT;Distributor
+90000419;07.01.2026;Rossi Ufficio;Whiteboard 120x90;Supplies;25;2.047,00;EUR;IT;Distributor
+90000420;27.03.2025;ROSSI UFFICIO SPA;Gel Pens (12);Supplies;5;43,70;EUR;IT;Distributor
+90000420;27.03.2025;Rossi Ufficio S.p.A.;Laser Printer M2;Electronics;10;3.026,80;EUR;IT;Distributor
+90000421;15.05.2026;Alpen Buero AG;Gel Pens (12);Supplies;20;174,80;EUR;AT;Distributor
+90000421;15.05.2026;Alpen Buro;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;AT;Distributor
+90000421;15.05.2026;Alpen Buro;Whiteboard 120x90;Supplies;2;163,76;EUR;AT;Direktvertrieb
+90000422;02.09.2025;Alpen Büro AG;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;AT;Distributor
+90000422;02.09.2025;Alpen Büro AG;Wireless Keyboard;Electronics;20;1.269,60;EUR;AT;Distributor
+90000422;02.09.2025;Alpen Buero AG;Desk Lamp LED;Accessories;25;1.035,00;EUR;AT;Distributor
+90000423;06.10.2026;Rossi Ufficio S.p.A.;Monitor Arm Dual;Accessories;25;2.967,00;EUR;IT;Direktvertrieb
+90000424;08.10.2026;Muller Handels;Webcam 4K;Electronics;2;218,96;EUR;DE;Distributor
+90000424;08.10.2026;Müller Handels GmbH;Wireless Keyboard;Electronics;10;634,80;EUR;DE;Distributor
+90000425;19.12.2025;Dupont & Fils SARL;Laser Printer M2;Electronics;2;605,36;EUR;FR;Distributor
+90000425;19.12.2025;Dupont et Fils;Cable Tray;Accessories;10;266,80;EUR;FR;Direktvertrieb
+90000426;02.04.2025;Alpen Buero AG;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;AT;Distributor
+90000426;02.04.2025;Alpen Buro;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;AT;Distributor
+90000427;17.11.2025;Dupont & Fils SARL;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Distributor
+90000427;17.11.2025;Dupont & Fils SARL;USB-C Dock Pro;Electronics;20;3.293,60;EUR;FR;Direktvertrieb
+90000427;17.11.2025;Dupont & Fils SARL;Desk Lamp LED;Accessories;5;207,00;EUR;FR;Direktvertrieb
+90000428;25.04.2025;Van der Berg Kantoor B.V.;Cable Tray;Accessories;25;667,00;EUR;NL;Distributor
+90000428;25.04.2025;Van der Berg Kantoor BV;Recycled Paper A4 (5 reams);Supplies;25;552,00;EUR;NL;Direktvertrieb
+90000429;23.07.2025;Alpen Buro;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;AT;Distributor
+90000429;23.07.2025;Alpen Buero AG;USB-C Dock Pro;Electronics;20;3.293,60;EUR;AT;Distributor
+90000429;23.07.2025;Alpen Buro;Oak Desktop 160cm;Furniture;2;366,16;EUR;AT;Distributor
+90000430;21.09.2026;Mueller Handels GmbH;Monitor Arm Dual;Accessories;2;237,36;EUR;DE;Distributor
+90000430;21.09.2026;Muller Handels;Laser Printer M2;Electronics;5;1.513,40;EUR;DE;Distributor
+90000431;13.08.2025;Dupont et Fils;Whiteboard 120x90;Supplies;5;409,40;EUR;FR;Distributor
+90000431;13.08.2025;Dupont et Fils;Cable Tray;Accessories;5;133,40;EUR;FR;Distributor
+90000431;13.08.2025;Dupont & Fils SARL;Monitor Arm Dual;Accessories;20;2.373,60;EUR;FR;Distributor
+90000432;05.08.2026;DUPONT & FILS;Whiteboard 120x90;Supplies;10;818,80;EUR;FR;Distributor
+90000432;05.08.2026;Dupont & Fils SARL;Gel Pens (12);Supplies;10;87,40;EUR;FR;Distributor
+90000432;05.08.2026;Dupont et Fils;Wireless Keyboard;Electronics;10;634,80;EUR;FR;Distributor
+90000433;08.07.2026;DUPONT & FILS;Filing Cabinet 3-Drawer;Furniture;5;1.099,40;EUR;FR;Distributor
+90000433;08.07.2026;Dupont et Fils;Webcam 4K;Electronics;5;547,40;EUR;FR;Distributor
+90000434;03.05.2026;Mueller Handels GmbH;Desk Lamp LED;Accessories;25;1.035,00;EUR;DE;Distributor
+90000434;03.05.2026;Muller Handels;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;DE;Direktvertrieb
+90000435;17.04.2026;Rossi Ufficio;Standing Desk Frame;Furniture;25;10.327,00;EUR;IT;Distributor
+90000435;17.04.2026;Rossi Ufficio;Oak Desktop 160cm;Furniture;2;366,16;EUR;IT;Distributor
+90000435;17.04.2026;Rossi Ufficio S.p.A.;Ergo Office Chair;Furniture;5;1.329,40;EUR;IT;Distributor
+90000436;29.12.2025;Van der Berg Kantoor BV;Webcam 4K;Electronics;2;218,96;EUR;NL;Distributor
+90000436;29.12.2025;VanderBerg Kantoor;Desk Lamp LED;Accessories;20;828,00;EUR;NL;Distributor
+90000437;14.11.2025;VanderBerg Kantoor;Monitor Arm Dual;Accessories;25;2.967,00;EUR;NL;Direktvertrieb
+90000437;14.11.2025;Van der Berg Kantoor BV;Gel Pens (12);Supplies;25;218,50;EUR;NL;Distributor
+90000438;17.09.2026;Van der Berg Kantoor BV;Cable Tray;Accessories;2;53,36;EUR;NL;Direktvertrieb
+90000439;27.06.2026;Dupont et Fils;Monitor Arm Dual;Accessories;5;593,40;EUR;FR;Direktvertrieb
+90000439;27.06.2026;DUPONT & FILS;Gel Pens (12);Supplies;20;174,80;EUR;FR;Direktvertrieb
+90000440;06.12.2025;Rossi Ufficio S.p.A.;Cable Tray;Accessories;20;533,60;EUR;IT;Distributor
+90000440;06.12.2025;Rossi Ufficio S.p.A.;Wireless Keyboard;Electronics;5;317,40;EUR;IT;Distributor
+90000440;06.12.2025;Rossi Ufficio S.p.A.;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;IT;Distributor
+90000441;27.05.2026;VanderBerg Kantoor;Monitor Arm Dual;Accessories;2;237,36;EUR;NL;Distributor
+90000441;27.05.2026;Van der Berg Kantoor BV;Webcam 4K;Electronics;2;218,96;EUR;NL;Distributor
+90000441;27.05.2026;Van der Berg Kantoor BV;Noise-Cancel Headset;Electronics;2;274,16;EUR;NL;Direktvertrieb
+90000442;25.07.2026;Van der Berg Kantoor BV;Oak Desktop 160cm;Furniture;2;366,16;EUR;NL;Direktvertrieb
+90000443;05.01.2025;Van der Berg Kantoor BV;Cable Tray;Accessories;25;667,00;EUR;NL;Distributor
+90000444;26.05.2026;DUPONT & FILS;Standing Desk Frame;Furniture;5;2.065,40;EUR;FR;Distributor
+90000444;26.05.2026;Dupont et Fils;Filing Cabinet 3-Drawer;Furniture;25;5.497,00;EUR;FR;Distributor
+90000445;01.04.2026;Müller Handels GmbH;Cable Tray;Accessories;10;266,80;EUR;DE;Direktvertrieb
+90000446;28.08.2026;Müller Handels GmbH;Monitor Arm Dual;Accessories;25;2.967,00;EUR;DE;Distributor
+90000446;28.08.2026;Müller Handels GmbH;Gel Pens (12);Supplies;25;218,50;EUR;DE;Distributor
+90000446;28.08.2026;Muller Handels;Oak Desktop 160cm;Furniture;2;366,16;EUR;DE;Distributor
+90000447;09.03.2025;Van der Berg Kantoor B.V.;Monitor Arm Dual;Accessories;20;2.373,60;EUR;NL;Distributor
+90000447;09.03.2025;VanderBerg Kantoor;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;NL;Direktvertrieb
+90000448;29.08.2026;Alpen Buro;Whiteboard 120x90;Supplies;10;818,80;EUR;AT;Distributor
+90000449;19.06.2026;Alpen Büro AG;USB-C Dock Pro;Electronics;5;823,40;EUR;AT;Direktvertrieb
+90000449;19.06.2026;Alpen Buro;Noise-Cancel Headset;Electronics;10;1.370,80;EUR;AT;Distributor
+90000450;18.02.2026;Muller Handels;Ergo Office Chair;Furniture;10;2.658,80;EUR;DE;Distributor
+90000450;18.02.2026;Müller Handels GmbH;Laser Printer M2;Electronics;25;7.567,00;EUR;DE;Distributor
+90000450;18.02.2026;Müller Handels GmbH;Standing Desk Frame;Furniture;20;8.261,60;EUR;DE;Distributor
+90000451;12.02.2025;Muller Handels;Webcam 4K;Electronics;25;2.737,00;EUR;DE;Direktvertrieb
+90000451;12.02.2025;Muller Handels;Gel Pens (12);Supplies;10;87,40;EUR;DE;Direktvertrieb
+90000452;02.07.2026;Van der Berg Kantoor BV;Monitor Arm Dual;Accessories;2;237,36;EUR;NL;Distributor
+90000452;02.07.2026;Van der Berg Kantoor BV;Noise-Cancel Headset;Electronics;25;3.427,00;EUR;NL;Direktvertrieb
+90000452;02.07.2026;VanderBerg Kantoor;Recycled Paper A4 (5 reams);Supplies;25;552,00;EUR;NL;Distributor
+90000453;24.11.2025;Dupont et Fils;Monitor Arm Dual;Accessories;25;2.967,00;EUR;FR;Direktvertrieb
+90000453;24.11.2025;Dupont et Fils;Gel Pens (12);Supplies;20;174,80;EUR;FR;Distributor
+90000453;24.11.2025;Dupont & Fils SARL;Whiteboard 120x90;Supplies;2;163,76;EUR;FR;Direktvertrieb
+90000454;04.09.2025;VanderBerg Kantoor;Wireless Keyboard;Electronics;5;317,40;EUR;NL;Distributor
+90000454;04.09.2025;Van der Berg Kantoor B.V.;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;NL;Direktvertrieb
+90000455;06.09.2026;Van der Berg Kantoor B.V.;Whiteboard 120x90;Supplies;10;818,80;EUR;NL;Distributor
+90000455;06.09.2026;VanderBerg Kantoor;Gel Pens (12);Supplies;10;87,40;EUR;NL;Distributor
+90000455;06.09.2026;VanderBerg Kantoor;Desk Lamp LED;Accessories;2;82,80;EUR;NL;Distributor
+90000456;22.01.2026;Dupont et Fils;USB-C Dock Pro;Electronics;20;3.293,60;EUR;FR;Distributor
+90000456;22.01.2026;Dupont et Fils;Gel Pens (12);Supplies;20;174,80;EUR;FR;Distributor
+90000456;22.01.2026;Dupont et Fils;Ergo Office Chair;Furniture;5;1.329,40;EUR;FR;Distributor
+90000457;28.04.2025;Rossi Ufficio;Oak Desktop 160cm;Furniture;25;4.577,00;EUR;IT;Direktvertrieb
+90000458;12.02.2026;Van der Berg Kantoor B.V.;Filing Cabinet 3-Drawer;Furniture;10;2.198,80;EUR;NL;Direktvertrieb
+90000458;12.02.2026;Van der Berg Kantoor B.V.;Gel Pens (12);Supplies;20;174,80;EUR;NL;Direktvertrieb
+90000459;25.07.2025;Mueller Handels GmbH;Laser Printer M2;Electronics;5;1.513,40;EUR;DE;Distributor
+90000459;25.07.2025;Mueller Handels GmbH;Standing Desk Frame;Furniture;5;2.065,40;EUR;DE;Distributor
+90000459;25.07.2025;Mueller Handels GmbH;Filing Cabinet 3-Drawer;Furniture;2;439,76;EUR;DE;Distributor
+90000412;28.06.2026;Alpen Buero AG;Monitor Arm Dual;Accessories;5;593,40;EUR;AT;Distributor
+90000289;21.03.2025;Mueller Handels GmbH;Recycled Paper A4 (5 reams);Supplies;2;44,16;EUR;DE;Direktvertrieb
+90000323;19.01.2026;DUPONT & FILS;Standing Desk Frame;Furniture;25;10.327,00;EUR;FR;Distributor
+90000174;09.10.2025;VanderBerg Kantoor;Standing Desk Frame;Furniture;10;4.130,80;EUR;NL;Distributor
+90000325;01.07.2026;Rossi Ufficio S.p.A.;Monitor Arm Dual;Accessories;25;2.967,00;EUR;IT;Direktvertrieb
+90000402;27.11.2025;Van der Berg Kantoor BV;Laser Printer M2;Electronics;20;6.053,60;EUR;NL;Distributor
+90099991;31.02.2026;VanderBerg Kantoor;Desk Lamp LED;Accessories;5;207,00;EUR;NL;Distributor
+90099992;29.10.2025;Mueller Handels GmbH;Filing Cabinet 3-Drawer;Furniture;10;n/a;EUR;DE;Distributor

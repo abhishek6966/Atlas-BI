@@ -1,0 +1,141 @@
+Opportunity ID,Opportunity Name,Account Name,Stage,Probability (%),Amount,Close Date,Created Date,Opportunity Owner,Lead Source
+OPP-2001,Print fleet – Rossi Ufficio S.p.A.,Rossi Ufficio S.p.A.,Closed Lost,0%,"$3,300",03/29/2026,11/28/2025,Maria Lopez,Partner
+OPP-2002,Print fleet – Globex Industries Ltd,Globex Industries Ltd,Prospecting,10%,"$5,400",02/16/2027,08/08/2025,Maria Lopez,Referral
+OPP-2003,Office refit – Stark Supplies Co,Stark Supplies Co,Closed Lost,0%,"$5,000",10/30/2026,08/20/2026,Aisha Khan,Outbound
+OPP-2004,Print fleet – Rossi Ufficio S.p.A.,Rossi Ufficio S.p.A.,Negotiation,75%,"$6,800",03/24/2027,05/28/2025,Maria Lopez,Partner
+OPP-2005,IT accessories – Oakridge Hardware,Oakridge Hardware,Negotiation,75%,"$46,000",03/08/2027,03/06/2025,Aisha Khan,Trade show
+OPP-2006,Print fleet – Van der Berg Kantoor B.V.,Van der Berg Kantoor B.V.,Closed Won,100%,"$6,400",12/03/2025,09/12/2025,Ben Carter,Trade show
+OPP-2007,Furniture rollout – Thistle Workspace Ltd,Thistle Workspace Ltd,Closed Lost,0%,"$35,000",10/30/2026,09/16/2026,Ben Carter,Inbound web
+OPP-2008,Print fleet – Soylent Foods,Soylent Foods,Closed Won,100%,"$27,800",06/29/2025,03/21/2025,Ben Carter,Inbound web
+OPP-2009,Furniture rollout – Oakridge Hardware,Oakridge Hardware,Closed Lost,0%,"$5,000",08/25/2025,04/06/2025,Aisha Khan,Outbound
+OPP-2010,IT accessories – Cyberdyne Systems Corp,Cyberdyne Systems Corp,Prospecting,10%,"$8,600",01/30/2027,12/22/2025,Aisha Khan,Referral
+OPP-2011,Print fleet – Stark Supplies Co,Stark Supplies Co,Proposal,50%,"$8,000",11/21/2026,09/11/2025,Ben Carter,Partner
+OPP-2012,Annual supplies – Vandelay Imports,Vandelay Imports,Closed Won,100%,"$49,200",02/01/2026,10/13/2025,Tom Becker,Referral
+OPP-2013,IT accessories – Rossi Ufficio S.p.A.,Rossi Ufficio S.p.A.,Prospecting,10%,"$14,400",01/07/2027,08/27/2025,Aisha Khan,Referral
+OPP-2014,Print fleet – Alpen Buero AG,Alpen Buero AG,Closed Lost,0%,"$78,300",07/15/2026,06/12/2026,Ben Carter,Outbound
+OPP-2015,Annual supplies – Vandelay Imports,Vandelay Imports,Negotiation,75%,"$10,000",11/16/2026,04/17/2025,Maria Lopez,Trade show
+OPP-2016,Furniture rollout – ACME Corp,ACME Corp,Prospecting,10%,"$8,300",03/26/2027,09/08/2026,Maria Lopez,Referral
+OPP-2017,Office refit – Oakridge Hardware,Oakridge Hardware,Proposal,50%,"$25,300",01/28/2027,09/21/2026,Ben Carter,Outbound
+OPP-2018,Annual supplies – ACME Corp,ACME Corp,Prospecting,10%,"$18,300",01/27/2027,11/16/2025,Tom Becker,Partner
+OPP-2019,Office refit – Kilkenny Office Supplies,Kilkenny Office Supplies,Qualification,25%,"$22,300",03/16/2027,01/06/2026,Aisha Khan,Referral
+OPP-2020,Print fleet – Blue Harbor Café,Blue Harbor Café,Closed Won,100%,"$27,200",05/28/2026,12/31/2025,Ben Carter,Referral
+OPP-2021,Annual supplies – Rossi Ufficio S.p.A.,Rossi Ufficio S.p.A.,Negotiation,75%,"$18,200",06/01/2026,07/24/2025,Ben Carter,Trade show
+OPP-2022,Annual supplies – Hooli Inc,Hooli Inc,Prospecting,10%,"$57,800",12/29/2026,01/09/2026,Maria Lopez,Outbound
+OPP-2023,Annual supplies – Vandelay Imports,Vandelay Imports,Closed Won,100%,"$7,300",01/29/2026,12/19/2025,Ben Carter,Trade show
+OPP-2024,Office refit – Vandelay Imports,Vandelay Imports,Closed Won,100%,"$63,700",07/29/2025,03/30/2025,Tom Becker,Inbound web
+OPP-2025,Furniture rollout – Wayne Enterprises,Wayne Enterprises,Negotiation,75%,"$71,200",12/08/2026,06/04/2025,Tom Becker,Inbound web
+OPP-2026,Annual supplies – ACME Corp,ACME Corp,Closed Won,100%,"$8,000",03/02/2025,01/15/2025,Aisha Khan,Referral
+OPP-2027,Office refit – Oakridge Hardware,Oakridge Hardware,Negotiation,75%,"$47,000",01/06/2027,10/27/2025,Ben Carter,Partner
+OPP-2028,Print fleet – Stark Supplies Co,Stark Supplies Co,Negotiation,75%,"$74,700",06/28/2026,05/14/2025,Tom Becker,Referral
+OPP-2029,Print fleet – Wayne Enterprises,Wayne Enterprises,Closed Won,100%,"$3,800",06/19/2026,04/30/2026,Ben Carter,Inbound web
+OPP-2030,Print fleet – Wayne Enterprises,Wayne Enterprises,Prospecting,10%,"$4,600",01/10/2027,07/28/2026,Maria Lopez,Inbound web
+OPP-2031,IT accessories – Wayne Enterprises,Wayne Enterprises,Proposal,50%,"$13,300",03/12/2027,03/30/2026,Ben Carter,Partner
+OPP-2032,Annual supplies – Umbrella Retail Grp,Umbrella Retail Grp,Closed Won,100%,"$14,100",12/06/2025,09/11/2025,Ben Carter,Outbound
+OPP-2033,Furniture rollout – Stark Supplies Co,Stark Supplies Co,Prospecting,10%,"$5,400",02/18/2027,11/20/2025,Aisha Khan,Referral
+OPP-2034,Office refit – Thistle Workspace Ltd,Thistle Workspace Ltd,Closed Lost,0%,"$13,600",02/03/2026,09/17/2025,Tom Becker,Referral
+OPP-2035,Furniture rollout – Initech,Initech,Closed Won,100%,"$24,700",10/16/2025,06/15/2025,Aisha Khan,Inbound web
+OPP-2036,Print fleet – Kilkenny Office Supplies,Kilkenny Office Supplies,Negotiation,75%,"$38,000",11/05/2026,12/13/2025,Maria Lopez,Inbound web
+OPP-2037,Office refit – Mueller Handels GmbH,Mueller Handels GmbH,Closed Lost,0%,"$5,500",10/08/2025,08/23/2025,Tom Becker,Outbound
+OPP-2038,Annual supplies – Initech,Initech,Proposal,50%,"$5,600",01/23/2027,09/22/2025,Aisha Khan,Inbound web
+OPP-2039,Office refit – ACME Corp,ACME Corp,Closed Won,100%,"$10,000",05/12/2025,04/01/2025,Aisha Khan,Partner
+OPP-2040,Annual supplies – Vandelay Imports,Vandelay Imports,Closed Lost,0%,"$6,600",05/31/2026,03/04/2026,Aisha Khan,Inbound web
+OPP-2041,Print fleet – Mueller Handels GmbH,Mueller Handels GmbH,Qualification,25%,"$11,200",01/18/2027,07/05/2025,Aisha Khan,Inbound web
+OPP-2042,IT accessories – Pemberton and Co,Pemberton and Co,Prospecting,10%,"$59,200",07/17/2026,09/14/2025,Ben Carter,Partner
+OPP-2043,Furniture rollout – Stark Supplies Co,Stark Supplies Co,Closed Lost,0%,"$14,900",05/16/2026,02/07/2026,Ben Carter,Trade show
+OPP-2044,Furniture rollout – Vandelay Imports,Vandelay Imports,Closed Won,100%,"$6,500",03/20/2025,02/25/2025,Maria Lopez,Inbound web
+OPP-2045,Office refit – Vandelay Imports,Vandelay Imports,Closed Lost,0%,"$13,300",04/28/2026,01/26/2026,Tom Becker,Trade show
+OPP-2046,Furniture rollout – Rossi Ufficio S.p.A.,Rossi Ufficio S.p.A.,Prospecting,10%,"$22,800",01/24/2027,04/02/2026,Tom Becker,Inbound web
+OPP-2047,Office refit – Mueller Handels GmbH,Mueller Handels GmbH,Proposal,50%,"$10,900",01/11/2027,12/10/2025,Maria Lopez,Referral
+OPP-2048,Annual supplies – Soylent Foods,Soylent Foods,Negotiation,75%,"$16,900",11/06/2026,02/14/2026,Tom Becker,Partner
+OPP-2049,Print fleet – Globex Industries Ltd,Globex Industries Ltd,Closed Won,100%,"$7,400",06/29/2026,02/03/2026,Ben Carter,Partner
+OPP-2050,Print fleet – Initech,Initech,Closed Lost,0%,"$4,700",10/19/2025,05/23/2025,Maria Lopez,Inbound web
+OPP-2051,Print fleet – ACME Corp,ACME Corp,Closed Won,100%,"$47,000",07/02/2025,05/17/2025,Tom Becker,Outbound
+OPP-2052,Office refit – Mueller Handels GmbH,Mueller Handels GmbH,Prospecting,10%,"$6,600",03/09/2027,09/28/2025,Maria Lopez,Trade show
+OPP-2053,IT accessories – Alpen Buero AG,Alpen Buero AG,Closed Won,100%,"$13,600",11/09/2025,08/29/2025,Maria Lopez,Outbound
+OPP-2054,Furniture rollout – Dupont et Fils,Dupont et Fils,Closed Won,100%,"$6,400",12/31/2025,10/22/2025,Tom Becker,Inbound web
+OPP-2055,Furniture rollout – Dupont et Fils,Dupont et Fils,Prospecting,10%,"$13,200",11/26/2026,05/09/2026,Ben Carter,Outbound
+OPP-2056,IT accessories – Dupont et Fils,Dupont et Fils,Closed Won,100%,"$22,300",07/03/2026,04/23/2026,Ben Carter,Inbound web
+OPP-2057,Annual supplies – Soylent Foods,Soylent Foods,Closed Lost,0%,"$17,500",10/16/2026,06/03/2026,Maria Lopez,Referral
+OPP-2058,Furniture rollout – Thistle Workspace Ltd,Thistle Workspace Ltd,Qualification,25%,"$21,600",12/04/2026,06/21/2026,Ben Carter,Outbound
+OPP-2059,Annual supplies – Rossi Ufficio S.p.A.,Rossi Ufficio S.p.A.,Qualification,25%,"$37,400",02/24/2027,01/26/2025,Ben Carter,Trade show
+OPP-2060,IT accessories – Cyberdyne Systems Corp,Cyberdyne Systems Corp,Closed Lost,0%,"$28,400",05/24/2025,05/04/2025,Maria Lopez,Trade show
+OPP-2061,IT accessories – Globex Industries Ltd,Globex Industries Ltd,Proposal,50%,"$5,800",02/08/2027,09/17/2025,Aisha Khan,Inbound web
+OPP-2062,Furniture rollout – Kilkenny Office Supplies,Kilkenny Office Supplies,Closed Won,100%,"$7,300",05/26/2025,02/22/2025,Aisha Khan,Referral
+OPP-2063,IT accessories – Wayne Enterprises,Wayne Enterprises,Closed Won,100%,"$4,700",05/27/2026,01/18/2026,Tom Becker,Inbound web
+OPP-2064,Annual supplies – Thistle Workspace Ltd,Thistle Workspace Ltd,Closed Lost,0%,"$70,000",06/25/2025,02/20/2025,Maria Lopez,Partner
+OPP-2065,Furniture rollout – Blue Harbor Café,Blue Harbor Café,Qualification,25%,"$16,800",01/27/2027,05/11/2025,Aisha Khan,Outbound
+OPP-2066,Office refit – Kilkenny Office Supplies,Kilkenny Office Supplies,Closed Won,100%,"$8,700",09/13/2026,07/25/2026,Ben Carter,Partner
+OPP-2067,Annual supplies – Initech,Initech,Proposal,50%,"$34,500",02/24/2027,08/14/2025,Tom Becker,Trade show
+OPP-2068,Annual supplies – Pemberton and Co,Pemberton and Co,Prospecting,10%,"$21,000",02/03/2027,07/24/2026,Ben Carter,Outbound
+OPP-2069,Print fleet – Stark Supplies Co,Stark Supplies Co,Qualification,25%,"$4,100",01/26/2027,06/21/2026,Tom Becker,Inbound web
+OPP-2070,IT accessories – ACME Corp,ACME Corp,Closed Lost,0%,"$43,600",01/31/2026,10/05/2025,Tom Becker,Inbound web
+OPP-2071,IT accessories – Oakridge Hardware,Oakridge Hardware,Closed Won,100%,"$52,000",07/31/2026,03/12/2026,Ben Carter,Referral
+OPP-2072,IT accessories – Wayne Enterprises,Wayne Enterprises,Qualification,25%,"$7,300",03/14/2027,04/22/2025,Maria Lopez,Inbound web
+OPP-2073,Print fleet – Umbrella Retail Grp,Umbrella Retail Grp,Qualification,25%,"$8,700",01/17/2027,05/09/2025,Maria Lopez,Inbound web
+OPP-2074,Print fleet – ACME Corp,ACME Corp,Negotiation,75%,"$16,200",02/08/2027,11/04/2025,Aisha Khan,Outbound
+OPP-2075,Print fleet – ACME Corp,ACME Corp,Closed Lost,0%,"$67,400",01/03/2026,10/13/2025,Ben Carter,Trade show
+OPP-2076,IT accessories – Blue Harbor Café,Blue Harbor Café,Prospecting,10%,"$5,500",02/16/2027,02/26/2025,Ben Carter,Inbound web
+OPP-2077,Furniture rollout – Initech,Initech,Closed Won,100%,"$35,600",04/04/2026,12/13/2025,Tom Becker,Outbound
+OPP-2078,Furniture rollout – Hooli Inc,Hooli Inc,Proposal,50%,"$58,500",12/30/2026,07/25/2025,Ben Carter,Partner
+OPP-2079,Office refit – Stark Supplies Co,Stark Supplies Co,Closed Lost,0%,"$48,400",12/02/2025,07/11/2025,Ben Carter,Inbound web
+OPP-2080,Annual supplies – Oakridge Hardware,Oakridge Hardware,Prospecting,10%,"$4,500",02/15/2027,08/07/2025,Aisha Khan,Inbound web
+OPP-2081,Print fleet – Globex Industries Ltd,Globex Industries Ltd,Closed Lost,0%,"$10,600",07/05/2025,03/23/2025,Aisha Khan,Outbound
+OPP-2082,Office refit – Initech,Initech,Closed Lost,0%,"$6,800",05/31/2026,01/18/2026,Aisha Khan,Outbound
+OPP-2083,Furniture rollout – Initech,Initech,Negotiation,75%,"$28,600",02/06/2027,05/07/2025,Maria Lopez,Outbound
+OPP-2084,IT accessories – Pemberton and Co,Pemberton and Co,Proposal,50%,"$28,300",07/11/2026,07/20/2025,Tom Becker,Outbound
+OPP-2085,Office refit – Van der Berg Kantoor B.V.,Van der Berg Kantoor B.V.,Proposal,50%,"$3,700",11/17/2026,02/11/2025,Aisha Khan,Trade show
+OPP-2086,Furniture rollout – Dupont et Fils,Dupont et Fils,Closed Lost,0%,"$20,400",01/10/2026,12/10/2025,Maria Lopez,Partner
+OPP-2087,IT accessories – Mueller Handels GmbH,Mueller Handels GmbH,Prospecting,10%,"$72,900",11/28/2026,03/08/2025,Ben Carter,Outbound
+OPP-2088,Furniture rollout – Hooli Inc,Hooli Inc,Closed Lost,0%,"$4,600",07/21/2025,05/16/2025,Tom Becker,Trade show
+OPP-2089,Annual supplies – Pemberton and Co,Pemberton and Co,Proposal,50%,"$11,700",03/12/2027,11/24/2025,Maria Lopez,Inbound web
+OPP-2090,Office refit – Hooli Inc,Hooli Inc,Negotiation,75%,"$47,900",12/12/2026,05/09/2026,Maria Lopez,Referral
+OPP-2091,Print fleet – Wayne Enterprises,Wayne Enterprises,Proposal,50%,"$7,900",07/08/2026,04/09/2025,Maria Lopez,Trade show
+OPP-2092,Annual supplies – Blue Harbor Café,Blue Harbor Café,Qualification,25%,"$20,400",02/04/2027,10/28/2025,Tom Becker,Referral
+OPP-2093,Annual supplies – Kilkenny Office Supplies,Kilkenny Office Supplies,Qualification,25%,"$5,900",01/23/2027,08/30/2025,Tom Becker,Inbound web
+OPP-2094,Annual supplies – Rossi Ufficio S.p.A.,Rossi Ufficio S.p.A.,Closed Lost,0%,"$4,100",06/06/2026,04/21/2026,Maria Lopez,Trade show
+OPP-2095,Furniture rollout – Vandelay Imports,Vandelay Imports,Prospecting,10%,"$14,600",03/30/2027,08/27/2025,Ben Carter,Partner
+OPP-2096,Print fleet – Cyberdyne Systems Corp,Cyberdyne Systems Corp,Closed Won,100%,"$6,500",10/15/2025,09/24/2025,Maria Lopez,Trade show
+OPP-2097,Annual supplies – Van der Berg Kantoor B.V.,Van der Berg Kantoor B.V.,Qualification,25%,"$4,300",01/05/2027,12/15/2025,Ben Carter,Trade show
+OPP-2098,IT accessories – Thistle Workspace Ltd,Thistle Workspace Ltd,Closed Won,100%,"$9,800",08/17/2025,07/09/2025,Maria Lopez,Outbound
+OPP-2099,IT accessories – Pemberton and Co,Pemberton and Co,Closed Won,100%,"$6,600",06/12/2025,04/14/2025,Aisha Khan,Trade show
+OPP-2100,Office refit – Cyberdyne Systems Corp,Cyberdyne Systems Corp,Closed Lost,0%,"$24,700",06/11/2026,03/04/2026,Ben Carter,Outbound
+OPP-2101,Office refit – Soylent Foods,Soylent Foods,Closed Lost,0%,"$7,900",12/06/2025,07/28/2025,Aisha Khan,Outbound
+OPP-2102,IT accessories – Soylent Foods,Soylent Foods,Prospecting,10%,"$8,700",03/22/2027,06/16/2025,Aisha Khan,Partner
+OPP-2103,Office refit – Thistle Workspace Ltd,Thistle Workspace Ltd,Qualification,25%,"$9,700",12/12/2026,06/25/2025,Tom Becker,Trade show
+OPP-2104,Print fleet – Initech,Initech,Closed Won,100%,"$61,200",06/10/2025,05/10/2025,Tom Becker,Referral
+OPP-2105,Print fleet – Alpen Buero AG,Alpen Buero AG,Proposal,50%,"$9,800",09/06/2026,09/28/2026,Aisha Khan,Inbound web
+OPP-2106,Furniture rollout – Alpen Buero AG,Alpen Buero AG,Qualification,25%,"$4,400",11/11/2026,06/03/2025,Ben Carter,Partner
+OPP-2107,Furniture rollout – Kilkenny Office Supplies,Kilkenny Office Supplies,Closed Won,100%,"$11,900",02/16/2026,11/10/2025,Ben Carter,Referral
+OPP-2108,Print fleet – Vandelay Imports,Vandelay Imports,Prospecting,10%,"$12,000",02/28/2027,01/24/2025,Ben Carter,Outbound
+OPP-2109,IT accessories – Kilkenny Office Supplies,Kilkenny Office Supplies,Prospecting,10%,"$21,000",02/19/2027,04/20/2025,Maria Lopez,Inbound web
+OPP-2110,Print fleet – Stark Supplies Co,Stark Supplies Co,Prospecting,10%,"$4,900",03/11/2027,05/14/2025,Maria Lopez,Inbound web
+OPP-2111,IT accessories – Vandelay Imports,Vandelay Imports,Closed Won,100%,"$10,300",10/30/2026,09/21/2026,Tom Becker,Inbound web
+OPP-2112,Print fleet – Oakridge Hardware,Oakridge Hardware,Closed Won,100%,"$7,600",03/20/2026,12/26/2025,Tom Becker,Trade show
+OPP-2113,Print fleet – Blue Harbor Café,Blue Harbor Café,Closed Lost,0%,"$12,800",10/19/2026,05/30/2026,Aisha Khan,Trade show
+OPP-2114,IT accessories – Mueller Handels GmbH,Mueller Handels GmbH,Qualification,25%,"$19,900",12/12/2026,02/07/2025,Maria Lopez,Partner
+OPP-2115,Print fleet – Mueller Handels GmbH,Mueller Handels GmbH,Closed Won,100%,"$68,200",06/11/2025,02/19/2025,Ben Carter,Trade show
+OPP-2116,Office refit – Blue Harbor Café,Blue Harbor Café,Proposal,50%,"$7,700",03/28/2027,09/29/2025,Tom Becker,Partner
+OPP-2117,Office refit – Stark Supplies Co,Stark Supplies Co,Qualification,25%,"$28,200",01/19/2027,02/19/2025,Aisha Khan,Partner
+OPP-2118,Print fleet – ACME Corp,ACME Corp,Proposal,50%,"$8,200",11/13/2026,10/03/2026,Maria Lopez,Inbound web
+OPP-2119,Furniture rollout – Stark Supplies Co,Stark Supplies Co,Proposal,50%,"$11,800",08/18/2026,08/04/2026,Tom Becker,Trade show
+OPP-2120,Annual supplies – Oakridge Hardware,Oakridge Hardware,Closed Won,100%,"$6,500",10/30/2026,10/01/2026,Maria Lopez,Inbound web
+OPP-2121,Office refit – Wayne Enterprises,Wayne Enterprises,Closed Lost,0%,"$46,600",08/26/2025,05/29/2025,Aisha Khan,Partner
+OPP-2122,Office refit – Wayne Enterprises,Wayne Enterprises,Proposal,50%,"$9,700",01/03/2027,08/16/2026,Maria Lopez,Outbound
+OPP-2123,Annual supplies – Pemberton and Co,Pemberton and Co,Qualification,25%,"$4,300",11/27/2026,07/10/2025,Tom Becker,Partner
+OPP-2124,Office refit – Globex Industries Ltd,Globex Industries Ltd,Closed Won,100%,"$8,200",10/30/2026,09/15/2026,Ben Carter,Partner
+OPP-2125,IT accessories – Blue Harbor Café,Blue Harbor Café,Proposal,50%,"$6,800",02/28/2027,01/07/2025,Maria Lopez,Trade show
+OPP-2126,Furniture rollout – Mueller Handels GmbH,Mueller Handels GmbH,Closed Won,100%,"$30,000",10/16/2025,08/26/2025,Ben Carter,Partner
+OPP-2127,Annual supplies – Vandelay Imports,Vandelay Imports,Qualification,25%,"$3,500",11/22/2026,09/29/2025,Aisha Khan,Referral
+OPP-2128,Print fleet – ACME Corp,ACME Corp,Proposal,50%,"$65,800",02/06/2027,02/03/2026,Ben Carter,Referral
+OPP-2129,Office refit – Vandelay Imports,Vandelay Imports,Closed Lost,0%,"$43,200",10/21/2026,08/08/2026,Tom Becker,Inbound web
+OPP-2130,Office refit – Stark Supplies Co,Stark Supplies Co,Prospecting,10%,"$8,900",01/28/2027,01/28/2025,Maria Lopez,Inbound web
+OPP-2131,IT accessories – Blue Harbor Café,Blue Harbor Café,Prospecting,10%,"$7,200",12/22/2026,02/17/2025,Tom Becker,Referral
+OPP-2132,Office refit – Dupont et Fils,Dupont et Fils,Prospecting,10%,"$54,900",01/13/2027,04/25/2025,Aisha Khan,Trade show
+OPP-2133,Furniture rollout – Hooli Inc,Hooli Inc,Qualification,25%,"$4,500",08/10/2026,03/10/2026,Ben Carter,Trade show
+OPP-2134,Office refit – Thistle Workspace Ltd,Thistle Workspace Ltd,Closed Won,100%,"$4,000",10/30/2026,09/26/2026,Maria Lopez,Partner
+OPP-2135,Office refit – Cyberdyne Systems Corp,Cyberdyne Systems Corp,Qualification,25%,"$15,800",03/28/2027,08/03/2026,Aisha Khan,Inbound web
+OPP-2136,Print fleet – Kilkenny Office Supplies,Kilkenny Office Supplies,Proposal,50%,"$9,900",03/06/2027,01/05/2025,Aisha Khan,Partner
+OPP-2137,Office refit – Wayne Enterprises,Wayne Enterprises,Qualification,25%,"$56,800",12/30/2026,06/12/2025,Maria Lopez,Trade show
+OPP-2138,Office refit – Cyberdyne Systems Corp,Cyberdyne Systems Corp,Prospecting,10%,"$48,000",11/23/2026,12/31/2025,Aisha Khan,Trade show
+OPP-2139,Annual supplies – Stark Supplies Co,Stark Supplies Co,Closed Lost,0%,"$7,800",08/10/2026,03/15/2026,Maria Lopez,Trade show
+OPP-2140,IT accessories – Soylent Foods,Soylent Foods,Proposal,50%,"$21,900",09/22/2026,08/19/2026,Tom Becker,Referral

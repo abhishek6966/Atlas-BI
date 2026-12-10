@@ -1,0 +1,12 @@
+services:
+  atlas:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - ATLAS_MASTER_KEY=${ATLAS_MASTER_KEY:-}
+    volumes:
+      - atlas-data:/data
+    restart: unless-stopped
+volumes:
+  atlas-data:

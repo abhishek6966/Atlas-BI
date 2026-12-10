@@ -1,0 +1,16 @@
+name: Bug
+description: A file, analysis or screen did not behave as it should
+title: "[Bug] "
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you expected
+  - type: input
+    attributes:
+      label: File type
+      placeholder: csv, pdf, pptx, zip

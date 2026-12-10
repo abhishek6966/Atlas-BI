@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 160" role="img" aria-label="Detect, classify, clean, extract, analyse, visualise">
+  <rect width="1100" height="160" fill="#f6f1e7"/>
+  <g font-family="Georgia, serif" font-size="16" text-anchor="middle" fill="#1c1915">
+    <g>
+      <circle cx="90" cy="58" r="28" fill="#1c1915"/>
+      <text x="90" y="64" fill="#f6f1e7" font-size="14">1</text>
+      <text x="90" y="112">Detect</text>
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="4.8s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="270" cy="58" r="28" fill="#1c1915"/>
+      <text x="270" y="64" fill="#f6f1e7" font-size="14">2</text>
+      <text x="270" y="112">Classify</text>
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="4.8s" begin="0.8s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="450" cy="58" r="28" fill="#1c1915"/>
+      <text x="450" y="64" fill="#f6f1e7" font-size="14">3</text>
+      <text x="450" y="112">Clean</text>
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="4.8s" begin="1.6s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="630" cy="58" r="28" fill="#1c1915"/>
+      <text x="630" y="64" fill="#f6f1e7" font-size="14">4</text>
+      <text x="630" y="112">Extract</text>
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="4.8s" begin="2.4s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="810" cy="58" r="28" fill="#1c1915"/>
+      <text x="810" y="64" fill="#f6f1e7" font-size="14">5</text>
+      <text x="810" y="112">Analyse</text>
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="4.8s" begin="3.2s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle cx="990" cy="58" r="28" fill="#8a7355"/>
+      <text x="990" y="64" fill="#f6f1e7" font-size="14">6</text>
+      <text x="990" y="112">Visualise</text>
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="4.8s" begin="4s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>

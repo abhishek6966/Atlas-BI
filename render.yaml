@@ -1,0 +1,28 @@
+# Render Blueprint. Free web service, one instance, no disk, no Redis.
+# Data lives in the container filesystem and is wiped on redeploy or spin-down
+# unless you set S3_* (and optionally DATABASE_URL=file:...) from the dashboard.
+services:
+  - type: web
+    name: atlas-bi
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ATLAS_PUBLIC
+        value: "1"
+      - key: ATLAS_SEED_DEMO
+        value: "0"
+      - key: ATLAS_MASTER_KEY
+        generateValue: true
+      - key: ATLAS_SESSION_SECRET
+        generateValue: true
+      - key: ATLAS_MAX_UPLOAD_MB
+        value: "32"
+      - key: ATLAS_OCR_MAX_PAGES
+        value: "8"
+      - key: ATLAS_MAX_MODEL_ROWS
+        value: "20000"

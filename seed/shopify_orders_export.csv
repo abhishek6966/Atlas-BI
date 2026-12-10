@@ -1,0 +1,975 @@
+Name,Created at,Billing Name,Lineitem name,Lineitem quantity,Lineitem price,Subtotal,Currency,Billing Country,Source,Financial Status
+#1001,2026-07-18T07:10:00Z,John Brown,Laser Printer M2,1,329.00,329.00,USD,USA,pos,paid
+#1002,2025-06-18T14:18:00Z,Wei Kim,Desk Lamp LED,5,45.00,225.00,USD,USA,pos,paid
+#1003,2025-07-14T01:03:00Z,Kenji Garcia,Recycled Paper A4 (5 reams),2,24.00,287.00,USD,Canada,web,paid
+#1003,2025-07-14T01:03:00Z,Kenji Garcia,Filing Cabinet 3-Drawer,1,239.00,287.00,USD,Canada,web,refunded
+#1004,2025-08-29T01:39:00Z,Thomas Silva,Whiteboard 120x90,2,89.00,178.00,USD,United States,shopify_draft_order,paid
+#1005,2025-11-18T02:00:00Z,Susan Garcia,Gel Pens (12),5,9.50,47.50,USD,United States,web,paid
+#1006,2026-01-14T20:33:00Z,Joseph Smith,Filing Cabinet 3-Drawer,2,239.00,478.00,USD,Canada,web,paid
+#1007,2025-09-28T06:45:00Z,"Initech, LLC",Whiteboard 120x90,2,89.00,178.00,USD,United States,shopify_draft_order,paid
+#1008,2026-05-16T13:53:00Z,Joseph Cohen,Ergo Office Chair,1,289.00,289.00,USD,United States,web,paid
+#1009,2026-07-29T11:37:00Z,INITECH LLC,Wireless Keyboard,1,69.00,69.00,USD,United States,shopify_draft_order,paid
+#1010,2025-04-16T23:09:00Z,James Cohen,Monitor Arm Dual,5,129.00,1959.00,USD,USA,web,paid
+#1010,2025-04-16T23:09:00Z,James Cohen,Filing Cabinet 3-Drawer,3,239.00,1959.00,USD,USA,shopify_draft_order,paid
+#1010,2025-04-16T23:09:00Z,James Cohen,Oak Desktop 160cm,3,199.00,1959.00,USD,USA,web,paid
+#1011,2025-04-21T14:22:00Z,Blue Harbor Café,Cable Tray,5,29.00,145.00,USD,United States,web,paid
+#1012,2025-10-13T03:56:00Z,John Chen,Oak Desktop 160cm,1,199.00,397.00,USD,USA,shopify_draft_order,paid
+#1012,2025-10-13T03:56:00Z,John Chen,Gel Pens (12),2,9.50,397.00,USD,USA,web,paid
+#1012,2025-10-13T03:56:00Z,John Chen,USB-C Dock Pro,1,179.00,397.00,USD,USA,web,paid
+#1013,2025-07-21T03:46:00Z,Vandelay Imports Inc,Recycled Paper A4 (5 reams),1,24.00,292.00,USD,United States,web,paid
+#1013,2025-07-21T03:46:00Z,Vandelay Imports Inc,USB-C Dock Pro,1,179.00,292.00,USD,United States,pos,paid
+#1013,2025-07-21T03:46:00Z,Vandelay Imports Inc,Whiteboard 120x90,1,89.00,292.00,USD,United States,web,refunded
+#1014,2026-08-06T06:27:00Z,Priya Brown,Gel Pens (12),1,9.50,98.50,USD,United States,web,paid
+#1014,2026-08-06T06:27:00Z,Priya Brown,Whiteboard 120x90,1,89.00,98.50,USD,United States,pos,paid
+#1015,2025-03-28T07:43:00Z,Sarah Tanaka,Cable Tray,1,29.00,29.00,USD,United States,web,paid
+#1016,2026-09-18T22:44:00Z,CyberDyne Systems,Wireless Keyboard,1,69.00,69.00,USD,United States,web,paid
+#1017,2026-03-12T07:58:00Z,Susan Okafor,Laser Printer M2,3,329.00,1385.00,USD,United States,shopify_draft_order,paid
+#1017,2026-03-12T07:58:00Z,Susan Okafor,Oak Desktop 160cm,2,199.00,1385.00,USD,United States,pos,paid
+#1018,2026-05-02T16:31:00Z,Karen Okafor,USB-C Dock Pro,1,179.00,508.00,USD,Canada,shopify_draft_order,paid
+#1018,2026-05-02T16:31:00Z,Karen Okafor,Laser Printer M2,1,329.00,508.00,USD,Canada,shopify_draft_order,paid
+#1019,2025-03-24T13:26:00Z,INITECH LLC,Laser Printer M2,1,329.00,329.00,USD,United States,web,paid
+#1020,2026-08-13T13:34:00Z,Vandelay Import,Recycled Paper A4 (5 reams),2,24.00,77.00,USD,Canada,web,paid
+#1020,2026-08-13T13:34:00Z,Vandelay Import,Cable Tray,1,29.00,77.00,USD,Canada,pos,paid
+#1021,2025-01-30T14:58:00Z,Robert Patel,Gel Pens (12),2,9.50,19.00,USD,Canada,pos,refunded
+#1022,2025-07-06T10:48:00Z,Richard Okafor,USB-C Dock Pro,5,179.00,924.00,USD,United States,web,paid
+#1022,2025-07-06T10:48:00Z,Richard Okafor,Cable Tray,1,29.00,924.00,USD,United States,web,paid
+#1023,2025-12-25T06:53:00Z,ACME Corp,Oak Desktop 160cm,1,199.00,199.00,USD,USA,pos,paid
+#1024,2026-01-13T05:19:00Z,Barbara Cohen,Ergo Office Chair,5,289.00,1445.00,USD,Canada,pos,paid
+#1025,2025-07-23T09:54:00Z,Linda Jones,Cable Tray,3,29.00,985.00,USD,United States,web,paid
+#1025,2025-07-23T09:54:00Z,Linda Jones,Standing Desk Frame,2,449.00,985.00,USD,United States,pos,paid
+#1026,2025-12-16T11:40:00Z,John Kim,Laser Printer M2,1,329.00,1414.00,USD,United States,shopify_draft_order,refunded
+#1026,2025-12-16T11:40:00Z,John Kim,Desk Lamp LED,2,45.00,1414.00,USD,United States,pos,paid
+#1026,2025-12-16T11:40:00Z,John Kim,Oak Desktop 160cm,5,199.00,1414.00,USD,United States,pos,refunded
+#1027,2025-10-02T07:48:00Z,GLOBEX INDUSTRIES,Gel Pens (12),2,9.50,19.00,USD,US,shopify_draft_order,paid
+#1028,2025-12-15T16:12:00Z,Karen Okafor,Desk Lamp LED,1,45.00,45.00,USD,United States,web,paid
+#1029,2026-10-24T07:25:00Z,Wei Rossi,USB-C Dock Pro,2,179.00,447.00,USD,United States,shopify_draft_order,paid
+#1029,2026-10-24T07:25:00Z,Wei Rossi,Whiteboard 120x90,1,89.00,447.00,USD,United States,shopify_draft_order,paid
+#1030,2026-04-10T03:47:00Z,Globex Industries,Cable Tray,2,29.00,58.00,USD,United States,web,paid
+#1031,2026-05-11T06:18:00Z,Sarah Smith,Oak Desktop 160cm,1,199.00,199.00,USD,USA,web,paid
+#1032,2026-07-21T00:36:00Z,John Kim,Laser Printer M2,1,329.00,329.00,USD,United States,web,paid
+#1033,2026-05-05T21:03:00Z,Blue Harbor Café,Cable Tray,2,29.00,58.00,USD,United States,shopify_draft_order,paid
+#1034,2025-09-12T12:28:00Z,Aisha Rossi,USB-C Dock Pro,5,179.00,1153.00,USD,Canada,web,paid
+#1034,2025-09-12T12:28:00Z,Aisha Rossi,Filing Cabinet 3-Drawer,1,239.00,1153.00,USD,Canada,web,paid
+#1034,2025-09-12T12:28:00Z,Aisha Rossi,Gel Pens (12),2,9.50,1153.00,USD,Canada,web,paid
+#1035,2025-09-03T19:30:00Z,Acme Corporation Inc.,Monitor Arm Dual,1,129.00,129.00,USD,United States,shopify_draft_order,paid
+#1036,2026-10-03T17:14:00Z,David Williams,Webcam 4K,3,119.00,536.00,USD,United States,web,paid
+#1036,2026-10-03T17:14:00Z,David Williams,USB-C Dock Pro,1,179.00,536.00,USD,United States,shopify_draft_order,paid
+#1037,2025-11-08T19:02:00Z,Jennifer Rodriguez,Desk Lamp LED,1,45.00,241.50,USD,United States,web,paid
+#1037,2025-11-08T19:02:00Z,Jennifer Rodriguez,Noise-Cancel Headset,1,149.00,241.50,USD,United States,web,paid
+#1037,2025-11-08T19:02:00Z,Jennifer Rodriguez,Gel Pens (12),5,9.50,241.50,USD,United States,pos,paid
+#1038,2026-10-30T02:30:00Z,CyberDyne Systems,Noise-Cancel Headset,1,149.00,149.00,USD,US,web,paid
+#1039,2025-12-04T17:02:00Z,Joseph Brown,Noise-Cancel Headset,1,149.00,149.00,USD,US,web,paid
+#1040,2026-07-10T20:28:00Z,Vandelay Imports Inc,Monitor Arm Dual,2,129.00,2048.00,USD,Canada,pos,paid
+#1040,2026-07-10T20:28:00Z,Vandelay Imports Inc,USB-C Dock Pro,10,179.00,2048.00,USD,Canada,web,paid
+#1041,2026-10-08T17:26:00Z,"Initech, LLC",Filing Cabinet 3-Drawer,5,239.00,1195.00,USD,United States,pos,paid
+#1042,2026-10-26T08:26:00Z,Kenji Rodriguez,Laser Printer M2,1,329.00,458.00,USD,United States,web,refunded
+#1042,2026-10-26T08:26:00Z,Kenji Rodriguez,Monitor Arm Dual,1,129.00,458.00,USD,United States,web,paid
+#1043,2026-03-01T09:46:00Z,Karen Williams,Gel Pens (12),2,9.50,19.00,USD,US,pos,paid
+#1044,2026-04-03T10:55:00Z,Sarah Garcia,Desk Lamp LED,1,45.00,45.00,USD,United States,pos,paid
+#1045,2026-02-25T21:50:00Z,David Tanaka,Oak Desktop 160cm,5,199.00,1324.00,USD,United States,shopify_draft_order,paid
+#1045,2026-02-25T21:50:00Z,David Tanaka,Laser Printer M2,1,329.00,1324.00,USD,United States,pos,paid
+#1046,2025-06-08T22:25:00Z,Wei Kim,Filing Cabinet 3-Drawer,3,239.00,1164.00,USD,United States,pos,paid
+#1046,2025-06-08T22:25:00Z,Wei Kim,Noise-Cancel Headset,3,149.00,1164.00,USD,United States,pos,paid
+#1047,2025-04-03T09:57:00Z,GLOBEX INDUSTRIES,Noise-Cancel Headset,3,149.00,447.00,USD,United States,shopify_draft_order,paid
+#1048,2026-01-19T05:10:00Z,CyberDyne Systems,Gel Pens (12),5,9.50,47.50,USD,Canada,web,paid
+#1049,2026-08-21T21:00:00Z,Patricia Jones,Laser Printer M2,2,329.00,1282.00,USD,United States,shopify_draft_order,paid
+#1049,2026-08-21T21:00:00Z,Patricia Jones,USB-C Dock Pro,1,179.00,1282.00,USD,United States,shopify_draft_order,paid
+#1049,2026-08-21T21:00:00Z,Patricia Jones,Whiteboard 120x90,5,89.00,1282.00,USD,United States,shopify_draft_order,paid
+#1050,2025-04-20T09:01:00Z,Patricia Martinez,Whiteboard 120x90,1,89.00,833.00,USD,USA,web,refunded
+#1050,2025-04-20T09:01:00Z,Patricia Martinez,Wireless Keyboard,3,69.00,833.00,USD,USA,pos,paid
+#1050,2025-04-20T09:01:00Z,Patricia Martinez,USB-C Dock Pro,3,179.00,833.00,USD,USA,web,refunded
+#1051,2025-12-27T21:43:00Z,STARK SUPPLIES,Whiteboard 120x90,5,89.00,1343.00,USD,Canada,shopify_draft_order,paid
+#1051,2025-12-27T21:43:00Z,STARK SUPPLIES,Standing Desk Frame,2,449.00,1343.00,USD,Canada,web,refunded
+#1052,2025-06-29T08:53:00Z,Robert Rossi,Webcam 4K,3,119.00,357.00,USD,United States,pos,paid
+#1053,2026-07-25T03:29:00Z,John Brown,Desk Lamp LED,2,45.00,90.00,USD,United States,pos,paid
+#1054,2026-04-28T07:41:00Z,Karen Miller,Filing Cabinet 3-Drawer,1,239.00,239.00,USD,USA,shopify_draft_order,paid
+#1055,2025-04-30T03:06:00Z,Joseph Smith,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,USA,pos,paid
+#1056,2026-07-08T20:06:00Z,Wei Rodriguez,Gel Pens (12),5,9.50,116.50,USD,US,shopify_draft_order,paid
+#1056,2026-07-08T20:06:00Z,Wei Rodriguez,Wireless Keyboard,1,69.00,116.50,USD,US,pos,paid
+#1057,2026-01-12T08:12:00Z,Robert Williams,Filing Cabinet 3-Drawer,1,239.00,1016.00,USD,United States,web,paid
+#1057,2026-01-12T08:12:00Z,Robert Williams,Webcam 4K,1,119.00,1016.00,USD,United States,shopify_draft_order,paid
+#1057,2026-01-12T08:12:00Z,Robert Williams,Laser Printer M2,2,329.00,1016.00,USD,United States,web,refunded
+#1058,2025-07-30T07:21:00Z,Michael Silva,Cable Tray,1,29.00,57.50,USD,United States,web,paid
+#1058,2025-07-30T07:21:00Z,Michael Silva,Gel Pens (12),3,9.50,57.50,USD,United States,shopify_draft_order,paid
+#1059,2025-01-27T00:11:00Z,Susan Cohen,Oak Desktop 160cm,2,199.00,398.00,USD,United States,web,paid
+#1060,2026-05-03T07:39:00Z,Sarah Martinez,Cable Tray,3,29.00,87.00,USD,United States,shopify_draft_order,paid
+#1061,2026-10-21T03:31:00Z,Blue Harbour Cafe,Laser Printer M2,5,329.00,2094.00,USD,United States,web,paid
+#1061,2026-10-21T03:31:00Z,Blue Harbour Cafe,Standing Desk Frame,1,449.00,2094.00,USD,United States,web,paid
+#1062,2026-10-02T19:33:00Z,Karen Miller,Recycled Paper A4 (5 reams),2,24.00,48.00,USD,United States,web,paid
+#1063,2026-10-29T07:26:00Z,John Rodriguez,Laser Printer M2,1,329.00,329.00,USD,United States,web,paid
+#1064,2026-03-14T02:05:00Z,INITECH LLC,Standing Desk Frame,1,449.00,656.00,USD,USA,web,paid
+#1064,2026-03-14T02:05:00Z,INITECH LLC,Wireless Keyboard,3,69.00,656.00,USD,USA,web,refunded
+#1065,2025-05-06T23:03:00Z,Mary Patel,Gel Pens (12),1,9.50,516.50,USD,US,pos,paid
+#1065,2025-05-06T23:03:00Z,Mary Patel,USB-C Dock Pro,2,179.00,516.50,USD,US,web,paid
+#1065,2025-05-06T23:03:00Z,Mary Patel,Noise-Cancel Headset,1,149.00,516.50,USD,US,shopify_draft_order,paid
+#1066,2025-10-13T21:53:00Z,Susan Johnson,Ergo Office Chair,1,289.00,886.00,USD,Canada,shopify_draft_order,paid
+#1066,2025-10-13T21:53:00Z,Susan Johnson,Oak Desktop 160cm,3,199.00,886.00,USD,Canada,web,paid
+#1067,2026-02-15T16:13:00Z,James Williams,Laser Printer M2,1,329.00,329.00,USD,United States,shopify_draft_order,paid
+#1068,2025-02-23T08:28:00Z,Susan Davis,Laser Printer M2,1,329.00,338.50,USD,Canada,web,paid
+#1068,2025-02-23T08:28:00Z,Susan Davis,Gel Pens (12),1,9.50,338.50,USD,Canada,pos,paid
+#1069,2025-10-18T12:38:00Z,Aisha Rodriguez,Monitor Arm Dual,1,129.00,129.00,USD,United States,web,paid
+#1070,2025-09-19T04:24:00Z,Blue Harbor Cafe,Monitor Arm Dual,2,129.00,258.00,USD,United States,shopify_draft_order,paid
+#1071,2025-11-17T12:01:00Z,Carlos Johnson,Oak Desktop 160cm,1,199.00,266.50,USD,United States,pos,paid
+#1071,2025-11-17T12:01:00Z,Carlos Johnson,Cable Tray,2,29.00,266.50,USD,United States,web,paid
+#1071,2025-11-17T12:01:00Z,Carlos Johnson,Gel Pens (12),1,9.50,266.50,USD,United States,pos,paid
+#1072,2025-03-22T05:04:00Z,James Murphy,Standing Desk Frame,2,449.00,898.00,USD,United States,web,paid
+#1073,2026-10-23T19:09:00Z,"Initech, LLC",Whiteboard 120x90,1,89.00,1436.00,USD,United States,pos,paid
+#1073,2026-10-23T19:09:00Z,"Initech, LLC",Standing Desk Frame,3,449.00,1436.00,USD,United States,pos,refunded
+#1074,2026-10-21T02:30:00Z,Thomas Brown,USB-C Dock Pro,3,179.00,537.00,USD,United States,web,paid
+#1075,2026-06-04T09:04:00Z,Thomas Murphy,Filing Cabinet 3-Drawer,2,239.00,1376.00,USD,United States,pos,refunded
+#1075,2026-06-04T09:04:00Z,Thomas Murphy,Standing Desk Frame,2,449.00,1376.00,USD,United States,web,paid
+#1076,2025-11-26T10:45:00Z,Kenji Garcia,Whiteboard 120x90,1,89.00,89.00,USD,United States,web,paid
+#1077,2026-03-26T09:24:00Z,Robert Rossi,Noise-Cancel Headset,2,149.00,298.00,USD,United States,web,paid
+#1078,2025-03-09T23:54:00Z,Karen Kim,Webcam 4K,3,119.00,366.50,USD,United States,web,paid
+#1078,2025-03-09T23:54:00Z,Karen Kim,Gel Pens (12),1,9.50,366.50,USD,United States,shopify_draft_order,paid
+#1079,2025-03-28T21:44:00Z,John Chen,Desk Lamp LED,3,45.00,224.00,USD,US,pos,paid
+#1079,2025-03-28T21:44:00Z,John Chen,Whiteboard 120x90,1,89.00,224.00,USD,US,shopify_draft_order,paid
+#1080,2026-01-07T15:12:00Z,William Silva,Oak Desktop 160cm,1,199.00,199.00,USD,USA,shopify_draft_order,paid
+#1081,2026-06-24T04:10:00Z,Robert Davis,Desk Lamp LED,3,45.00,135.00,USD,United States,web,paid
+#1082,2026-09-18T07:19:00Z,Linda Silva,Cable Tray,1,29.00,2319.00,USD,United States,pos,paid
+#1082,2026-09-18T07:19:00Z,Linda Silva,Laser Printer M2,5,329.00,2319.00,USD,United States,pos,paid
+#1082,2026-09-18T07:19:00Z,Linda Silva,Monitor Arm Dual,5,129.00,2319.00,USD,United States,pos,paid
+#1083,2026-01-16T05:17:00Z,GLOBEX INDUSTRIES,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,United States,pos,paid
+#1084,2026-03-01T02:23:00Z,Susan Cohen,Noise-Cancel Headset,5,149.00,745.00,USD,United States,shopify_draft_order,paid
+#1085,2025-05-21T04:48:00Z,Mary Nguyen,Laser Printer M2,1,329.00,338.50,USD,Canada,shopify_draft_order,paid
+#1085,2025-05-21T04:48:00Z,Mary Nguyen,Gel Pens (12),1,9.50,338.50,USD,Canada,web,paid
+#1086,2026-09-16T01:15:00Z,Stark Supplies Co,Cable Tray,2,29.00,58.00,USD,United States,web,paid
+#1087,2026-05-27T13:00:00Z,Umbrella Retail Group Plc,Monitor Arm Dual,1,129.00,148.00,USD,United States,web,paid
+#1087,2026-05-27T13:00:00Z,Umbrella Retail Group Plc,Gel Pens (12),2,9.50,148.00,USD,United States,shopify_draft_order,paid
+#1088,2026-06-23T15:02:00Z,Robert Cohen,Noise-Cancel Headset,2,149.00,477.00,USD,United States,web,paid
+#1088,2026-06-23T15:02:00Z,Robert Cohen,USB-C Dock Pro,1,179.00,477.00,USD,United States,web,paid
+#1089,2025-12-07T05:53:00Z,James Murphy,Laser Printer M2,1,329.00,374.00,USD,US,web,paid
+#1089,2025-12-07T05:53:00Z,James Murphy,Desk Lamp LED,1,45.00,374.00,USD,US,pos,paid
+#1090,2025-10-28T09:32:00Z,James Rossi,Filing Cabinet 3-Drawer,2,239.00,478.00,USD,United States,shopify_draft_order,paid
+#1091,2026-10-25T10:17:00Z,Susan Davis,Noise-Cancel Headset,1,149.00,149.00,USD,US,pos,paid
+#1092,2026-01-31T16:17:00Z,Blue Harbour Cafe,Desk Lamp LED,1,45.00,183.00,USD,USA,web,paid
+#1092,2026-01-31T16:17:00Z,Blue Harbour Cafe,Wireless Keyboard,2,69.00,183.00,USD,USA,shopify_draft_order,paid
+#1093,2025-04-16T22:27:00Z,Aisha Rodriguez,Laser Printer M2,1,329.00,329.00,USD,United States,web,paid
+#1094,2025-10-09T20:25:00Z,David Smith,Cable Tray,2,29.00,58.00,USD,United States,web,paid
+#1095,2026-03-25T18:02:00Z,Vandelay Import,Whiteboard 120x90,10,89.00,1219.00,USD,United States,web,refunded
+#1095,2026-03-25T18:02:00Z,Vandelay Import,Laser Printer M2,1,329.00,1219.00,USD,United States,web,paid
+#1096,2026-01-11T00:47:00Z,Thomas Silva,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,USA,web,paid
+#1097,2025-09-24T15:12:00Z,STARK SUPPLIES,Filing Cabinet 3-Drawer,1,239.00,239.00,USD,USA,web,paid
+#1098,2025-11-24T05:45:00Z,Kenji Rodriguez,Desk Lamp LED,1,45.00,134.00,USD,US,web,paid
+#1098,2025-11-24T05:45:00Z,Kenji Rodriguez,Whiteboard 120x90,1,89.00,134.00,USD,US,web,paid
+#1099,2025-01-27T17:08:00Z,Aisha Johnson,Standing Desk Frame,1,449.00,1044.00,USD,US,pos,paid
+#1099,2025-01-27T17:08:00Z,Aisha Johnson,Webcam 4K,5,119.00,1044.00,USD,US,pos,paid
+#1100,2026-08-12T21:33:00Z,John Miller,Webcam 4K,3,119.00,357.00,USD,United States,web,paid
+#1101,2026-03-20T09:10:00Z,Mary Davis,Webcam 4K,2,119.00,238.00,USD,United States,shopify_draft_order,paid
+#1102,2025-09-14T09:39:00Z,Karen Okafor,Recycled Paper A4 (5 reams),2,24.00,48.00,USD,United States,web,paid
+#1103,2026-10-02T00:05:00Z,James Rossi,Whiteboard 120x90,3,89.00,267.00,USD,US,shopify_draft_order,paid
+#1104,2026-08-09T17:18:00Z,Joseph Davis,USB-C Dock Pro,1,179.00,1166.00,USD,US,pos,paid
+#1104,2026-08-09T17:18:00Z,Joseph Davis,Laser Printer M2,3,329.00,1166.00,USD,US,pos,paid
+#1105,2025-03-03T19:09:00Z,Susan Okafor,Desk Lamp LED,1,45.00,45.00,USD,United States,shopify_draft_order,paid
+#1106,2026-06-12T14:15:00Z,Aisha Johnson,Ergo Office Chair,1,289.00,289.00,USD,United States,pos,refunded
+#1107,2026-03-05T18:46:00Z,Carlos Williams,Cable Tray,1,29.00,29.00,USD,US,pos,paid
+#1108,2025-11-12T07:13:00Z,CyberDyne Systems,Ergo Office Chair,1,289.00,527.00,USD,United States,pos,paid
+#1108,2025-11-12T07:13:00Z,CyberDyne Systems,Webcam 4K,2,119.00,527.00,USD,United States,web,paid
+#1109,2026-03-18T12:03:00Z,Vandelay Import,Monitor Arm Dual,2,129.00,407.00,USD,United States,pos,paid
+#1109,2026-03-18T12:03:00Z,Vandelay Import,Noise-Cancel Headset,1,149.00,407.00,USD,United States,shopify_draft_order,refunded
+#1110,2026-09-18T10:35:00Z,Carlos Martinez,Cable Tray,2,29.00,386.00,USD,United States,web,paid
+#1110,2026-09-18T10:35:00Z,Carlos Martinez,Oak Desktop 160cm,1,199.00,386.00,USD,United States,shopify_draft_order,paid
+#1110,2026-09-18T10:35:00Z,Carlos Martinez,Monitor Arm Dual,1,129.00,386.00,USD,United States,pos,paid
+#1111,2026-09-13T19:47:00Z,Vandelay Imports,Gel Pens (12),2,9.50,317.00,USD,United States,pos,refunded
+#1111,2026-09-13T19:47:00Z,Vandelay Imports,Noise-Cancel Headset,2,149.00,317.00,USD,United States,shopify_draft_order,paid
+#1112,2025-01-18T23:55:00Z,Carlos Johnson,Ergo Office Chair,1,289.00,336.50,USD,United States,web,paid
+#1112,2025-01-18T23:55:00Z,Carlos Johnson,Gel Pens (12),5,9.50,336.50,USD,United States,pos,paid
+#1113,2026-06-21T21:15:00Z,David Tanaka,Desk Lamp LED,1,45.00,45.00,USD,United States,web,paid
+#1114,2025-11-18T19:58:00Z,Carlos Patel,Filing Cabinet 3-Drawer,2,239.00,478.00,USD,United States,web,paid
+#1115,2026-06-16T10:11:00Z,Patricia Davis,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,United States,shopify_draft_order,paid
+#1116,2026-09-17T07:19:00Z,Thomas Rodriguez,Desk Lamp LED,2,45.00,219.00,USD,United States,pos,paid
+#1116,2026-09-17T07:19:00Z,Thomas Rodriguez,Monitor Arm Dual,1,129.00,219.00,USD,United States,shopify_draft_order,paid
+#1117,2026-07-11T04:18:00Z,James Brown,Desk Lamp LED,1,45.00,45.00,USD,USA,pos,paid
+#1118,2026-05-06T22:17:00Z,Richard Nguyen,Gel Pens (12),2,9.50,19.00,USD,USA,web,paid
+#1119,2026-06-28T15:06:00Z,GLOBEX INDUSTRIES,Oak Desktop 160cm,10,199.00,4880.00,USD,United States,web,paid
+#1119,2026-06-28T15:06:00Z,GLOBEX INDUSTRIES,Ergo Office Chair,10,289.00,4880.00,USD,United States,pos,paid
+#1120,2026-10-29T01:58:00Z,Priya Tanaka,Whiteboard 120x90,1,89.00,108.00,USD,United States,web,paid
+#1120,2026-10-29T01:58:00Z,Priya Tanaka,Gel Pens (12),2,9.50,108.00,USD,United States,pos,paid
+#1121,2025-01-10T20:34:00Z,Sarah Tanaka,Webcam 4K,5,119.00,595.00,USD,United States,pos,paid
+#1122,2025-12-05T00:47:00Z,Patricia Jones,USB-C Dock Pro,2,179.00,358.00,USD,Canada,web,paid
+#1123,2026-09-18T02:25:00Z,Robert Tanaka,Oak Desktop 160cm,1,199.00,794.00,USD,United States,web,paid
+#1123,2026-09-18T02:25:00Z,Robert Tanaka,Webcam 4K,5,119.00,794.00,USD,United States,pos,paid
+#1124,2025-12-04T11:44:00Z,Linda Davis,Whiteboard 120x90,1,89.00,89.00,USD,United States,shopify_draft_order,paid
+#1125,2025-11-15T07:14:00Z,Patricia Martinez,Laser Printer M2,2,329.00,1175.00,USD,United States,pos,paid
+#1125,2025-11-15T07:14:00Z,Patricia Martinez,Oak Desktop 160cm,2,199.00,1175.00,USD,United States,web,paid
+#1125,2025-11-15T07:14:00Z,Patricia Martinez,Webcam 4K,1,119.00,1175.00,USD,United States,web,paid
+#1126,2026-04-03T17:57:00Z,Priya Murphy,Gel Pens (12),2,9.50,19.00,USD,United States,web,paid
+#1127,2026-06-17T16:28:00Z,John Kim,Laser Printer M2,2,329.00,857.00,USD,United States,web,paid
+#1127,2026-06-17T16:28:00Z,John Kim,Oak Desktop 160cm,1,199.00,857.00,USD,United States,pos,paid
+#1128,2025-01-23T01:27:00Z,John Rodriguez,Standing Desk Frame,2,449.00,898.00,USD,United States,web,paid
+#1129,2026-04-29T23:41:00Z,Patricia Nguyen,Noise-Cancel Headset,3,149.00,983.00,USD,Canada,web,paid
+#1129,2026-04-29T23:41:00Z,Patricia Nguyen,Wireless Keyboard,3,69.00,983.00,USD,Canada,web,paid
+#1129,2026-04-29T23:41:00Z,Patricia Nguyen,Laser Printer M2,1,329.00,983.00,USD,Canada,pos,paid
+#1130,2026-07-12T11:09:00Z,Sarah Rodriguez,Webcam 4K,3,119.00,357.00,USD,United States,web,paid
+#1131,2025-01-17T22:55:00Z,Acme Corporation Inc.,Desk Lamp LED,1,45.00,45.00,USD,United States,pos,paid
+#1132,2026-07-07T09:14:00Z,David Smith,Desk Lamp LED,1,45.00,64.00,USD,United States,shopify_draft_order,paid
+#1132,2026-07-07T09:14:00Z,David Smith,Gel Pens (12),2,9.50,64.00,USD,United States,shopify_draft_order,paid
+#1133,2026-06-18T18:56:00Z,Kenji Garcia,Oak Desktop 160cm,2,199.00,576.00,USD,United States,web,paid
+#1133,2026-06-18T18:56:00Z,Kenji Garcia,Whiteboard 120x90,2,89.00,576.00,USD,United States,pos,paid
+#1134,2025-11-23T17:30:00Z,Susan Garcia,Monitor Arm Dual,1,129.00,129.00,USD,United States,web,paid
+#1135,2026-03-03T20:05:00Z,Umbrella Retail Group,Filing Cabinet 3-Drawer,2,239.00,1374.00,USD,United States,pos,refunded
+#1135,2026-03-03T20:05:00Z,Umbrella Retail Group,Noise-Cancel Headset,3,149.00,1374.00,USD,United States,web,paid
+#1135,2026-03-03T20:05:00Z,Umbrella Retail Group,Standing Desk Frame,1,449.00,1374.00,USD,United States,web,refunded
+#1136,2026-07-27T00:13:00Z,Vandelay Import,Desk Lamp LED,10,45.00,1467.00,USD,USA,web,paid
+#1136,2026-07-27T00:13:00Z,Vandelay Import,Standing Desk Frame,2,449.00,1467.00,USD,USA,web,paid
+#1136,2026-07-27T00:13:00Z,Vandelay Import,Webcam 4K,1,119.00,1467.00,USD,USA,shopify_draft_order,paid
+#1137,2026-01-25T16:56:00Z,Aisha Rodriguez,Standing Desk Frame,3,449.00,1347.00,USD,United States,pos,paid
+#1138,2025-07-28T00:16:00Z,John Davis,Gel Pens (12),2,9.50,19.00,USD,Canada,pos,paid
+#1139,2025-06-06T21:21:00Z,Umbrella Retail Group,Filing Cabinet 3-Drawer,2,239.00,478.00,USD,United States,pos,paid
+#1140,2025-12-27T17:41:00Z,John Kim,Recycled Paper A4 (5 reams),5,24.00,2045.00,USD,United States,pos,paid
+#1140,2025-12-27T17:41:00Z,John Kim,Ergo Office Chair,2,289.00,2045.00,USD,United States,web,paid
+#1140,2025-12-27T17:41:00Z,John Kim,Standing Desk Frame,3,449.00,2045.00,USD,United States,web,paid
+#1141,2026-01-18T00:00:00Z,Michael Miller,Wireless Keyboard,1,69.00,69.00,USD,Canada,shopify_draft_order,paid
+#1142,2025-10-21T05:06:00Z,Linda Rodriguez,Recycled Paper A4 (5 reams),1,24.00,809.00,USD,US,shopify_draft_order,paid
+#1142,2025-10-21T05:06:00Z,Linda Rodriguez,Oak Desktop 160cm,2,199.00,809.00,USD,US,web,paid
+#1142,2025-10-21T05:06:00Z,Linda Rodriguez,Monitor Arm Dual,3,129.00,809.00,USD,US,pos,paid
+#1143,2026-08-02T02:41:00Z,Susan Garcia,Whiteboard 120x90,1,89.00,696.00,USD,Canada,web,paid
+#1143,2026-08-02T02:41:00Z,Susan Garcia,Cable Tray,1,29.00,696.00,USD,Canada,web,paid
+#1143,2026-08-02T02:41:00Z,Susan Garcia,Ergo Office Chair,2,289.00,696.00,USD,Canada,pos,paid
+#1144,2026-10-23T01:14:00Z,Mary Okafor,Filing Cabinet 3-Drawer,2,239.00,478.00,USD,US,pos,paid
+#1145,2025-11-19T02:19:00Z,INITECH LLC,Monitor Arm Dual,2,129.00,258.00,USD,US,pos,paid
+#1146,2025-12-06T11:03:00Z,Patricia Williams,Monitor Arm Dual,3,129.00,387.00,USD,United States,shopify_draft_order,refunded
+#1147,2025-12-01T17:24:00Z,Blue Harbour Cafe,Whiteboard 120x90,2,89.00,178.00,USD,United States,pos,paid
+#1148,2026-09-26T12:45:00Z,Globex Industries Ltd,Oak Desktop 160cm,1,199.00,244.00,USD,United States,web,paid
+#1148,2026-09-26T12:45:00Z,Globex Industries Ltd,Desk Lamp LED,1,45.00,244.00,USD,United States,shopify_draft_order,paid
+#1149,2025-04-15T13:06:00Z,Blue Harbor Cafe,Noise-Cancel Headset,2,149.00,298.00,USD,United States,shopify_draft_order,paid
+#1150,2025-01-13T17:57:00Z,Richard Brown,Monitor Arm Dual,1,129.00,162.50,USD,Canada,shopify_draft_order,paid
+#1150,2025-01-13T17:57:00Z,Richard Brown,Gel Pens (12),1,9.50,162.50,USD,Canada,pos,paid
+#1150,2025-01-13T17:57:00Z,Richard Brown,Recycled Paper A4 (5 reams),1,24.00,162.50,USD,Canada,web,paid
+#1151,2026-03-22T07:46:00Z,GLOBEX INDUSTRIES,Gel Pens (12),1,9.50,128.50,USD,United States,shopify_draft_order,paid
+#1151,2026-03-22T07:46:00Z,GLOBEX INDUSTRIES,Webcam 4K,1,119.00,128.50,USD,United States,pos,paid
+#1152,2026-09-28T20:38:00Z,John Cohen,Noise-Cancel Headset,2,149.00,298.00,USD,United States,web,paid
+#1153,2025-11-18T22:40:00Z,Priya Martinez,Gel Pens (12),3,9.50,28.50,USD,United States,shopify_draft_order,paid
+#1154,2026-02-07T17:11:00Z,Michael Cohen,Recycled Paper A4 (5 reams),5,24.00,409.00,USD,United States,web,paid
+#1154,2026-02-07T17:11:00Z,Michael Cohen,Ergo Office Chair,1,289.00,409.00,USD,United States,shopify_draft_order,paid
+#1155,2025-09-05T19:30:00Z,Cyberdyne Systems,Recycled Paper A4 (5 reams),10,24.00,835.00,USD,United States,pos,paid
+#1155,2025-09-05T19:30:00Z,Cyberdyne Systems,Webcam 4K,5,119.00,835.00,USD,United States,web,paid
+#1156,2025-03-29T01:36:00Z,Vandelay Imports,Whiteboard 120x90,10,89.00,1216.00,USD,Canada,web,paid
+#1156,2025-03-29T01:36:00Z,Vandelay Imports,Webcam 4K,1,119.00,1216.00,USD,Canada,web,paid
+#1156,2025-03-29T01:36:00Z,Vandelay Imports,Wireless Keyboard,3,69.00,1216.00,USD,Canada,web,paid
+#1157,2026-06-16T12:29:00Z,John Davis,Gel Pens (12),2,9.50,64.00,USD,United States,web,paid
+#1157,2026-06-16T12:29:00Z,John Davis,Desk Lamp LED,1,45.00,64.00,USD,United States,web,paid
+#1158,2025-03-29T10:29:00Z,Priya Chen,Recycled Paper A4 (5 reams),1,24.00,353.00,USD,United States,pos,paid
+#1158,2025-03-29T10:29:00Z,Priya Chen,Laser Printer M2,1,329.00,353.00,USD,United States,web,paid
+#1159,2025-04-28T05:59:00Z,Sarah Martinez,Monitor Arm Dual,2,129.00,481.00,USD,Canada,pos,paid
+#1159,2025-04-28T05:59:00Z,Sarah Martinez,Recycled Paper A4 (5 reams),1,24.00,481.00,USD,Canada,pos,paid
+#1159,2025-04-28T05:59:00Z,Sarah Martinez,Oak Desktop 160cm,1,199.00,481.00,USD,Canada,web,paid
+#1160,2026-02-10T13:24:00Z,David Williams,Monitor Arm Dual,1,129.00,129.00,USD,United States,web,refunded
+#1161,2026-07-04T21:55:00Z,Barbara Kim,Whiteboard 120x90,1,89.00,89.00,USD,United States,pos,refunded
+#1162,2026-02-06T21:45:00Z,Barbara Kim,Webcam 4K,2,119.00,257.00,USD,Canada,shopify_draft_order,paid
+#1162,2026-02-06T21:45:00Z,Barbara Kim,Gel Pens (12),2,9.50,257.00,USD,Canada,web,paid
+#1163,2025-04-30T04:36:00Z,Kenji Miller,Oak Desktop 160cm,1,199.00,199.00,USD,United States,web,paid
+#1164,2025-05-24T00:31:00Z,Joseph Cohen,Filing Cabinet 3-Drawer,1,239.00,239.00,USD,US,pos,paid
+#1165,2026-05-19T18:01:00Z,John Kim,Monitor Arm Dual,1,129.00,308.00,USD,United States,shopify_draft_order,paid
+#1165,2026-05-19T18:01:00Z,John Kim,USB-C Dock Pro,1,179.00,308.00,USD,United States,pos,refunded
+#1166,2026-05-23T11:34:00Z,GLOBEX INDUSTRIES,Ergo Office Chair,3,289.00,925.00,USD,Canada,pos,paid
+#1166,2026-05-23T11:34:00Z,GLOBEX INDUSTRIES,Cable Tray,2,29.00,925.00,USD,Canada,web,paid
+#1167,2025-08-31T19:40:00Z,Barbara Martinez,Gel Pens (12),1,9.50,9.50,USD,US,web,paid
+#1168,2026-06-30T09:18:00Z,Priya Tanaka,Filing Cabinet 3-Drawer,5,239.00,1243.00,USD,USA,web,paid
+#1168,2026-06-30T09:18:00Z,Priya Tanaka,Recycled Paper A4 (5 reams),2,24.00,1243.00,USD,USA,pos,paid
+#1169,2025-05-16T21:25:00Z,Thomas Silva,Gel Pens (12),2,9.50,19.00,USD,Canada,pos,paid
+#1170,2026-04-08T23:17:00Z,Karen Rodriguez,Webcam 4K,1,119.00,268.00,USD,United States,web,paid
+#1170,2026-04-08T23:17:00Z,Karen Rodriguez,Noise-Cancel Headset,1,149.00,268.00,USD,United States,pos,paid
+#1171,2026-02-12T10:53:00Z,Richard Okafor,Recycled Paper A4 (5 reams),2,24.00,48.00,USD,United States,pos,paid
+#1172,2025-02-19T05:28:00Z,Barbara Kim,Wireless Keyboard,1,69.00,69.00,USD,United States,web,paid
+#1173,2025-10-08T20:10:00Z,Richard Brown,Whiteboard 120x90,1,89.00,89.00,USD,United States,web,paid
+#1174,2025-01-02T00:00:00Z,Umbrella Retail Group Plc,Filing Cabinet 3-Drawer,10,239.00,2839.00,USD,Canada,web,paid
+#1174,2025-01-02T00:00:00Z,Umbrella Retail Group Plc,Standing Desk Frame,1,449.00,2839.00,USD,Canada,web,paid
+#1175,2026-01-28T09:08:00Z,Richard Williams,Filing Cabinet 3-Drawer,3,239.00,717.00,USD,United States,web,paid
+#1176,2025-06-18T19:43:00Z,Barbara Miller,Monitor Arm Dual,1,129.00,129.00,USD,USA,web,paid
+#1177,2026-01-29T20:05:00Z,David Okafor,Gel Pens (12),2,9.50,19.00,USD,United States,shopify_draft_order,paid
+#1178,2025-11-05T09:41:00Z,Linda Johnson,Webcam 4K,3,119.00,357.00,USD,Canada,web,paid
+#1179,2026-01-31T00:23:00Z,John Miller,Oak Desktop 160cm,1,199.00,346.50,USD,United States,pos,paid
+#1179,2026-01-31T00:23:00Z,John Miller,Wireless Keyboard,2,69.00,346.50,USD,United States,web,refunded
+#1179,2026-01-31T00:23:00Z,John Miller,Gel Pens (12),1,9.50,346.50,USD,United States,web,paid
+#1180,2025-09-26T20:45:00Z,Joseph Tanaka,Wireless Keyboard,1,69.00,69.00,USD,United States,pos,paid
+#1181,2026-10-18T02:32:00Z,Thomas Rodriguez,Cable Tray,1,29.00,499.00,USD,United States,web,paid
+#1181,2026-10-18T02:32:00Z,Thomas Rodriguez,Oak Desktop 160cm,2,199.00,499.00,USD,United States,pos,paid
+#1181,2026-10-18T02:32:00Z,Thomas Rodriguez,Recycled Paper A4 (5 reams),3,24.00,499.00,USD,United States,web,paid
+#1182,2026-09-16T22:08:00Z,Richard Rodriguez,Oak Desktop 160cm,5,199.00,1653.00,USD,United States,shopify_draft_order,paid
+#1182,2026-09-16T22:08:00Z,Richard Rodriguez,Laser Printer M2,2,329.00,1653.00,USD,United States,shopify_draft_order,paid
+#1183,2025-01-31T18:40:00Z,Carlos Kim,Laser Printer M2,2,329.00,658.00,USD,United States,web,paid
+#1184,2026-08-04T03:14:00Z,Globex Industries,Ergo Office Chair,5,289.00,1564.00,USD,Canada,web,paid
+#1184,2026-08-04T03:14:00Z,Globex Industries,Webcam 4K,1,119.00,1564.00,USD,Canada,shopify_draft_order,paid
+#1185,2025-06-03T22:47:00Z,Thomas Murphy,Monitor Arm Dual,1,129.00,576.00,USD,United States,shopify_draft_order,paid
+#1185,2025-06-03T22:47:00Z,Thomas Murphy,Noise-Cancel Headset,3,149.00,576.00,USD,United States,web,refunded
+#1186,2026-01-17T16:02:00Z,Joseph Cohen,Standing Desk Frame,3,449.00,1855.00,USD,United States,pos,paid
+#1186,2026-01-17T16:02:00Z,Joseph Cohen,Laser Printer M2,1,329.00,1855.00,USD,United States,shopify_draft_order,paid
+#1186,2026-01-17T16:02:00Z,Joseph Cohen,USB-C Dock Pro,1,179.00,1855.00,USD,United States,shopify_draft_order,refunded
+#1187,2025-09-06T06:46:00Z,Jennifer Rodriguez,Cable Tray,1,29.00,753.00,USD,USA,shopify_draft_order,paid
+#1187,2025-09-06T06:46:00Z,Jennifer Rodriguez,Webcam 4K,5,119.00,753.00,USD,USA,shopify_draft_order,paid
+#1187,2025-09-06T06:46:00Z,Jennifer Rodriguez,Monitor Arm Dual,1,129.00,753.00,USD,USA,pos,paid
+#1188,2025-04-17T01:09:00Z,Linda Williams,Standing Desk Frame,5,449.00,3112.00,USD,United States,pos,paid
+#1188,2025-04-17T01:09:00Z,Linda Williams,Ergo Office Chair,3,289.00,3112.00,USD,United States,pos,paid
+#1189,2026-08-18T01:27:00Z,Cyberdyne Systems Corp,Oak Desktop 160cm,1,199.00,844.00,USD,United States,pos,paid
+#1189,2026-08-18T01:27:00Z,Cyberdyne Systems Corp,Monitor Arm Dual,5,129.00,844.00,USD,United States,shopify_draft_order,paid
+#1190,2025-10-06T18:06:00Z,Patricia Nguyen,Oak Desktop 160cm,1,199.00,199.00,USD,Canada,shopify_draft_order,paid
+#1191,2026-04-20T22:44:00Z,INITECH LLC,Monitor Arm Dual,5,129.00,884.00,USD,United States,web,paid
+#1191,2026-04-20T22:44:00Z,INITECH LLC,Filing Cabinet 3-Drawer,1,239.00,884.00,USD,United States,pos,paid
+#1192,2025-06-28T17:15:00Z,Susan Miller,Standing Desk Frame,3,449.00,1347.00,USD,United States,web,paid
+#1193,2025-01-13T12:23:00Z,John Davis,Whiteboard 120x90,2,89.00,627.00,USD,United States,web,paid
+#1193,2025-01-13T12:23:00Z,John Davis,Standing Desk Frame,1,449.00,627.00,USD,United States,web,paid
+#1194,2026-10-24T14:03:00Z,Vandelay Imports,Gel Pens (12),1,9.50,9.50,USD,United States,pos,paid
+#1195,2025-01-31T05:17:00Z,Linda Cohen,Webcam 4K,1,119.00,119.00,USD,United States,web,paid
+#1196,2026-05-26T12:08:00Z,Kenji Garcia,Whiteboard 120x90,3,89.00,267.00,USD,United States,web,paid
+#1197,2026-01-03T16:20:00Z,James Brown,Oak Desktop 160cm,1,199.00,199.00,USD,USA,web,paid
+#1198,2025-10-15T07:10:00Z,Robert Williams,Whiteboard 120x90,1,89.00,89.00,USD,Canada,web,paid
+#1199,2026-02-02T18:20:00Z,Richard Rodriguez,Desk Lamp LED,3,45.00,284.00,USD,United States,shopify_draft_order,refunded
+#1199,2026-02-02T18:20:00Z,Richard Rodriguez,Noise-Cancel Headset,1,149.00,284.00,USD,United States,web,refunded
+#1200,2026-05-20T19:14:00Z,ACME Corp,Laser Printer M2,1,329.00,329.00,USD,United States,web,paid
+#1201,2025-11-28T11:04:00Z,Initech,Whiteboard 120x90,1,89.00,89.00,USD,US,web,paid
+#1202,2025-11-06T15:41:00Z,Wei Silva,Desk Lamp LED,5,45.00,225.00,USD,Canada,shopify_draft_order,paid
+#1203,2026-01-23T00:44:00Z,Kenji Martinez,Wireless Keyboard,5,69.00,642.00,USD,United States,web,refunded
+#1203,2026-01-23T00:44:00Z,Kenji Martinez,Filing Cabinet 3-Drawer,1,239.00,642.00,USD,United States,web,paid
+#1203,2026-01-23T00:44:00Z,Kenji Martinez,Cable Tray,2,29.00,642.00,USD,United States,web,paid
+#1204,2025-03-21T02:52:00Z,Sarah Davis,Whiteboard 120x90,3,89.00,312.00,USD,Canada,shopify_draft_order,paid
+#1204,2025-03-21T02:52:00Z,Sarah Davis,Desk Lamp LED,1,45.00,312.00,USD,Canada,web,paid
+#1205,2025-12-25T23:26:00Z,ACME Corp,Webcam 4K,5,119.00,993.00,USD,United States,pos,refunded
+#1205,2025-12-25T23:26:00Z,ACME Corp,Wireless Keyboard,1,69.00,993.00,USD,United States,web,paid
+#1205,2025-12-25T23:26:00Z,ACME Corp,Laser Printer M2,1,329.00,993.00,USD,United States,pos,paid
+#1206,2025-02-04T05:56:00Z,Richard Williams,Desk Lamp LED,1,45.00,45.00,USD,United States,web,paid
+#1207,2026-03-21T17:46:00Z,Umbrella Retail Grp,Recycled Paper A4 (5 reams),1,24.00,292.00,USD,United States,pos,paid
+#1207,2026-03-21T17:46:00Z,Umbrella Retail Grp,USB-C Dock Pro,1,179.00,292.00,USD,United States,web,paid
+#1207,2026-03-21T17:46:00Z,Umbrella Retail Grp,Whiteboard 120x90,1,89.00,292.00,USD,United States,web,paid
+#1208,2025-03-31T00:13:00Z,Patricia Davis,USB-C Dock Pro,5,179.00,895.00,USD,United States,pos,paid
+#1209,2026-04-28T12:11:00Z,Karen Rodriguez,Wireless Keyboard,1,69.00,69.00,USD,Canada,pos,paid
+#1210,2025-09-27T22:42:00Z,STARK SUPPLIES,Whiteboard 120x90,1,89.00,89.00,USD,United States,pos,refunded
+#1211,2026-05-02T22:02:00Z,Stark Supplies Co,Webcam 4K,2,119.00,238.00,USD,United States,web,paid
+#1212,2026-04-05T04:02:00Z,Richard Okafor,Whiteboard 120x90,1,89.00,89.00,USD,US,web,refunded
+#1213,2025-09-22T17:25:00Z,William Rodriguez,Filing Cabinet 3-Drawer,1,239.00,239.00,USD,United States,pos,paid
+#1214,2026-10-01T04:36:00Z,Priya Murphy,Cable Tray,5,29.00,1043.00,USD,United States,web,paid
+#1214,2026-10-01T04:36:00Z,Priya Murphy,Standing Desk Frame,2,449.00,1043.00,USD,United States,shopify_draft_order,paid
+#1215,2025-09-28T08:25:00Z,Aisha Patel,Gel Pens (12),2,9.50,19.00,USD,United States,pos,paid
+#1216,2025-01-21T15:54:00Z,Thomas Garcia,Standing Desk Frame,1,449.00,688.00,USD,United States,pos,paid
+#1216,2025-01-21T15:54:00Z,Thomas Garcia,Filing Cabinet 3-Drawer,1,239.00,688.00,USD,United States,shopify_draft_order,paid
+#1217,2026-09-12T16:55:00Z,Umbrella Retail Group,Ergo Office Chair,2,289.00,578.00,USD,Canada,web,paid
+#1218,2025-11-15T06:53:00Z,James Williams,Ergo Office Chair,1,289.00,289.00,USD,United States,shopify_draft_order,paid
+#1219,2025-10-08T03:43:00Z,Joseph Tanaka,Noise-Cancel Headset,1,149.00,149.00,USD,Canada,pos,paid
+#1220,2026-05-01T08:47:00Z,Karen Garcia,Standing Desk Frame,1,449.00,628.00,USD,US,web,paid
+#1220,2026-05-01T08:47:00Z,Karen Garcia,USB-C Dock Pro,1,179.00,628.00,USD,US,web,paid
+#1221,2025-10-03T04:41:00Z,Linda Davis,Cable Tray,1,29.00,29.00,USD,United States,shopify_draft_order,refunded
+#1222,2025-11-09T12:54:00Z,Karen Okafor,USB-C Dock Pro,1,179.00,179.00,USD,United States,shopify_draft_order,paid
+#1223,2026-10-01T19:18:00Z,Vandelay Imports Inc,Standing Desk Frame,2,449.00,898.00,USD,Canada,shopify_draft_order,paid
+#1224,2026-10-18T07:57:00Z,Stark Supplies Co,Filing Cabinet 3-Drawer,3,239.00,717.00,USD,United States,pos,paid
+#1225,2026-02-19T07:43:00Z,Umbrella Retail Group,Cable Tray,2,29.00,58.00,USD,Canada,shopify_draft_order,paid
+#1226,2026-07-26T17:48:00Z,INITECH LLC,Whiteboard 120x90,1,89.00,595.00,USD,United States,shopify_draft_order,paid
+#1226,2026-07-26T17:48:00Z,INITECH LLC,Noise-Cancel Headset,1,149.00,595.00,USD,United States,shopify_draft_order,paid
+#1226,2026-07-26T17:48:00Z,INITECH LLC,Webcam 4K,3,119.00,595.00,USD,United States,shopify_draft_order,refunded
+#1227,2025-10-29T19:04:00Z,Acme Corp.,Monitor Arm Dual,2,129.00,258.00,USD,United States,pos,paid
+#1228,2025-11-02T06:21:00Z,Barbara Miller,Gel Pens (12),3,9.50,28.50,USD,United States,pos,paid
+#1229,2026-05-15T00:28:00Z,Thomas Brown,Cable Tray,3,29.00,87.00,USD,Canada,web,paid
+#1230,2025-04-01T15:24:00Z,Robert Tanaka,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,United States,shopify_draft_order,paid
+#1231,2026-06-28T11:19:00Z,Thomas Silva,Wireless Keyboard,2,69.00,138.00,USD,United States,shopify_draft_order,paid
+#1232,2026-09-03T15:22:00Z,Patricia Nguyen,Oak Desktop 160cm,1,199.00,228.00,USD,United States,web,paid
+#1232,2026-09-03T15:22:00Z,Patricia Nguyen,Cable Tray,1,29.00,228.00,USD,United States,web,refunded
+#1233,2026-06-01T20:16:00Z,Thomas Murphy,Gel Pens (12),2,9.50,308.00,USD,United States,web,paid
+#1233,2026-06-01T20:16:00Z,Thomas Murphy,Ergo Office Chair,1,289.00,308.00,USD,United States,web,paid
+#1234,2026-03-03T06:44:00Z,Stark Supplies,Ergo Office Chair,1,289.00,468.00,USD,Canada,shopify_draft_order,refunded
+#1234,2026-03-03T06:44:00Z,Stark Supplies,USB-C Dock Pro,1,179.00,468.00,USD,Canada,web,paid
+#1235,2026-09-25T06:49:00Z,GLOBEX INDUSTRIES,Recycled Paper A4 (5 reams),10,24.00,240.00,USD,United States,shopify_draft_order,paid
+#1236,2025-10-30T15:21:00Z,Michael Silva,Ergo Office Chair,2,289.00,578.00,USD,Canada,web,refunded
+#1237,2026-05-21T08:41:00Z,Globex Industries,USB-C Dock Pro,1,179.00,179.00,USD,Canada,web,paid
+#1238,2025-10-25T03:54:00Z,Robert Tanaka,Ergo Office Chair,3,289.00,1105.00,USD,Canada,web,paid
+#1238,2025-10-25T03:54:00Z,Robert Tanaka,Webcam 4K,2,119.00,1105.00,USD,Canada,shopify_draft_order,paid
+#1239,2026-09-29T05:07:00Z,John Silva,Laser Printer M2,1,329.00,329.00,USD,US,pos,paid
+#1240,2025-06-20T05:06:00Z,Kenji Garcia,Gel Pens (12),1,9.50,9.50,USD,USA,pos,paid
+#1241,2026-09-18T23:57:00Z,James Williams,Webcam 4K,1,119.00,119.00,USD,US,pos,paid
+#1242,2025-02-17T21:33:00Z,John Brown,Gel Pens (12),2,9.50,244.00,USD,Canada,shopify_draft_order,paid
+#1242,2025-02-17T21:33:00Z,John Brown,Desk Lamp LED,5,45.00,244.00,USD,Canada,web,paid
+#1243,2025-09-12T17:57:00Z,Karen Kim,Ergo Office Chair,5,289.00,1772.00,USD,United States,pos,paid
+#1243,2025-09-12T17:57:00Z,Karen Kim,Webcam 4K,2,119.00,1772.00,USD,United States,web,paid
+#1243,2025-09-12T17:57:00Z,Karen Kim,Whiteboard 120x90,1,89.00,1772.00,USD,United States,shopify_draft_order,paid
+#1244,2026-08-10T15:47:00Z,Linda Silva,Standing Desk Frame,1,449.00,587.00,USD,United States,web,paid
+#1244,2026-08-10T15:47:00Z,Linda Silva,Wireless Keyboard,2,69.00,587.00,USD,United States,shopify_draft_order,paid
+#1245,2026-07-30T01:52:00Z,William Silva,Laser Printer M2,1,329.00,329.00,USD,United States,pos,paid
+#1246,2026-04-09T11:53:00Z,John Davis,Cable Tray,2,29.00,237.00,USD,United States,web,paid
+#1246,2026-04-09T11:53:00Z,John Davis,USB-C Dock Pro,1,179.00,237.00,USD,United States,web,paid
+#1247,2026-02-24T12:13:00Z,Linda Johnson,Cable Tray,1,29.00,29.00,USD,United States,shopify_draft_order,paid
+#1248,2026-03-01T14:29:00Z,Mary Davis,Recycled Paper A4 (5 reams),5,24.00,319.00,USD,Canada,web,paid
+#1248,2026-03-01T14:29:00Z,Mary Davis,Oak Desktop 160cm,1,199.00,319.00,USD,Canada,pos,refunded
+#1249,2025-05-12T12:26:00Z,Priya Tanaka,Webcam 4K,1,119.00,193.00,USD,United States,shopify_draft_order,paid
+#1249,2025-05-12T12:26:00Z,Priya Tanaka,Desk Lamp LED,1,45.00,193.00,USD,United States,web,paid
+#1249,2025-05-12T12:26:00Z,Priya Tanaka,Cable Tray,1,29.00,193.00,USD,United States,pos,refunded
+#1250,2026-06-09T17:40:00Z,Thomas Brown,Monitor Arm Dual,2,129.00,258.00,USD,Canada,shopify_draft_order,paid
+#1251,2026-10-15T18:42:00Z,Vandelay Imports Inc,Whiteboard 120x90,5,89.00,535.00,USD,United States,pos,paid
+#1251,2026-10-15T18:42:00Z,Vandelay Imports Inc,Desk Lamp LED,2,45.00,535.00,USD,United States,web,paid
+#1252,2026-01-26T05:18:00Z,Michael Cohen,Oak Desktop 160cm,1,199.00,916.00,USD,United States,web,paid
+#1252,2026-01-26T05:18:00Z,Michael Cohen,Filing Cabinet 3-Drawer,3,239.00,916.00,USD,United States,web,paid
+#1253,2026-04-09T17:24:00Z,Aisha Rossi,Cable Tray,3,29.00,87.00,USD,Canada,shopify_draft_order,paid
+#1254,2026-01-26T01:00:00Z,Thomas Brown,Monitor Arm Dual,3,129.00,415.50,USD,USA,pos,paid
+#1254,2026-01-26T01:00:00Z,Thomas Brown,Gel Pens (12),3,9.50,415.50,USD,USA,shopify_draft_order,refunded
+#1255,2025-07-18T23:32:00Z,Globex Industries Ltd,Ergo Office Chair,1,289.00,289.00,USD,USA,shopify_draft_order,paid
+#1256,2025-09-19T10:38:00Z,Wei Rodriguez,Webcam 4K,2,119.00,238.00,USD,United States,shopify_draft_order,paid
+#1257,2025-11-22T05:26:00Z,William Rodriguez,Wireless Keyboard,1,69.00,69.00,USD,Canada,web,paid
+#1258,2025-12-06T20:00:00Z,Blue Harbor Cafe,Noise-Cancel Headset,1,149.00,149.00,USD,US,web,paid
+#1259,2025-11-25T17:46:00Z,Barbara Cohen,Webcam 4K,2,119.00,238.00,USD,United States,shopify_draft_order,paid
+#1260,2026-06-05T03:10:00Z,Umbrella Retail Group,Cable Tray,1,29.00,531.00,USD,United States,web,paid
+#1260,2026-06-05T03:10:00Z,Umbrella Retail Group,Recycled Paper A4 (5 reams),1,24.00,531.00,USD,United States,web,paid
+#1260,2026-06-05T03:10:00Z,Umbrella Retail Group,Filing Cabinet 3-Drawer,2,239.00,531.00,USD,United States,pos,paid
+#1261,2025-06-07T01:11:00Z,Thomas Murphy,Recycled Paper A4 (5 reams),2,24.00,497.00,USD,United States,shopify_draft_order,paid
+#1261,2025-06-07T01:11:00Z,Thomas Murphy,Standing Desk Frame,1,449.00,497.00,USD,United States,pos,paid
+#1262,2026-10-08T17:00:00Z,Kenji Miller,Gel Pens (12),3,9.50,926.50,USD,Canada,web,paid
+#1262,2026-10-08T17:00:00Z,Kenji Miller,Standing Desk Frame,2,449.00,926.50,USD,Canada,web,paid
+#1263,2025-11-05T21:01:00Z,Blue Harbour Cafe,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,United States,pos,paid
+#1264,2025-05-28T00:35:00Z,John Silva,Oak Desktop 160cm,1,199.00,1097.00,USD,USA,pos,paid
+#1264,2025-05-28T00:35:00Z,John Silva,Standing Desk Frame,2,449.00,1097.00,USD,USA,web,paid
+#1265,2025-12-19T07:39:00Z,Priya Chen,Monitor Arm Dual,1,129.00,1476.00,USD,United States,web,paid
+#1265,2025-12-19T07:39:00Z,Priya Chen,Standing Desk Frame,3,449.00,1476.00,USD,United States,pos,paid
+#1266,2025-03-16T15:21:00Z,Globex Industries Ltd,Whiteboard 120x90,2,89.00,178.00,USD,Canada,web,paid
+#1267,2026-09-27T21:19:00Z,Blue Harbour Cafe,Oak Desktop 160cm,2,199.00,426.50,USD,United States,pos,paid
+#1267,2026-09-27T21:19:00Z,Blue Harbour Cafe,Gel Pens (12),3,9.50,426.50,USD,United States,web,paid
+#1268,2026-10-19T10:56:00Z,Patricia Nguyen,Laser Printer M2,1,329.00,329.00,USD,Canada,shopify_draft_order,paid
+#1269,2026-07-19T04:57:00Z,Patricia Williams,USB-C Dock Pro,2,179.00,358.00,USD,US,web,paid
+#1270,2026-10-09T06:58:00Z,Robert Patel,USB-C Dock Pro,2,179.00,358.00,USD,Canada,pos,paid
+#1271,2026-01-10T16:32:00Z,Kenji Rodriguez,Noise-Cancel Headset,2,149.00,298.00,USD,United States,web,refunded
+#1272,2025-05-24T11:02:00Z,INITECH LLC,Laser Printer M2,1,329.00,329.00,USD,Canada,shopify_draft_order,paid
+#1273,2025-08-28T14:56:00Z,Vandelay Import,Whiteboard 120x90,1,89.00,89.00,USD,United States,shopify_draft_order,paid
+#1274,2026-08-16T02:33:00Z,Cyberdyne Systems,Webcam 4K,1,119.00,119.00,USD,United States,pos,paid
+#1275,2025-12-20T04:28:00Z,James Rodriguez,Standing Desk Frame,2,449.00,898.00,USD,United States,shopify_draft_order,paid
+#1276,2025-06-03T13:51:00Z,Michael Williams,Standing Desk Frame,1,449.00,449.00,USD,Canada,pos,paid
+#1277,2026-10-25T05:08:00Z,ACME Corp,Ergo Office Chair,1,289.00,298.50,USD,United States,web,paid
+#1277,2026-10-25T05:08:00Z,ACME Corp,Gel Pens (12),1,9.50,298.50,USD,United States,pos,refunded
+#1278,2025-06-24T05:39:00Z,Priya Chen,USB-C Dock Pro,2,179.00,557.00,USD,Canada,pos,refunded
+#1278,2025-06-24T05:39:00Z,Priya Chen,Oak Desktop 160cm,1,199.00,557.00,USD,Canada,web,paid
+#1279,2026-01-23T16:43:00Z,Umbrella Retail Group Plc,Oak Desktop 160cm,2,199.00,398.00,USD,US,web,paid
+#1280,2026-09-22T21:08:00Z,Michael Williams,Recycled Paper A4 (5 reams),3,24.00,1367.00,USD,United States,pos,paid
+#1280,2026-09-22T21:08:00Z,Michael Williams,Filing Cabinet 3-Drawer,3,239.00,1367.00,USD,United States,web,paid
+#1280,2026-09-22T21:08:00Z,Michael Williams,Ergo Office Chair,2,289.00,1367.00,USD,United States,pos,paid
+#1281,2026-01-26T08:30:00Z,Sarah Brown,Webcam 4K,1,119.00,597.00,USD,United States,pos,paid
+#1281,2026-01-26T08:30:00Z,Sarah Brown,Filing Cabinet 3-Drawer,2,239.00,597.00,USD,United States,web,paid
+#1282,2025-11-20T08:54:00Z,CyberDyne Systems,Gel Pens (12),1,9.50,9.50,USD,United States,shopify_draft_order,paid
+#1283,2026-07-25T09:36:00Z,Michael Miller,Desk Lamp LED,1,45.00,45.00,USD,United States,web,paid
+#1284,2025-06-15T19:44:00Z,James Murphy,Ergo Office Chair,1,289.00,687.00,USD,US,web,paid
+#1284,2025-06-15T19:44:00Z,James Murphy,Oak Desktop 160cm,2,199.00,687.00,USD,US,pos,refunded
+#1285,2026-03-22T23:24:00Z,Vandelay Imports,Wireless Keyboard,2,69.00,344.50,USD,Canada,web,paid
+#1285,2026-03-22T23:24:00Z,Vandelay Imports,Gel Pens (12),3,9.50,344.50,USD,Canada,pos,paid
+#1285,2026-03-22T23:24:00Z,Vandelay Imports,Whiteboard 120x90,2,89.00,344.50,USD,Canada,web,paid
+#1286,2025-10-20T21:02:00Z,Aisha Cohen,Whiteboard 120x90,1,89.00,89.00,USD,Canada,web,paid
+#1287,2026-02-20T17:18:00Z,William Rodriguez,Recycled Paper A4 (5 reams),1,24.00,71.50,USD,USA,shopify_draft_order,paid
+#1287,2026-02-20T17:18:00Z,William Rodriguez,Gel Pens (12),5,9.50,71.50,USD,USA,web,paid
+#1288,2026-02-18T02:32:00Z,CyberDyne Systems,Standing Desk Frame,3,449.00,1347.00,USD,United States,shopify_draft_order,paid
+#1289,2026-08-12T07:48:00Z,Sarah Garcia,Cable Tray,1,29.00,29.00,USD,United States,pos,refunded
+#1290,2025-09-22T07:51:00Z,John Davis,Noise-Cancel Headset,2,149.00,298.00,USD,Canada,web,paid
+#1291,2025-09-12T05:30:00Z,William Silva,Monitor Arm Dual,3,129.00,387.00,USD,United States,shopify_draft_order,paid
+#1292,2025-07-24T07:53:00Z,Stark Supplies Co,Oak Desktop 160cm,1,199.00,344.00,USD,United States,pos,refunded
+#1292,2025-07-24T07:53:00Z,Stark Supplies Co,Cable Tray,5,29.00,344.00,USD,United States,web,paid
+#1293,2026-05-18T18:08:00Z,Thomas Rodriguez,Cable Tray,1,29.00,29.00,USD,United States,web,paid
+#1294,2025-12-22T03:44:00Z,Richard Rodriguez,Noise-Cancel Headset,2,149.00,298.00,USD,United States,web,paid
+#1295,2026-01-24T08:15:00Z,Priya Garcia,Gel Pens (12),1,9.50,9.50,USD,United States,web,paid
+#1296,2026-03-11T12:17:00Z,John Silva,Gel Pens (12),1,9.50,9.50,USD,United States,web,paid
+#1297,2026-07-23T23:09:00Z,Jennifer Chen,Ergo Office Chair,1,289.00,289.00,USD,US,pos,paid
+#1298,2026-10-08T17:54:00Z,Sarah Okafor,Wireless Keyboard,2,69.00,587.00,USD,United States,shopify_draft_order,paid
+#1298,2026-10-08T17:54:00Z,Sarah Okafor,Standing Desk Frame,1,449.00,587.00,USD,United States,web,paid
+#1299,2025-12-09T13:07:00Z,Patricia Jones,Whiteboard 120x90,5,89.00,445.00,USD,United States,web,refunded
+#1300,2026-07-06T16:31:00Z,Linda Cohen,Laser Printer M2,1,329.00,778.00,USD,United States,web,paid
+#1300,2026-07-06T16:31:00Z,Linda Cohen,Standing Desk Frame,1,449.00,778.00,USD,United States,shopify_draft_order,paid
+#1301,2026-10-09T10:14:00Z,John Miller,Whiteboard 120x90,1,89.00,89.00,USD,United States,shopify_draft_order,refunded
+#1302,2026-10-23T16:28:00Z,Aisha Silva,Oak Desktop 160cm,3,199.00,597.00,USD,Canada,web,paid
+#1303,2025-03-23T15:35:00Z,Mary Okafor,Cable Tray,1,29.00,29.00,USD,United States,web,paid
+#1304,2025-09-26T23:18:00Z,Cyberdyne Systems,Oak Desktop 160cm,1,199.00,199.00,USD,United States,web,paid
+#1305,2026-07-16T14:40:00Z,Priya Rossi,Webcam 4K,1,119.00,138.00,USD,United States,shopify_draft_order,paid
+#1305,2026-07-16T14:40:00Z,Priya Rossi,Gel Pens (12),2,9.50,138.00,USD,United States,pos,paid
+#1306,2026-03-29T00:33:00Z,Wei Rodriguez,Filing Cabinet 3-Drawer,1,239.00,438.00,USD,United States,web,paid
+#1306,2026-03-29T00:33:00Z,Wei Rodriguez,Oak Desktop 160cm,1,199.00,438.00,USD,United States,pos,paid
+#1307,2025-10-27T17:27:00Z,John Silva,Oak Desktop 160cm,2,199.00,398.00,USD,United States,pos,paid
+#1308,2025-08-14T19:51:00Z,Richard Chen,USB-C Dock Pro,2,179.00,596.00,USD,United States,shopify_draft_order,paid
+#1308,2025-08-14T19:51:00Z,Richard Chen,Webcam 4K,2,119.00,596.00,USD,United States,web,paid
+#1309,2025-07-06T22:39:00Z,Blue Harbor Cafe,Noise-Cancel Headset,1,149.00,149.00,USD,United States,web,paid
+#1310,2025-01-23T23:00:00Z,Stark Supplies Co,Oak Desktop 160cm,1,199.00,199.00,USD,Canada,web,paid
+#1311,2026-03-07T01:21:00Z,John Silva,Cable Tray,5,29.00,145.00,USD,United States,web,paid
+#1312,2026-02-06T08:52:00Z,William Nguyen,Ergo Office Chair,1,289.00,289.00,USD,US,web,paid
+#1313,2026-03-30T03:33:00Z,David Williams,Monitor Arm Dual,1,129.00,1774.00,USD,United States,shopify_draft_order,paid
+#1313,2026-03-30T03:33:00Z,David Williams,Laser Printer M2,5,329.00,1774.00,USD,United States,web,paid
+#1314,2026-06-18T01:55:00Z,Susan Garcia,Standing Desk Frame,2,449.00,1027.00,USD,United States,web,paid
+#1314,2026-06-18T01:55:00Z,Susan Garcia,Monitor Arm Dual,1,129.00,1027.00,USD,United States,web,paid
+#1315,2025-09-06T11:49:00Z,Blue Harbor Cafe,Oak Desktop 160cm,2,199.00,398.00,USD,United States,shopify_draft_order,paid
+#1316,2025-03-03T10:35:00Z,Globex Industries Ltd,Cable Tray,3,29.00,236.00,USD,United States,web,paid
+#1316,2025-03-03T10:35:00Z,Globex Industries Ltd,Noise-Cancel Headset,1,149.00,236.00,USD,United States,pos,paid
+#1317,2025-05-18T22:31:00Z,Blue Harbor Cafe,Oak Desktop 160cm,2,199.00,398.00,USD,United States,shopify_draft_order,paid
+#1318,2026-09-06T14:18:00Z,William Rodriguez,Recycled Paper A4 (5 reams),1,24.00,471.00,USD,United States,pos,paid
+#1318,2026-09-06T14:18:00Z,William Rodriguez,Noise-Cancel Headset,3,149.00,471.00,USD,United States,web,refunded
+#1319,2025-09-02T15:49:00Z,Cyberdyne Systems Corp,Gel Pens (12),1,9.50,9.50,USD,United States,pos,paid
+#1320,2025-04-24T04:11:00Z,Michael Rossi,Monitor Arm Dual,1,129.00,578.00,USD,US,pos,paid
+#1320,2025-04-24T04:11:00Z,Michael Rossi,Standing Desk Frame,1,449.00,578.00,USD,US,shopify_draft_order,paid
+#1321,2026-01-11T06:41:00Z,John Brown,Webcam 4K,3,119.00,357.00,USD,USA,pos,paid
+#1322,2026-01-05T22:03:00Z,Carlos Johnson,USB-C Dock Pro,1,179.00,203.00,USD,US,shopify_draft_order,paid
+#1322,2026-01-05T22:03:00Z,Carlos Johnson,Recycled Paper A4 (5 reams),1,24.00,203.00,USD,US,web,paid
+#1323,2025-04-10T21:15:00Z,Cyberdyne Systems Corp,Oak Desktop 160cm,3,199.00,621.00,USD,United States,web,refunded
+#1323,2025-04-10T21:15:00Z,Cyberdyne Systems Corp,Recycled Paper A4 (5 reams),1,24.00,621.00,USD,United States,shopify_draft_order,paid
+#1324,2026-07-18T19:28:00Z,Carlos Williams,Webcam 4K,5,119.00,768.00,USD,United States,pos,paid
+#1324,2026-07-18T19:28:00Z,Carlos Williams,Noise-Cancel Headset,1,149.00,768.00,USD,United States,web,refunded
+#1324,2026-07-18T19:28:00Z,Carlos Williams,Recycled Paper A4 (5 reams),1,24.00,768.00,USD,United States,web,paid
+#1325,2025-09-18T01:18:00Z,Joseph Tanaka,Recycled Paper A4 (5 reams),5,24.00,319.00,USD,United States,shopify_draft_order,paid
+#1325,2025-09-18T01:18:00Z,Joseph Tanaka,Oak Desktop 160cm,1,199.00,319.00,USD,United States,web,paid
+#1326,2026-06-08T14:22:00Z,Wei Rodriguez,USB-C Dock Pro,1,179.00,179.00,USD,United States,web,paid
+#1327,2026-05-10T09:02:00Z,Mary Okafor,Gel Pens (12),1,9.50,78.50,USD,United States,shopify_draft_order,paid
+#1327,2026-05-10T09:02:00Z,Mary Okafor,Wireless Keyboard,1,69.00,78.50,USD,United States,pos,paid
+#1328,2026-09-09T16:02:00Z,David Tanaka,Gel Pens (12),1,9.50,9.50,USD,United States,web,paid
+#1329,2026-09-02T04:08:00Z,Cyberdyne Systems,Laser Printer M2,2,329.00,658.00,USD,Canada,web,paid
+#1330,2026-02-13T04:48:00Z,Wei Silva,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,Canada,pos,refunded
+#1331,2026-06-21T18:05:00Z,Cyberdyne Systems,Wireless Keyboard,1,69.00,69.00,USD,Canada,shopify_draft_order,paid
+#1332,2025-11-25T11:39:00Z,Aisha Rodriguez,Cable Tray,2,29.00,387.00,USD,United States,web,paid
+#1332,2025-11-25T11:39:00Z,Aisha Rodriguez,Laser Printer M2,1,329.00,387.00,USD,United States,shopify_draft_order,paid
+#1333,2025-03-29T22:51:00Z,"Initech, LLC",Laser Printer M2,2,329.00,658.00,USD,United States,shopify_draft_order,paid
+#1334,2026-07-05T19:46:00Z,Priya Garcia,Desk Lamp LED,1,45.00,461.00,USD,United States,web,paid
+#1334,2026-07-05T19:46:00Z,Priya Garcia,Webcam 4K,2,119.00,461.00,USD,United States,web,paid
+#1334,2026-07-05T19:46:00Z,Priya Garcia,Whiteboard 120x90,2,89.00,461.00,USD,United States,shopify_draft_order,paid
+#1335,2026-09-25T21:17:00Z,Linda Davis,Webcam 4K,1,119.00,208.00,USD,United States,shopify_draft_order,paid
+#1335,2026-09-25T21:17:00Z,Linda Davis,Whiteboard 120x90,1,89.00,208.00,USD,United States,web,paid
+#1336,2026-06-29T00:02:00Z,Blue Harbor Cafe,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,USA,pos,paid
+#1337,2025-06-10T07:32:00Z,Linda Cohen,Ergo Office Chair,2,289.00,578.00,USD,Canada,pos,paid
+#1338,2025-08-19T12:33:00Z,David Okafor,Gel Pens (12),2,9.50,436.00,USD,United States,pos,paid
+#1338,2025-08-19T12:33:00Z,David Okafor,Filing Cabinet 3-Drawer,1,239.00,436.00,USD,United States,shopify_draft_order,paid
+#1338,2025-08-19T12:33:00Z,David Okafor,Whiteboard 120x90,2,89.00,436.00,USD,United States,web,paid
+#1339,2026-10-31T09:44:00Z,Michael Cohen,Recycled Paper A4 (5 reams),1,24.00,621.00,USD,US,web,refunded
+#1339,2026-10-31T09:44:00Z,Michael Cohen,Oak Desktop 160cm,3,199.00,621.00,USD,US,web,paid
+#1340,2025-05-02T10:56:00Z,Jennifer Chen,Wireless Keyboard,2,69.00,1333.00,USD,Canada,shopify_draft_order,paid
+#1340,2025-05-02T10:56:00Z,Jennifer Chen,USB-C Dock Pro,3,179.00,1333.00,USD,Canada,web,paid
+#1340,2025-05-02T10:56:00Z,Jennifer Chen,Laser Printer M2,2,329.00,1333.00,USD,Canada,web,paid
+#1341,2026-09-19T07:43:00Z,Aisha Cohen,Standing Desk Frame,2,449.00,898.00,USD,United States,pos,paid
+#1342,2026-01-18T06:14:00Z,Aisha Patel,Cable Tray,5,29.00,145.00,USD,United States,shopify_draft_order,paid
+#1343,2025-03-09T15:44:00Z,John Cohen,Laser Printer M2,3,329.00,987.00,USD,US,pos,paid
+#1344,2026-06-22T14:29:00Z,Thomas Murphy,Ergo Office Chair,2,289.00,707.00,USD,United States,web,paid
+#1344,2026-06-22T14:29:00Z,Thomas Murphy,Monitor Arm Dual,1,129.00,707.00,USD,United States,pos,paid
+#1345,2025-07-14T09:29:00Z,Joseph Smith,USB-C Dock Pro,2,179.00,358.00,USD,Canada,web,paid
+#1346,2026-10-24T18:57:00Z,Priya Murphy,Oak Desktop 160cm,1,199.00,268.00,USD,United States,web,paid
+#1346,2026-10-24T18:57:00Z,Priya Murphy,Wireless Keyboard,1,69.00,268.00,USD,United States,web,paid
+#1347,2025-04-03T03:05:00Z,Karen Garcia,Laser Printer M2,2,329.00,658.00,USD,Canada,web,paid
+#1348,2026-06-08T10:36:00Z,Cyberdyne Systems Corp,Filing Cabinet 3-Drawer,1,239.00,438.00,USD,Canada,web,paid
+#1348,2026-06-08T10:36:00Z,Cyberdyne Systems Corp,Oak Desktop 160cm,1,199.00,438.00,USD,Canada,shopify_draft_order,paid
+#1349,2026-04-02T08:00:00Z,Initech,Filing Cabinet 3-Drawer,2,239.00,478.00,USD,United States,web,refunded
+#1350,2026-05-21T14:05:00Z,Aisha Patel,Ergo Office Chair,3,289.00,996.00,USD,United States,web,paid
+#1350,2026-05-21T14:05:00Z,Aisha Patel,Monitor Arm Dual,1,129.00,996.00,USD,United States,web,paid
+#1351,2025-02-07T01:06:00Z,Stark Supplies,Oak Desktop 160cm,1,199.00,199.00,USD,USA,shopify_draft_order,refunded
+#1352,2026-09-02T11:59:00Z,Patricia Brown,Cable Tray,1,29.00,29.00,USD,Canada,shopify_draft_order,paid
+#1353,2026-07-18T08:21:00Z,Mary Davis,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,Canada,web,refunded
+#1354,2025-03-01T22:38:00Z,Barbara Chen,Desk Lamp LED,2,45.00,407.00,USD,United States,shopify_draft_order,paid
+#1354,2025-03-01T22:38:00Z,Barbara Chen,USB-C Dock Pro,1,179.00,407.00,USD,United States,pos,paid
+#1354,2025-03-01T22:38:00Z,Barbara Chen,Wireless Keyboard,2,69.00,407.00,USD,United States,pos,paid
+#1355,2025-07-18T19:26:00Z,Globex Industries,Noise-Cancel Headset,1,149.00,149.00,USD,US,web,paid
+#1356,2026-10-18T17:20:00Z,GLOBEX INDUSTRIES,Standing Desk Frame,1,449.00,538.00,USD,United States,web,paid
+#1356,2026-10-18T17:20:00Z,GLOBEX INDUSTRIES,Whiteboard 120x90,1,89.00,538.00,USD,United States,web,paid
+#1357,2026-05-09T13:59:00Z,Sarah Tanaka,Filing Cabinet 3-Drawer,1,239.00,287.00,USD,United States,shopify_draft_order,paid
+#1357,2026-05-09T13:59:00Z,Sarah Tanaka,Recycled Paper A4 (5 reams),2,24.00,287.00,USD,United States,web,paid
+#1358,2025-12-29T20:34:00Z,Acme Corporation Inc.,Gel Pens (12),1,9.50,247.50,USD,USA,shopify_draft_order,paid
+#1358,2025-12-29T20:34:00Z,Acme Corporation Inc.,Webcam 4K,2,119.00,247.50,USD,USA,web,paid
+#1359,2026-02-28T09:13:00Z,John Silva,Oak Desktop 160cm,1,199.00,199.00,USD,United States,web,paid
+#1360,2026-05-28T16:19:00Z,Michael Miller,Oak Desktop 160cm,3,199.00,684.00,USD,Canada,web,paid
+#1360,2026-05-28T16:19:00Z,Michael Miller,Cable Tray,3,29.00,684.00,USD,Canada,web,paid
+#1361,2026-06-19T19:55:00Z,Michael Rossi,Laser Printer M2,3,329.00,987.00,USD,Canada,web,paid
+#1362,2025-11-16T06:18:00Z,Michael Silva,Noise-Cancel Headset,3,149.00,447.00,USD,United States,web,paid
+#1363,2025-06-02T17:20:00Z,Globex Industries Ltd,Desk Lamp LED,3,45.00,135.00,USD,United States,web,paid
+#1364,2025-03-14T00:30:00Z,Charles Silva,Ergo Office Chair,1,289.00,807.00,USD,United States,pos,refunded
+#1364,2025-03-14T00:30:00Z,Charles Silva,Standing Desk Frame,1,449.00,807.00,USD,United States,shopify_draft_order,paid
+#1364,2025-03-14T00:30:00Z,Charles Silva,Wireless Keyboard,1,69.00,807.00,USD,United States,shopify_draft_order,paid
+#1365,2026-07-01T02:52:00Z,Aisha Johnson,Desk Lamp LED,1,45.00,374.00,USD,United States,pos,paid
+#1365,2026-07-01T02:52:00Z,Aisha Johnson,Laser Printer M2,1,329.00,374.00,USD,United States,web,paid
+#1366,2026-09-24T21:21:00Z,Linda Patel,Webcam 4K,1,119.00,268.00,USD,Canada,pos,paid
+#1366,2026-09-24T21:21:00Z,Linda Patel,Noise-Cancel Headset,1,149.00,268.00,USD,Canada,shopify_draft_order,paid
+#1367,2026-09-11T03:20:00Z,Robert Patel,Standing Desk Frame,1,449.00,478.00,USD,US,pos,paid
+#1367,2026-09-11T03:20:00Z,Robert Patel,Cable Tray,1,29.00,478.00,USD,US,web,paid
+#1368,2026-01-29T10:34:00Z,Cyberdyne Systems,Oak Desktop 160cm,2,199.00,665.00,USD,United States,pos,paid
+#1368,2026-01-29T10:34:00Z,Cyberdyne Systems,Whiteboard 120x90,3,89.00,665.00,USD,United States,pos,paid
+#1369,2026-07-23T02:38:00Z,Aisha Rodriguez,Filing Cabinet 3-Drawer,2,239.00,478.00,USD,USA,pos,paid
+#1370,2025-03-04T21:09:00Z,Priya Brown,USB-C Dock Pro,1,179.00,179.00,USD,Canada,pos,paid
+#1371,2025-11-21T13:45:00Z,Joseph Smith,Noise-Cancel Headset,1,149.00,2403.50,USD,USA,web,paid
+#1371,2025-11-21T13:45:00Z,Joseph Smith,Standing Desk Frame,5,449.00,2403.50,USD,USA,web,paid
+#1371,2025-11-21T13:45:00Z,Joseph Smith,Gel Pens (12),1,9.50,2403.50,USD,USA,web,paid
+#1372,2026-01-03T18:25:00Z,ACME Corp,Desk Lamp LED,1,45.00,114.00,USD,United States,web,paid
+#1372,2026-01-03T18:25:00Z,ACME Corp,Wireless Keyboard,1,69.00,114.00,USD,United States,pos,paid
+#1373,2025-06-07T02:41:00Z,Kenji Martinez,Desk Lamp LED,3,45.00,135.00,USD,United States,pos,paid
+#1374,2025-03-28T22:38:00Z,Patricia Brown,Gel Pens (12),2,9.50,746.00,USD,US,shopify_draft_order,paid
+#1374,2025-03-28T22:38:00Z,Patricia Brown,Oak Desktop 160cm,2,199.00,746.00,USD,US,web,paid
+#1374,2025-03-28T22:38:00Z,Patricia Brown,Laser Printer M2,1,329.00,746.00,USD,US,web,refunded
+#1375,2025-10-03T01:36:00Z,Robert Rossi,Noise-Cancel Headset,1,149.00,149.00,USD,United States,pos,paid
+#1376,2025-10-14T23:42:00Z,Globex Industries Ltd,Standing Desk Frame,2,449.00,1554.00,USD,United States,shopify_draft_order,paid
+#1376,2025-10-14T23:42:00Z,Globex Industries Ltd,Whiteboard 120x90,2,89.00,1554.00,USD,United States,web,paid
+#1376,2025-10-14T23:42:00Z,Globex Industries Ltd,Filing Cabinet 3-Drawer,2,239.00,1554.00,USD,United States,pos,paid
+#1377,2026-04-26T09:18:00Z,Linda Cohen,Desk Lamp LED,5,45.00,225.00,USD,USA,shopify_draft_order,refunded
+#1378,2025-09-24T21:18:00Z,Jennifer Okafor,Gel Pens (12),1,9.50,298.50,USD,United States,web,paid
+#1378,2025-09-24T21:18:00Z,Jennifer Okafor,Ergo Office Chair,1,289.00,298.50,USD,United States,shopify_draft_order,paid
+#1379,2026-09-23T19:11:00Z,John Brown,Desk Lamp LED,1,45.00,731.00,USD,Canada,web,paid
+#1379,2026-09-23T19:11:00Z,John Brown,Oak Desktop 160cm,3,199.00,731.00,USD,Canada,web,paid
+#1379,2026-09-23T19:11:00Z,John Brown,Whiteboard 120x90,1,89.00,731.00,USD,Canada,web,paid
+#1380,2026-09-02T07:42:00Z,Blue Harbour Cafe,Whiteboard 120x90,1,89.00,89.00,USD,Canada,shopify_draft_order,paid
+#1381,2026-10-20T12:30:00Z,Joseph Cohen,Desk Lamp LED,5,45.00,225.00,USD,United States,web,paid
+#1382,2026-02-04T14:24:00Z,Cyberdyne Systems Corp,Recycled Paper A4 (5 reams),10,24.00,329.00,USD,United States,shopify_draft_order,paid
+#1382,2026-02-04T14:24:00Z,Cyberdyne Systems Corp,Whiteboard 120x90,1,89.00,329.00,USD,United States,shopify_draft_order,paid
+#1383,2025-10-04T23:15:00Z,Cyberdyne Systems,Gel Pens (12),1,9.50,38.50,USD,Canada,web,paid
+#1383,2025-10-04T23:15:00Z,Cyberdyne Systems,Cable Tray,1,29.00,38.50,USD,Canada,web,paid
+#1384,2025-03-11T07:46:00Z,Globex Industries,Monitor Arm Dual,1,129.00,129.00,USD,United States,web,paid
+#1385,2026-09-01T03:05:00Z,Mary Davis,Oak Desktop 160cm,2,199.00,605.00,USD,Canada,web,paid
+#1385,2026-09-01T03:05:00Z,Mary Davis,Wireless Keyboard,3,69.00,605.00,USD,Canada,web,paid
+#1386,2025-10-29T08:49:00Z,Patricia Brown,Webcam 4K,2,119.00,238.00,USD,USA,shopify_draft_order,paid
+#1387,2026-01-27T08:11:00Z,Priya Garcia,Laser Printer M2,5,329.00,1645.00,USD,USA,web,refunded
+#1388,2026-02-07T13:13:00Z,Priya Chen,Standing Desk Frame,2,449.00,1227.00,USD,United States,web,paid
+#1388,2026-02-07T13:13:00Z,Priya Chen,Laser Printer M2,1,329.00,1227.00,USD,United States,shopify_draft_order,paid
+#1389,2026-02-04T16:45:00Z,Carlos Martinez,Laser Printer M2,1,329.00,774.00,USD,United States,web,paid
+#1389,2026-02-04T16:45:00Z,Carlos Martinez,Webcam 4K,2,119.00,774.00,USD,United States,web,paid
+#1389,2026-02-04T16:45:00Z,Carlos Martinez,Wireless Keyboard,3,69.00,774.00,USD,United States,pos,paid
+#1390,2026-01-03T20:05:00Z,David Smith,Filing Cabinet 3-Drawer,5,239.00,1195.00,USD,Canada,web,paid
+#1391,2025-10-24T09:44:00Z,Acme Corporation Inc.,Standing Desk Frame,2,449.00,898.00,USD,Canada,shopify_draft_order,paid
+#1392,2025-05-24T17:41:00Z,Umbrella Retail Group,Recycled Paper A4 (5 reams),10,24.00,240.00,USD,United States,pos,paid
+#1393,2025-02-07T06:51:00Z,James Rossi,Recycled Paper A4 (5 reams),5,24.00,1107.00,USD,United States,web,refunded
+#1393,2025-02-07T06:51:00Z,James Rossi,Laser Printer M2,3,329.00,1107.00,USD,United States,web,paid
+#1394,2026-09-26T20:03:00Z,Robert Davis,Filing Cabinet 3-Drawer,1,239.00,1166.00,USD,United States,web,paid
+#1394,2026-09-26T20:03:00Z,Robert Davis,Cable Tray,1,29.00,1166.00,USD,United States,pos,refunded
+#1394,2026-09-26T20:03:00Z,Robert Davis,Standing Desk Frame,2,449.00,1166.00,USD,United States,web,paid
+#1395,2026-02-16T06:48:00Z,David Okafor,Oak Desktop 160cm,1,199.00,199.00,USD,United States,web,paid
+#1396,2026-07-21T20:39:00Z,ACME Corp,Oak Desktop 160cm,1,199.00,199.00,USD,United States,pos,paid
+#1397,2025-01-07T15:44:00Z,Sarah Smith,Oak Desktop 160cm,2,199.00,398.00,USD,United States,pos,paid
+#1398,2026-09-18T02:40:00Z,Joseph Davis,USB-C Dock Pro,1,179.00,477.00,USD,Canada,web,paid
+#1398,2026-09-18T02:40:00Z,Joseph Davis,Noise-Cancel Headset,2,149.00,477.00,USD,Canada,web,refunded
+#1399,2026-07-07T06:07:00Z,Michael Silva,Whiteboard 120x90,5,89.00,684.00,USD,United States,web,paid
+#1399,2026-07-07T06:07:00Z,Michael Silva,Filing Cabinet 3-Drawer,1,239.00,684.00,USD,United States,web,paid
+#1400,2026-10-23T14:02:00Z,Stark Supplies,Ergo Office Chair,10,289.00,2890.00,USD,Canada,web,paid
+#1401,2025-04-29T13:12:00Z,Blue Harbor Cafe,Webcam 4K,1,119.00,268.00,USD,United States,web,paid
+#1401,2025-04-29T13:12:00Z,Blue Harbor Cafe,Noise-Cancel Headset,1,149.00,268.00,USD,United States,web,paid
+#1402,2025-07-24T13:09:00Z,Blue Harbor Cafe,Gel Pens (12),1,9.50,9.50,USD,United States,pos,paid
+#1403,2025-05-20T04:02:00Z,Vandelay Import,Ergo Office Chair,1,289.00,1184.00,USD,United States,pos,paid
+#1403,2025-05-20T04:02:00Z,Vandelay Import,USB-C Dock Pro,5,179.00,1184.00,USD,United States,web,paid
+#1404,2026-09-11T17:54:00Z,Jennifer Okafor,Wireless Keyboard,3,69.00,207.00,USD,United States,pos,paid
+#1405,2026-08-29T23:55:00Z,John Brown,Noise-Cancel Headset,1,149.00,149.00,USD,Canada,web,refunded
+#1406,2025-02-15T12:30:00Z,Michael Davis,Desk Lamp LED,1,45.00,284.00,USD,United States,web,paid
+#1406,2025-02-15T12:30:00Z,Michael Davis,Filing Cabinet 3-Drawer,1,239.00,284.00,USD,United States,web,paid
+#1407,2025-08-12T09:10:00Z,Globex Industries Ltd,Filing Cabinet 3-Drawer,3,239.00,726.50,USD,United States,pos,paid
+#1407,2025-08-12T09:10:00Z,Globex Industries Ltd,Gel Pens (12),1,9.50,726.50,USD,United States,web,paid
+#1408,2026-10-11T10:33:00Z,Karen Kim,Wireless Keyboard,3,69.00,207.00,USD,US,web,paid
+#1409,2026-09-28T21:23:00Z,David Smith,Standing Desk Frame,1,449.00,587.00,USD,United States,shopify_draft_order,paid
+#1409,2026-09-28T21:23:00Z,David Smith,Wireless Keyboard,2,69.00,587.00,USD,United States,web,paid
+#1410,2025-07-29T23:48:00Z,Barbara Cohen,Desk Lamp LED,3,45.00,522.00,USD,Canada,shopify_draft_order,paid
+#1410,2025-07-29T23:48:00Z,Barbara Cohen,Monitor Arm Dual,3,129.00,522.00,USD,Canada,shopify_draft_order,paid
+#1411,2026-03-10T16:53:00Z,Vandelay Import,Desk Lamp LED,2,45.00,90.00,USD,United States,shopify_draft_order,paid
+#1412,2026-09-28T14:05:00Z,Carlos Kim,Webcam 4K,1,119.00,119.00,USD,United States,web,paid
+#1413,2025-06-18T06:33:00Z,Joseph Davis,Ergo Office Chair,5,289.00,1872.00,USD,United States,shopify_draft_order,paid
+#1413,2025-06-18T06:33:00Z,Joseph Davis,USB-C Dock Pro,2,179.00,1872.00,USD,United States,pos,paid
+#1413,2025-06-18T06:33:00Z,Joseph Davis,Wireless Keyboard,1,69.00,1872.00,USD,United States,shopify_draft_order,paid
+#1414,2025-03-06T10:41:00Z,Sarah Tanaka,Noise-Cancel Headset,2,149.00,956.00,USD,United States,pos,paid
+#1414,2025-03-06T10:41:00Z,Sarah Tanaka,Laser Printer M2,2,329.00,956.00,USD,United States,shopify_draft_order,refunded
+#1415,2025-11-10T01:09:00Z,Blue Harbour Cafe,Laser Printer M2,10,329.00,3290.00,USD,USA,web,paid
+#1416,2025-10-20T01:20:00Z,Initech,Laser Printer M2,1,329.00,508.00,USD,United States,web,paid
+#1416,2025-10-20T01:20:00Z,Initech,USB-C Dock Pro,1,179.00,508.00,USD,United States,shopify_draft_order,paid
+#1417,2026-01-17T00:25:00Z,Joseph Smith,Cable Tray,5,29.00,1989.00,USD,United States,shopify_draft_order,paid
+#1417,2026-01-17T00:25:00Z,Joseph Smith,Oak Desktop 160cm,1,199.00,1989.00,USD,United States,pos,paid
+#1417,2026-01-17T00:25:00Z,Joseph Smith,Laser Printer M2,5,329.00,1989.00,USD,United States,web,refunded
+#1418,2026-03-29T17:07:00Z,Blue Harbor Café,Wireless Keyboard,2,69.00,138.00,USD,United States,web,paid
+#1419,2026-01-01T08:12:00Z,Umbrella Retail Group Plc,Recycled Paper A4 (5 reams),5,24.00,120.00,USD,United States,web,paid
+#1420,2026-02-08T11:25:00Z,David Smith,Filing Cabinet 3-Drawer,1,239.00,239.00,USD,USA,pos,paid
+#1421,2025-01-13T02:13:00Z,Linda Silva,Laser Printer M2,5,329.00,1780.00,USD,US,shopify_draft_order,paid
+#1421,2025-01-13T02:13:00Z,Linda Silva,Desk Lamp LED,3,45.00,1780.00,USD,US,pos,paid
+#1422,2026-09-05T02:59:00Z,Blue Harbor Cafe,Cable Tray,1,29.00,616.00,USD,USA,web,paid
+#1422,2026-09-05T02:59:00Z,Blue Harbor Cafe,Wireless Keyboard,2,69.00,616.00,USD,USA,pos,refunded
+#1422,2026-09-05T02:59:00Z,Blue Harbor Cafe,Standing Desk Frame,1,449.00,616.00,USD,USA,web,paid
+#1423,2025-10-24T17:47:00Z,STARK SUPPLIES,Ergo Office Chair,3,289.00,867.00,USD,United States,web,paid
+#1424,2026-10-14T15:58:00Z,Wei Brown,Monitor Arm Dual,1,129.00,418.00,USD,United States,web,refunded
+#1424,2026-10-14T15:58:00Z,Wei Brown,Ergo Office Chair,1,289.00,418.00,USD,United States,shopify_draft_order,refunded
+#1425,2026-05-08T03:23:00Z,Aisha Patel,Gel Pens (12),1,9.50,9.50,USD,USA,shopify_draft_order,paid
+#1426,2026-08-19T01:17:00Z,Patricia Nguyen,Whiteboard 120x90,3,89.00,267.00,USD,United States,shopify_draft_order,paid
+#1427,2025-10-24T20:11:00Z,Kenji Patel,Gel Pens (12),1,9.50,38.50,USD,United States,shopify_draft_order,paid
+#1427,2025-10-24T20:11:00Z,Kenji Patel,Cable Tray,1,29.00,38.50,USD,United States,shopify_draft_order,paid
+#1428,2025-01-14T05:06:00Z,Blue Harbour Cafe,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,United States,web,paid
+#1429,2026-09-21T02:07:00Z,Barbara Cohen,Webcam 4K,1,119.00,408.00,USD,United States,shopify_draft_order,paid
+#1429,2026-09-21T02:07:00Z,Barbara Cohen,Ergo Office Chair,1,289.00,408.00,USD,United States,pos,refunded
+#1430,2025-12-17T22:09:00Z,Michael Williams,USB-C Dock Pro,1,179.00,1174.00,USD,United States,pos,paid
+#1430,2025-12-17T22:09:00Z,Michael Williams,Oak Desktop 160cm,5,199.00,1174.00,USD,United States,web,paid
+#1431,2025-02-13T08:02:00Z,Acme Corporation Inc.,Whiteboard 120x90,1,89.00,89.00,USD,United States,web,paid
+#1432,2026-09-09T00:05:00Z,Kenji Johnson,Desk Lamp LED,5,45.00,225.00,USD,Canada,shopify_draft_order,paid
+#1433,2026-09-20T00:33:00Z,Sarah Brown,Monitor Arm Dual,5,129.00,645.00,USD,US,web,paid
+#1434,2026-05-02T03:11:00Z,John Cohen,Wireless Keyboard,1,69.00,188.00,USD,Canada,web,paid
+#1434,2026-05-02T03:11:00Z,John Cohen,Webcam 4K,1,119.00,188.00,USD,Canada,web,paid
+#1435,2025-10-23T09:29:00Z,Vandelay Import,USB-C Dock Pro,10,179.00,1879.00,USD,United States,pos,paid
+#1435,2025-10-23T09:29:00Z,Vandelay Import,Whiteboard 120x90,1,89.00,1879.00,USD,United States,pos,paid
+#1436,2026-01-12T12:28:00Z,John Kim,Whiteboard 120x90,1,89.00,89.00,USD,Canada,web,paid
+#1437,2025-06-22T12:07:00Z,James Murphy,Wireless Keyboard,2,69.00,138.00,USD,United States,shopify_draft_order,refunded
+#1438,2026-08-31T21:38:00Z,Joseph Brown,Laser Printer M2,1,329.00,532.00,USD,United States,pos,paid
+#1438,2026-08-31T21:38:00Z,Joseph Brown,Recycled Paper A4 (5 reams),1,24.00,532.00,USD,United States,web,paid
+#1438,2026-08-31T21:38:00Z,Joseph Brown,USB-C Dock Pro,1,179.00,532.00,USD,United States,web,paid
+#1439,2025-07-03T19:06:00Z,Wei Rodriguez,Whiteboard 120x90,2,89.00,207.00,USD,United States,pos,paid
+#1439,2025-07-03T19:06:00Z,Wei Rodriguez,Cable Tray,1,29.00,207.00,USD,United States,shopify_draft_order,paid
+#1440,2026-05-18T01:27:00Z,Wei Rossi,Standing Desk Frame,1,449.00,656.00,USD,USA,pos,paid
+#1440,2026-05-18T01:27:00Z,Wei Rossi,Wireless Keyboard,3,69.00,656.00,USD,USA,web,paid
+#1441,2025-05-18T15:42:00Z,Priya Murphy,Recycled Paper A4 (5 reams),2,24.00,48.00,USD,United States,pos,paid
+#1442,2026-02-05T11:49:00Z,Sarah Garcia,Noise-Cancel Headset,2,149.00,826.00,USD,Canada,web,paid
+#1442,2026-02-05T11:49:00Z,Sarah Garcia,Ergo Office Chair,1,289.00,826.00,USD,Canada,pos,paid
+#1442,2026-02-05T11:49:00Z,Sarah Garcia,Filing Cabinet 3-Drawer,1,239.00,826.00,USD,Canada,pos,paid
+#1443,2026-01-01T09:37:00Z,Umbrella Retail Grp,Desk Lamp LED,1,45.00,45.00,USD,United States,shopify_draft_order,paid
+#1444,2025-12-12T13:36:00Z,Thomas Murphy,Wireless Keyboard,1,69.00,69.00,USD,United States,pos,refunded
+#1445,2026-01-22T03:44:00Z,Sarah Brown,Noise-Cancel Headset,2,149.00,1285.00,USD,US,shopify_draft_order,paid
+#1445,2026-01-22T03:44:00Z,Sarah Brown,Laser Printer M2,3,329.00,1285.00,USD,US,shopify_draft_order,paid
+#1446,2026-03-23T17:13:00Z,Kenji Patel,Ergo Office Chair,1,289.00,289.00,USD,US,pos,paid
+#1447,2026-10-02T02:36:00Z,Globex Industries,Laser Printer M2,1,329.00,536.00,USD,United States,shopify_draft_order,paid
+#1447,2026-10-02T02:36:00Z,Globex Industries,Wireless Keyboard,3,69.00,536.00,USD,United States,shopify_draft_order,paid
+#1448,2026-07-07T14:42:00Z,Robert Johnson,Oak Desktop 160cm,2,199.00,976.00,USD,Canada,web,refunded
+#1448,2026-07-07T14:42:00Z,Robert Johnson,Ergo Office Chair,2,289.00,976.00,USD,Canada,pos,paid
+#1449,2026-04-24T23:40:00Z,Wei Silva,Monitor Arm Dual,1,129.00,129.00,USD,USA,web,paid
+#1450,2026-02-25T13:17:00Z,Carlos Kim,Whiteboard 120x90,1,89.00,487.00,USD,Canada,pos,paid
+#1450,2026-02-25T13:17:00Z,Carlos Kim,Oak Desktop 160cm,2,199.00,487.00,USD,Canada,web,paid
+#1451,2025-07-16T17:27:00Z,Thomas Garcia,Webcam 4K,1,119.00,119.00,USD,United States,web,paid
+#1452,2025-05-20T05:41:00Z,Thomas Rodriguez,Desk Lamp LED,3,45.00,464.00,USD,Canada,web,paid
+#1452,2025-05-20T05:41:00Z,Thomas Rodriguez,Laser Printer M2,1,329.00,464.00,USD,Canada,shopify_draft_order,paid
+#1453,2025-04-03T18:47:00Z,David Okafor,Standing Desk Frame,2,449.00,898.00,USD,United States,shopify_draft_order,paid
+#1454,2025-04-03T23:24:00Z,Vandelay Import,Desk Lamp LED,10,45.00,579.00,USD,US,web,paid
+#1454,2025-04-03T23:24:00Z,Vandelay Import,Monitor Arm Dual,1,129.00,579.00,USD,US,web,paid
+#1455,2026-03-27T11:44:00Z,David Smith,Noise-Cancel Headset,1,149.00,242.00,USD,United States,web,paid
+#1455,2026-03-27T11:44:00Z,David Smith,Recycled Paper A4 (5 reams),1,24.00,242.00,USD,United States,pos,paid
+#1455,2026-03-27T11:44:00Z,David Smith,Wireless Keyboard,1,69.00,242.00,USD,United States,shopify_draft_order,paid
+#1456,2026-10-23T21:15:00Z,Joseph Cohen,Wireless Keyboard,1,69.00,69.00,USD,Canada,shopify_draft_order,paid
+#1457,2026-03-30T08:19:00Z,Carlos Martinez,Filing Cabinet 3-Drawer,3,239.00,717.00,USD,USA,shopify_draft_order,paid
+#1458,2026-10-09T08:55:00Z,James Cohen,Cable Tray,5,29.00,145.00,USD,Canada,pos,paid
+#1459,2025-09-25T00:48:00Z,Karen Miller,Whiteboard 120x90,1,89.00,89.00,USD,United States,pos,paid
+#1460,2026-10-06T16:45:00Z,Priya Murphy,Filing Cabinet 3-Drawer,1,239.00,446.00,USD,United States,shopify_draft_order,paid
+#1460,2026-10-06T16:45:00Z,Priya Murphy,Whiteboard 120x90,2,89.00,446.00,USD,United States,pos,paid
+#1460,2026-10-06T16:45:00Z,Priya Murphy,Cable Tray,1,29.00,446.00,USD,United States,shopify_draft_order,paid
+#1461,2025-10-16T12:53:00Z,Linda Patel,Monitor Arm Dual,5,129.00,2090.00,USD,United States,web,paid
+#1461,2025-10-16T12:53:00Z,Linda Patel,Ergo Office Chair,5,289.00,2090.00,USD,United States,pos,paid
+#1462,2025-09-26T08:09:00Z,CyberDyne Systems,Noise-Cancel Headset,1,149.00,149.00,USD,United States,web,paid
+#1463,2026-06-23T15:07:00Z,Patricia Brown,Monitor Arm Dual,1,129.00,129.00,USD,US,shopify_draft_order,paid
+#1464,2026-05-22T09:46:00Z,Carlos Patel,Wireless Keyboard,1,69.00,268.00,USD,Canada,shopify_draft_order,paid
+#1464,2026-05-22T09:46:00Z,Carlos Patel,Oak Desktop 160cm,1,199.00,268.00,USD,Canada,web,refunded
+#1465,2026-10-25T12:43:00Z,"Initech, LLC",Wireless Keyboard,3,69.00,207.00,USD,USA,shopify_draft_order,paid
+#1466,2025-02-23T19:45:00Z,Vandelay Imports Inc,Ergo Office Chair,1,289.00,527.00,USD,USA,shopify_draft_order,paid
+#1466,2025-02-23T19:45:00Z,Vandelay Imports Inc,Webcam 4K,2,119.00,527.00,USD,USA,shopify_draft_order,paid
+#1467,2026-07-27T10:56:00Z,INITECH LLC,Standing Desk Frame,1,449.00,449.00,USD,United States,pos,paid
+#1468,2025-09-24T08:47:00Z,"Initech, LLC",Wireless Keyboard,1,69.00,69.00,USD,US,shopify_draft_order,refunded
+#1469,2025-09-28T15:48:00Z,Sarah Davis,Recycled Paper A4 (5 reams),2,24.00,376.00,USD,United States,web,paid
+#1469,2025-09-28T15:48:00Z,Sarah Davis,Filing Cabinet 3-Drawer,1,239.00,376.00,USD,United States,web,paid
+#1469,2025-09-28T15:48:00Z,Sarah Davis,Whiteboard 120x90,1,89.00,376.00,USD,United States,pos,paid
+#1470,2026-03-23T11:45:00Z,Jennifer Rodriguez,Laser Printer M2,1,329.00,567.00,USD,United States,web,paid
+#1470,2026-03-23T11:45:00Z,Jennifer Rodriguez,Webcam 4K,2,119.00,567.00,USD,United States,shopify_draft_order,paid
+#1471,2026-08-23T18:11:00Z,James Rodriguez,Standing Desk Frame,1,449.00,449.00,USD,United States,pos,paid
+#1472,2025-12-03T18:59:00Z,Mary Davis,Filing Cabinet 3-Drawer,1,239.00,786.00,USD,United States,pos,paid
+#1472,2025-12-03T18:59:00Z,Mary Davis,Noise-Cancel Headset,1,149.00,786.00,USD,United States,shopify_draft_order,refunded
+#1472,2025-12-03T18:59:00Z,Mary Davis,Oak Desktop 160cm,2,199.00,786.00,USD,United States,web,paid
+#1473,2026-04-09T01:51:00Z,Robert Davis,Noise-Cancel Headset,1,149.00,178.00,USD,United States,pos,paid
+#1473,2026-04-09T01:51:00Z,Robert Davis,Cable Tray,1,29.00,178.00,USD,United States,pos,paid
+#1474,2025-07-02T06:10:00Z,Joseph Brown,Wireless Keyboard,1,69.00,69.00,USD,United States,web,paid
+#1475,2025-11-02T19:08:00Z,Thomas Garcia,Standing Desk Frame,3,449.00,1347.00,USD,USA,web,paid
+#1476,2026-05-03T11:39:00Z,Karen Rodriguez,Whiteboard 120x90,1,89.00,89.00,USD,Canada,web,paid
+#1477,2026-06-24T02:58:00Z,Kenji Rodriguez,USB-C Dock Pro,5,179.00,1293.00,USD,United States,shopify_draft_order,paid
+#1477,2026-06-24T02:58:00Z,Kenji Rodriguez,Oak Desktop 160cm,2,199.00,1293.00,USD,United States,pos,paid
+#1478,2026-08-06T13:26:00Z,Acme Corp.,Whiteboard 120x90,3,89.00,267.00,USD,United States,shopify_draft_order,paid
+#1479,2025-09-18T21:29:00Z,Wei Rossi,Oak Desktop 160cm,3,199.00,597.00,USD,United States,web,paid
+#1480,2025-11-01T08:21:00Z,Susan Miller,Filing Cabinet 3-Drawer,1,239.00,1263.00,USD,Canada,shopify_draft_order,paid
+#1480,2025-11-01T08:21:00Z,Susan Miller,Cable Tray,1,29.00,1263.00,USD,Canada,pos,paid
+#1480,2025-11-01T08:21:00Z,Susan Miller,Oak Desktop 160cm,5,199.00,1263.00,USD,Canada,web,paid
+#1481,2026-02-09T21:47:00Z,Blue Harbour Cafe,Laser Printer M2,2,329.00,2448.00,USD,Canada,shopify_draft_order,paid
+#1481,2026-02-09T21:47:00Z,Blue Harbour Cafe,USB-C Dock Pro,10,179.00,2448.00,USD,Canada,shopify_draft_order,paid
+#1482,2025-05-09T00:13:00Z,Acme Corp.,Oak Desktop 160cm,2,199.00,398.00,USD,USA,pos,paid
+#1483,2025-07-15T00:07:00Z,Jennifer Chen,Oak Desktop 160cm,2,199.00,398.00,USD,United States,pos,paid
+#1484,2026-04-28T18:53:00Z,Linda Jones,Ergo Office Chair,1,289.00,587.00,USD,United States,pos,paid
+#1484,2026-04-28T18:53:00Z,Linda Jones,Noise-Cancel Headset,2,149.00,587.00,USD,United States,pos,refunded
+#1485,2026-09-03T15:32:00Z,Thomas Murphy,Gel Pens (12),3,9.50,295.50,USD,United States,web,paid
+#1485,2026-09-03T15:32:00Z,Thomas Murphy,Whiteboard 120x90,3,89.00,295.50,USD,United States,web,paid
+#1486,2026-08-14T19:41:00Z,Cyberdyne Systems,Desk Lamp LED,1,45.00,45.00,USD,United States,web,paid
+#1487,2026-03-25T22:42:00Z,Vandelay Imports Inc,Webcam 4K,1,119.00,119.00,USD,US,pos,paid
+#1488,2026-10-31T09:44:00Z,Karen Garcia,Whiteboard 120x90,1,89.00,418.00,USD,Canada,pos,paid
+#1488,2026-10-31T09:44:00Z,Karen Garcia,Laser Printer M2,1,329.00,418.00,USD,Canada,pos,paid
+#1489,2025-11-07T08:22:00Z,Wei Rossi,Oak Desktop 160cm,3,199.00,1075.00,USD,United States,web,paid
+#1489,2025-11-07T08:22:00Z,Wei Rossi,Filing Cabinet 3-Drawer,2,239.00,1075.00,USD,United States,pos,paid
+#1490,2026-09-25T10:50:00Z,Sarah Okafor,Ergo Office Chair,3,289.00,867.00,USD,United States,shopify_draft_order,paid
+#1491,2026-06-12T03:06:00Z,Acme Corporation Inc.,Gel Pens (12),5,9.50,76.50,USD,Canada,web,paid
+#1491,2026-06-12T03:06:00Z,Acme Corporation Inc.,Cable Tray,1,29.00,76.50,USD,Canada,web,paid
+#1492,2026-10-08T22:28:00Z,Vandelay Imports,Laser Printer M2,5,329.00,1690.00,USD,Canada,shopify_draft_order,paid
+#1492,2026-10-08T22:28:00Z,Vandelay Imports,Desk Lamp LED,1,45.00,1690.00,USD,Canada,web,paid
+#1493,2025-01-07T05:05:00Z,William Silva,Desk Lamp LED,3,45.00,135.00,USD,United States,shopify_draft_order,paid
+#1494,2026-06-27T14:54:00Z,Cyberdyne Systems,Whiteboard 120x90,1,89.00,89.00,USD,USA,web,paid
+#1495,2025-03-28T12:48:00Z,Sarah Davis,Webcam 4K,2,119.00,238.00,USD,United States,web,paid
+#1496,2025-10-30T10:58:00Z,Joseph Smith,Filing Cabinet 3-Drawer,1,239.00,239.00,USD,Canada,web,paid
+#1497,2026-09-26T09:05:00Z,Robert Patel,Noise-Cancel Headset,1,149.00,149.00,USD,Canada,web,paid
+#1498,2026-07-08T20:10:00Z,STARK SUPPLIES,Webcam 4K,3,119.00,357.00,USD,United States,shopify_draft_order,paid
+#1499,2025-11-08T11:16:00Z,Priya Murphy,Noise-Cancel Headset,1,149.00,1047.00,USD,Canada,web,paid
+#1499,2025-11-08T11:16:00Z,Priya Murphy,Standing Desk Frame,2,449.00,1047.00,USD,Canada,shopify_draft_order,refunded
+#1500,2026-10-05T09:42:00Z,Aisha Cohen,Desk Lamp LED,2,45.00,109.00,USD,United States,web,paid
+#1500,2026-10-05T09:42:00Z,Aisha Cohen,Gel Pens (12),2,9.50,109.00,USD,United States,shopify_draft_order,paid
+#1501,2026-08-20T22:27:00Z,Patricia Brown,Standing Desk Frame,1,449.00,806.00,USD,United States,pos,paid
+#1501,2026-08-20T22:27:00Z,Patricia Brown,Webcam 4K,3,119.00,806.00,USD,United States,pos,paid
+#1502,2026-02-17T18:31:00Z,Joseph Tanaka,Laser Printer M2,5,329.00,1690.00,USD,US,pos,paid
+#1502,2026-02-17T18:31:00Z,Joseph Tanaka,Desk Lamp LED,1,45.00,1690.00,USD,US,web,paid
+#1503,2026-04-14T14:30:00Z,Michael Williams,Oak Desktop 160cm,5,199.00,995.00,USD,Canada,shopify_draft_order,paid
+#1504,2026-09-09T16:09:00Z,Vandelay Imports Inc,USB-C Dock Pro,10,179.00,1790.00,USD,United States,shopify_draft_order,paid
+#1505,2026-05-13T09:56:00Z,Cyberdyne Systems Corp,Oak Desktop 160cm,3,199.00,597.00,USD,USA,pos,paid
+#1506,2026-03-04T12:30:00Z,Susan Miller,Filing Cabinet 3-Drawer,1,239.00,248.50,USD,USA,pos,paid
+#1506,2026-03-04T12:30:00Z,Susan Miller,Gel Pens (12),1,9.50,248.50,USD,USA,pos,paid
+#1507,2025-11-30T12:21:00Z,James Cohen,Whiteboard 120x90,3,89.00,267.00,USD,United States,shopify_draft_order,paid
+#1508,2025-11-13T17:36:00Z,Globex Industries Ltd,Gel Pens (12),1,9.50,57.50,USD,USA,web,paid
+#1508,2025-11-13T17:36:00Z,Globex Industries Ltd,Recycled Paper A4 (5 reams),2,24.00,57.50,USD,USA,web,paid
+#1509,2026-08-17T01:31:00Z,Priya Tanaka,Ergo Office Chair,1,289.00,438.00,USD,United States,shopify_draft_order,paid
+#1509,2026-08-17T01:31:00Z,Priya Tanaka,Noise-Cancel Headset,1,149.00,438.00,USD,United States,shopify_draft_order,paid
+#1510,2026-07-09T13:43:00Z,Stark Supplies Co,Gel Pens (12),10,9.50,95.00,USD,United States,web,paid
+#1511,2025-03-01T08:24:00Z,"Initech, LLC",Webcam 4K,1,119.00,2044.00,USD,US,pos,paid
+#1511,2025-03-01T08:24:00Z,"Initech, LLC",Standing Desk Frame,3,449.00,2044.00,USD,US,pos,paid
+#1511,2025-03-01T08:24:00Z,"Initech, LLC",Ergo Office Chair,2,289.00,2044.00,USD,US,shopify_draft_order,paid
+#1512,2025-11-22T20:14:00Z,Michael Miller,Ergo Office Chair,5,289.00,1827.00,USD,United States,web,paid
+#1512,2025-11-22T20:14:00Z,Michael Miller,USB-C Dock Pro,2,179.00,1827.00,USD,United States,pos,paid
+#1512,2025-11-22T20:14:00Z,Michael Miller,Recycled Paper A4 (5 reams),1,24.00,1827.00,USD,United States,web,paid
+#1513,2025-05-26T13:58:00Z,Linda Jones,Ergo Office Chair,1,289.00,289.00,USD,United States,pos,refunded
+#1514,2025-10-24T08:53:00Z,Acme Corporation Inc.,Noise-Cancel Headset,2,149.00,776.00,USD,United States,shopify_draft_order,paid
+#1514,2025-10-24T08:53:00Z,Acme Corporation Inc.,Filing Cabinet 3-Drawer,2,239.00,776.00,USD,United States,web,paid
+#1515,2026-07-31T08:56:00Z,Globex Industries Ltd,Gel Pens (12),2,9.50,19.00,USD,Canada,shopify_draft_order,paid
+#1516,2026-10-13T21:20:00Z,Susan Miller,Laser Printer M2,5,329.00,1645.00,USD,United States,shopify_draft_order,paid
+#1517,2025-06-27T17:05:00Z,John Kim,Whiteboard 120x90,1,89.00,208.00,USD,Canada,pos,paid
+#1517,2025-06-27T17:05:00Z,John Kim,Webcam 4K,1,119.00,208.00,USD,Canada,shopify_draft_order,paid
+#1518,2026-09-08T06:28:00Z,ACME Corp,Desk Lamp LED,1,45.00,45.00,USD,United States,shopify_draft_order,paid
+#1519,2025-07-16T07:14:00Z,Joseph Smith,Noise-Cancel Headset,1,149.00,1085.00,USD,US,web,paid
+#1519,2025-07-16T07:14:00Z,Joseph Smith,Ergo Office Chair,2,289.00,1085.00,USD,US,pos,paid
+#1519,2025-07-16T07:14:00Z,Joseph Smith,USB-C Dock Pro,2,179.00,1085.00,USD,US,shopify_draft_order,refunded
+#1520,2026-05-28T04:47:00Z,Richard Rodriguez,USB-C Dock Pro,5,179.00,895.00,USD,United States,web,paid
+#1521,2025-10-08T14:00:00Z,Robert Johnson,Whiteboard 120x90,1,89.00,923.00,USD,Canada,pos,paid
+#1521,2025-10-08T14:00:00Z,Robert Johnson,Webcam 4K,5,119.00,923.00,USD,Canada,web,paid
+#1521,2025-10-08T14:00:00Z,Robert Johnson,Filing Cabinet 3-Drawer,1,239.00,923.00,USD,Canada,pos,paid
+#1522,2026-01-06T13:34:00Z,Umbrella Retail Grp,Ergo Office Chair,1,289.00,289.00,USD,United States,shopify_draft_order,paid
+#1523,2025-09-13T03:01:00Z,Carlos Kim,Cable Tray,1,29.00,29.00,USD,Canada,shopify_draft_order,paid
+#1524,2025-09-11T16:50:00Z,Vandelay Imports,Standing Desk Frame,3,449.00,1347.00,USD,US,pos,paid
+#1525,2026-10-03T22:04:00Z,ACME Corp,Ergo Office Chair,1,289.00,318.00,USD,United States,pos,paid
+#1525,2026-10-03T22:04:00Z,ACME Corp,Cable Tray,1,29.00,318.00,USD,United States,web,paid
+#1526,2026-07-27T13:14:00Z,Joseph Brown,Cable Tray,2,29.00,147.00,USD,United States,pos,paid
+#1526,2026-07-27T13:14:00Z,Joseph Brown,Whiteboard 120x90,1,89.00,147.00,USD,United States,web,paid
+#1527,2026-10-29T18:12:00Z,Patricia Brown,Ergo Office Chair,2,289.00,578.00,USD,United States,web,refunded
+#1528,2025-09-20T04:51:00Z,Charles Silva,Oak Desktop 160cm,1,199.00,199.00,USD,United States,pos,paid
+#1529,2026-10-30T09:38:00Z,Jennifer Chen,Noise-Cancel Headset,5,149.00,745.00,USD,United States,web,paid
+#1530,2025-09-01T06:12:00Z,Joseph Cohen,Monitor Arm Dual,1,129.00,158.00,USD,United States,pos,paid
+#1530,2025-09-01T06:12:00Z,Joseph Cohen,Cable Tray,1,29.00,158.00,USD,United States,shopify_draft_order,refunded
+#1531,2026-09-23T01:31:00Z,Richard Williams,Ergo Office Chair,2,289.00,578.00,USD,United States,web,paid
+#1532,2026-10-01T12:13:00Z,John Chen,Filing Cabinet 3-Drawer,5,239.00,1195.00,USD,US,shopify_draft_order,paid
+#1533,2025-03-17T06:40:00Z,Priya Chen,Cable Tray,1,29.00,178.00,USD,United States,web,paid
+#1533,2025-03-17T06:40:00Z,Priya Chen,Noise-Cancel Headset,1,149.00,178.00,USD,United States,web,paid
+#1534,2025-09-09T21:08:00Z,Stark Supplies Co,Cable Tray,5,29.00,145.00,USD,United States,shopify_draft_order,paid
+#1535,2025-11-09T16:51:00Z,John Silva,Webcam 4K,1,119.00,413.00,USD,Canada,web,paid
+#1535,2025-11-09T16:51:00Z,John Silva,Wireless Keyboard,1,69.00,413.00,USD,Canada,pos,paid
+#1535,2025-11-09T16:51:00Z,John Silva,Desk Lamp LED,5,45.00,413.00,USD,Canada,shopify_draft_order,refunded
+#1536,2026-09-23T10:15:00Z,Patricia Martinez,Cable Tray,1,29.00,29.00,USD,Canada,web,paid
+#1537,2026-09-22T14:11:00Z,John Silva,Noise-Cancel Headset,2,149.00,298.00,USD,United States,pos,paid
+#1538,2026-05-01T06:28:00Z,Thomas Murphy,Wireless Keyboard,1,69.00,456.00,USD,United States,web,paid
+#1538,2026-05-01T06:28:00Z,Thomas Murphy,Monitor Arm Dual,3,129.00,456.00,USD,United States,shopify_draft_order,paid
+#1539,2025-03-28T18:02:00Z,Blue Harbor Cafe,Gel Pens (12),1,9.50,9.50,USD,United States,pos,paid
+#1540,2026-03-19T00:11:00Z,Priya Martinez,USB-C Dock Pro,2,179.00,358.00,USD,United States,shopify_draft_order,paid
+#1541,2026-06-10T02:23:00Z,Stark Supplies Co,Monitor Arm Dual,1,129.00,129.00,USD,United States,shopify_draft_order,paid
+#1542,2025-10-09T22:47:00Z,David Okafor,USB-C Dock Pro,1,179.00,179.00,USD,USA,shopify_draft_order,paid
+#1543,2025-08-22T18:50:00Z,Aisha Patel,Laser Printer M2,2,329.00,658.00,USD,United States,pos,paid
+#1544,2025-03-29T17:01:00Z,Cyberdyne Systems Corp,Gel Pens (12),5,9.50,47.50,USD,United States,shopify_draft_order,paid
+#1545,2025-12-30T22:34:00Z,Robert Patel,Gel Pens (12),1,9.50,9.50,USD,Canada,web,paid
+#1546,2026-09-10T06:25:00Z,Carlos Martinez,Wireless Keyboard,1,69.00,69.00,USD,USA,web,paid
+#1547,2026-10-17T01:52:00Z,Globex Industries,Laser Printer M2,1,329.00,618.00,USD,United States,pos,paid
+#1547,2026-10-17T01:52:00Z,Globex Industries,Ergo Office Chair,1,289.00,618.00,USD,United States,web,paid
+#1548,2025-10-26T05:20:00Z,Acme Corporation Inc.,Wireless Keyboard,1,69.00,188.00,USD,United States,pos,paid
+#1548,2025-10-26T05:20:00Z,Acme Corporation Inc.,Webcam 4K,1,119.00,188.00,USD,United States,web,paid
+#1549,2025-07-31T05:38:00Z,CyberDyne Systems,USB-C Dock Pro,1,179.00,207.50,USD,Canada,pos,paid
+#1549,2025-07-31T05:38:00Z,CyberDyne Systems,Gel Pens (12),3,9.50,207.50,USD,Canada,web,paid
+#1550,2025-05-27T18:56:00Z,Thomas Silva,Laser Printer M2,2,329.00,658.00,USD,United States,web,paid
+#1551,2026-10-24T05:26:00Z,Susan Garcia,Webcam 4K,2,119.00,238.00,USD,United States,pos,paid
+#1552,2025-04-08T05:17:00Z,Richard Chen,Recycled Paper A4 (5 reams),2,24.00,227.00,USD,US,web,paid
+#1552,2025-04-08T05:17:00Z,Richard Chen,USB-C Dock Pro,1,179.00,227.00,USD,US,pos,paid
+#1553,2025-11-30T00:04:00Z,Umbrella Retail Group Plc,Whiteboard 120x90,2,89.00,223.00,USD,United States,pos,paid
+#1553,2025-11-30T00:04:00Z,Umbrella Retail Group Plc,Desk Lamp LED,1,45.00,223.00,USD,United States,pos,paid
+#1554,2025-01-11T23:29:00Z,Patricia Nguyen,Standing Desk Frame,1,449.00,449.00,USD,United States,web,paid
+#1555,2026-09-14T00:43:00Z,Cyberdyne Systems Corp,Laser Printer M2,1,329.00,329.00,USD,United States,web,paid
+#1556,2026-06-30T09:28:00Z,Richard Williams,Ergo Office Chair,1,289.00,289.00,USD,United States,pos,paid
+#1557,2025-09-13T00:21:00Z,Globex Industries Ltd,Whiteboard 120x90,1,89.00,1279.00,USD,United States,web,paid
+#1557,2025-09-13T00:21:00Z,Globex Industries Ltd,Webcam 4K,10,119.00,1279.00,USD,United States,web,paid
+#1558,2026-03-02T06:39:00Z,Priya Tanaka,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,United States,pos,paid
+#1559,2025-08-26T20:20:00Z,Richard Rodriguez,Monitor Arm Dual,1,129.00,129.00,USD,United States,web,paid
+#1560,2026-10-28T19:31:00Z,Umbrella Retail Group,Standing Desk Frame,3,449.00,1620.00,USD,United States,shopify_draft_order,paid
+#1560,2026-10-28T19:31:00Z,Umbrella Retail Group,Desk Lamp LED,5,45.00,1620.00,USD,United States,shopify_draft_order,paid
+#1560,2026-10-28T19:31:00Z,Umbrella Retail Group,Recycled Paper A4 (5 reams),2,24.00,1620.00,USD,United States,web,paid
+#1561,2026-05-09T23:14:00Z,Blue Harbour Cafe,Desk Lamp LED,10,45.00,450.00,USD,United States,web,paid
+#1562,2026-09-24T07:39:00Z,Umbrella Retail Group Plc,Oak Desktop 160cm,1,199.00,199.00,USD,United States,shopify_draft_order,paid
+#1563,2025-06-05T19:28:00Z,Susan Cohen,Noise-Cancel Headset,1,149.00,547.00,USD,USA,web,paid
+#1563,2025-06-05T19:28:00Z,Susan Cohen,Oak Desktop 160cm,2,199.00,547.00,USD,USA,pos,paid
+#1564,2025-01-25T17:03:00Z,William Silva,Whiteboard 120x90,2,89.00,494.00,USD,United States,pos,paid
+#1564,2025-01-25T17:03:00Z,William Silva,Monitor Arm Dual,2,129.00,494.00,USD,United States,shopify_draft_order,paid
+#1564,2025-01-25T17:03:00Z,William Silva,Cable Tray,2,29.00,494.00,USD,United States,pos,paid
+#1565,2025-05-09T02:27:00Z,Carlos Patel,USB-C Dock Pro,2,179.00,557.00,USD,United States,web,refunded
+#1565,2025-05-09T02:27:00Z,Carlos Patel,Oak Desktop 160cm,1,199.00,557.00,USD,United States,web,paid
+#1566,2025-10-20T15:05:00Z,Michael Cohen,Noise-Cancel Headset,1,149.00,696.00,USD,United States,pos,paid
+#1566,2025-10-20T15:05:00Z,Michael Cohen,Wireless Keyboard,1,69.00,696.00,USD,United States,pos,paid
+#1566,2025-10-20T15:05:00Z,Michael Cohen,Filing Cabinet 3-Drawer,2,239.00,696.00,USD,United States,pos,paid
+#1567,2025-11-04T09:29:00Z,"Initech, LLC",Recycled Paper A4 (5 reams),2,24.00,48.00,USD,United States,web,paid
+#1568,2025-07-20T11:31:00Z,Acme Corp.,Wireless Keyboard,10,69.00,690.00,USD,Canada,shopify_draft_order,paid
+#1569,2026-05-17T01:58:00Z,John Miller,Webcam 4K,2,119.00,238.00,USD,United States,web,paid
+#1570,2025-12-23T20:24:00Z,Kenji Jones,Desk Lamp LED,1,45.00,929.00,USD,Canada,web,paid
+#1570,2025-12-23T20:24:00Z,Kenji Jones,Monitor Arm Dual,5,129.00,929.00,USD,Canada,shopify_draft_order,refunded
+#1570,2025-12-23T20:24:00Z,Kenji Jones,Filing Cabinet 3-Drawer,1,239.00,929.00,USD,Canada,pos,paid
+#1571,2025-09-18T02:41:00Z,Karen Garcia,Wireless Keyboard,2,69.00,733.00,USD,United States,web,paid
+#1571,2025-09-18T02:41:00Z,Karen Garcia,Webcam 4K,5,119.00,733.00,USD,United States,web,paid
+#1572,2025-09-16T23:26:00Z,David Tanaka,Webcam 4K,3,119.00,402.00,USD,United States,shopify_draft_order,paid
+#1572,2025-09-16T23:26:00Z,David Tanaka,Desk Lamp LED,1,45.00,402.00,USD,United States,shopify_draft_order,paid
+#1573,2026-05-19T09:46:00Z,CyberDyne Systems,Oak Desktop 160cm,1,199.00,199.00,USD,United States,web,paid
+#1574,2026-05-14T06:11:00Z,Susan Miller,Desk Lamp LED,1,45.00,45.00,USD,United States,web,paid
+#1575,2026-02-23T05:05:00Z,Sarah Martinez,Wireless Keyboard,1,69.00,69.00,USD,US,web,paid
+#1576,2026-05-05T00:42:00Z,Linda Davis,Ergo Office Chair,1,289.00,1636.00,USD,United States,pos,refunded
+#1576,2026-05-05T00:42:00Z,Linda Davis,Standing Desk Frame,3,449.00,1636.00,USD,United States,shopify_draft_order,paid
+#1577,2026-09-11T07:23:00Z,William Silva,Wireless Keyboard,1,69.00,78.50,USD,USA,shopify_draft_order,paid
+#1577,2026-09-11T07:23:00Z,William Silva,Gel Pens (12),1,9.50,78.50,USD,USA,web,paid
+#1578,2025-05-23T07:23:00Z,STARK SUPPLIES,Whiteboard 120x90,2,89.00,178.00,USD,Canada,pos,paid
+#1579,2025-11-26T23:20:00Z,Michael Rossi,Monitor Arm Dual,1,129.00,148.00,USD,USA,web,paid
+#1579,2025-11-26T23:20:00Z,Michael Rossi,Gel Pens (12),2,9.50,148.00,USD,USA,pos,paid
+#1580,2025-10-28T02:19:00Z,Michael Davis,Recycled Paper A4 (5 reams),1,24.00,741.00,USD,United States,web,paid
+#1580,2025-10-28T02:19:00Z,Michael Davis,Filing Cabinet 3-Drawer,3,239.00,741.00,USD,United States,web,paid
+#1581,2025-08-05T22:01:00Z,Barbara Chen,Webcam 4K,1,119.00,119.00,USD,United States,pos,paid
+#1582,2026-05-19T19:04:00Z,Aisha Rossi,Wireless Keyboard,2,69.00,228.00,USD,USA,pos,paid
+#1582,2026-05-19T19:04:00Z,Aisha Rossi,Desk Lamp LED,2,45.00,228.00,USD,USA,web,paid
+#1583,2025-04-29T06:47:00Z,Vandelay Imports Inc,Gel Pens (12),5,9.50,1935.50,USD,United States,web,paid
+#1583,2025-04-29T06:47:00Z,Vandelay Imports Inc,Noise-Cancel Headset,10,149.00,1935.50,USD,United States,web,refunded
+#1583,2025-04-29T06:47:00Z,Vandelay Imports Inc,Oak Desktop 160cm,2,199.00,1935.50,USD,United States,web,paid
+#1584,2026-03-10T19:37:00Z,Kenji Martinez,Wireless Keyboard,1,69.00,69.00,USD,United States,pos,paid
+#1585,2025-11-13T22:36:00Z,Karen Okafor,Filing Cabinet 3-Drawer,1,239.00,239.00,USD,USA,shopify_draft_order,paid
+#1586,2025-12-08T01:59:00Z,Aisha Rossi,Oak Desktop 160cm,1,199.00,438.00,USD,Canada,web,paid
+#1586,2025-12-08T01:59:00Z,Aisha Rossi,Filing Cabinet 3-Drawer,1,239.00,438.00,USD,Canada,pos,paid
+#1587,2026-02-05T06:44:00Z,Sarah Smith,Wireless Keyboard,1,69.00,1416.00,USD,Canada,web,paid
+#1587,2026-02-05T06:44:00Z,Sarah Smith,Standing Desk Frame,3,449.00,1416.00,USD,Canada,pos,paid
+#1588,2026-08-15T06:13:00Z,Kenji Rodriguez,Monitor Arm Dual,2,129.00,303.00,USD,US,web,paid
+#1588,2026-08-15T06:13:00Z,Kenji Rodriguez,Desk Lamp LED,1,45.00,303.00,USD,US,pos,paid
+#1589,2025-04-09T16:41:00Z,Joseph Cohen,Wireless Keyboard,5,69.00,345.00,USD,United States,pos,paid
+#1590,2025-02-04T05:41:00Z,Joseph Smith,Cable Tray,5,29.00,235.00,USD,Canada,web,paid
+#1590,2025-02-04T05:41:00Z,Joseph Smith,Desk Lamp LED,2,45.00,235.00,USD,Canada,pos,paid
+#1591,2026-10-10T03:31:00Z,Michael Williams,Webcam 4K,1,119.00,167.00,USD,United States,pos,paid
+#1591,2026-10-10T03:31:00Z,Michael Williams,Recycled Paper A4 (5 reams),2,24.00,167.00,USD,United States,web,refunded
+#1592,2025-07-05T04:06:00Z,Wei Silva,Desk Lamp LED,3,45.00,135.00,USD,United States,web,paid
+#1593,2025-01-21T18:34:00Z,John Kim,Cable Tray,1,29.00,296.00,USD,United States,web,paid
+#1593,2025-01-21T18:34:00Z,John Kim,Whiteboard 120x90,3,89.00,296.00,USD,United States,web,paid
+#1594,2026-07-23T06:41:00Z,James Rossi,Recycled Paper A4 (5 reams),1,24.00,24.00,USD,United States,web,paid
+#1595,2025-06-25T01:33:00Z,Priya Brown,USB-C Dock Pro,1,179.00,405.00,USD,United States,shopify_draft_order,refunded
+#1595,2025-06-25T01:33:00Z,Priya Brown,Whiteboard 120x90,2,89.00,405.00,USD,United States,web,paid
+#1595,2025-06-25T01:33:00Z,Priya Brown,Recycled Paper A4 (5 reams),2,24.00,405.00,USD,United States,web,paid
+#1596,2025-02-07T06:37:00Z,Umbrella Retail Grp,Oak Desktop 160cm,3,199.00,597.00,USD,Canada,pos,paid
+#1597,2026-07-18T02:16:00Z,Karen Garcia,Desk Lamp LED,2,45.00,289.00,USD,United States,shopify_draft_order,paid
+#1597,2026-07-18T02:16:00Z,Karen Garcia,Oak Desktop 160cm,1,199.00,289.00,USD,United States,shopify_draft_order,refunded
+#1598,2026-10-26T10:50:00Z,Linda Williams,Ergo Office Chair,5,289.00,1445.00,USD,US,web,paid
+#1599,2025-10-04T02:23:00Z,Cyberdyne Systems Corp,Cable Tray,5,29.00,523.00,USD,United States,pos,paid
+#1599,2025-10-04T02:23:00Z,Cyberdyne Systems Corp,USB-C Dock Pro,1,179.00,523.00,USD,United States,pos,paid
+#1599,2025-10-04T02:23:00Z,Cyberdyne Systems Corp,Oak Desktop 160cm,1,199.00,523.00,USD,United States,web,paid
+#1600,2025-11-10T22:36:00Z,Mary Okafor,Recycled Paper A4 (5 reams),2,24.00,585.00,USD,United States,web,paid
+#1600,2025-11-10T22:36:00Z,Mary Okafor,USB-C Dock Pro,3,179.00,585.00,USD,United States,pos,paid
+#1601,2026-06-29T04:16:00Z,Robert Patel,Recycled Paper A4 (5 reams),2,24.00,48.00,USD,United States,web,paid
+#1602,2026-01-23T21:38:00Z,Vandelay Imports Inc,Laser Printer M2,1,329.00,329.00,USD,Canada,shopify_draft_order,paid
+#1603,2026-05-30T02:19:00Z,Sarah Rodriguez,Noise-Cancel Headset,3,149.00,447.00,USD,United States,web,paid
+#1604,2026-02-20T17:47:00Z,Acme Corp.,Desk Lamp LED,2,45.00,90.00,USD,United States,web,refunded
+#1605,2025-06-29T13:31:00Z,Linda Cohen,Noise-Cancel Headset,5,149.00,745.00,USD,USA,shopify_draft_order,paid
+#1606,2025-05-01T23:40:00Z,Wei Kim,Monitor Arm Dual,5,129.00,1540.00,USD,United States,web,paid
+#1606,2025-05-01T23:40:00Z,Wei Kim,USB-C Dock Pro,5,179.00,1540.00,USD,United States,pos,paid
+#1607,2025-12-31T00:22:00Z,Susan Garcia,Oak Desktop 160cm,1,199.00,417.00,USD,United States,web,paid
+#1607,2025-12-31T00:22:00Z,Susan Garcia,Wireless Keyboard,1,69.00,417.00,USD,United States,web,paid
+#1607,2025-12-31T00:22:00Z,Susan Garcia,Noise-Cancel Headset,1,149.00,417.00,USD,United States,web,paid
+#1608,2025-09-14T05:34:00Z,Susan Garcia,Standing Desk Frame,2,449.00,1227.00,USD,United States,web,paid
+#1608,2025-09-14T05:34:00Z,Susan Garcia,Laser Printer M2,1,329.00,1227.00,USD,United States,pos,paid
+#1609,2025-07-23T10:57:00Z,"Initech, LLC",Whiteboard 120x90,1,89.00,89.00,USD,United States,pos,paid
+#1610,2025-05-02T12:32:00Z,Kenji Martinez,Desk Lamp LED,3,45.00,374.00,USD,United States,web,paid
+#1610,2025-05-02T12:32:00Z,Kenji Martinez,Filing Cabinet 3-Drawer,1,239.00,374.00,USD,United States,web,paid
+#1611,2025-12-19T10:27:00Z,Susan Cohen,Desk Lamp LED,1,45.00,403.00,USD,United States,pos,paid
+#1611,2025-12-19T10:27:00Z,Susan Cohen,Ergo Office Chair,1,289.00,403.00,USD,United States,web,paid
+#1611,2025-12-19T10:27:00Z,Susan Cohen,Wireless Keyboard,1,69.00,403.00,USD,United States,web,paid
+#1612,2025-09-11T03:44:00Z,Aisha Patel,Gel Pens (12),1,9.50,606.50,USD,Canada,web,paid
+#1612,2025-09-11T03:44:00Z,Aisha Patel,Oak Desktop 160cm,3,199.00,606.50,USD,Canada,web,paid
+#1613,2026-02-15T19:12:00Z,Jennifer Chen,Ergo Office Chair,1,289.00,289.00,USD,United States,shopify_draft_order,paid
+#1614,2025-08-16T09:07:00Z,Robert Tanaka,USB-C Dock Pro,5,179.00,895.00,USD,Canada,pos,paid
+#1615,2025-07-06T08:58:00Z,Vandelay Imports,Wireless Keyboard,1,69.00,467.00,USD,United States,shopify_draft_order,paid
+#1615,2025-07-06T08:58:00Z,Vandelay Imports,Oak Desktop 160cm,2,199.00,467.00,USD,United States,web,paid
+#1616,2025-05-14T18:33:00Z,Aisha Silva,Monitor Arm Dual,1,129.00,307.00,USD,Canada,web,paid
+#1616,2025-05-14T18:33:00Z,Aisha Silva,Whiteboard 120x90,2,89.00,307.00,USD,Canada,web,refunded
+#1617,2025-05-04T14:59:00Z,Linda Johnson,Recycled Paper A4 (5 reams),2,24.00,48.00,USD,United States,shopify_draft_order,paid
+#1618,2025-06-07T11:28:00Z,STARK SUPPLIES,Standing Desk Frame,1,449.00,518.00,USD,USA,web,paid
+#1618,2025-06-07T11:28:00Z,STARK SUPPLIES,Wireless Keyboard,1,69.00,518.00,USD,USA,shopify_draft_order,paid
+#1619,2025-10-24T12:31:00Z,Linda Johnson,Filing Cabinet 3-Drawer,5,239.00,1219.00,USD,Canada,pos,paid
+#1619,2025-10-24T12:31:00Z,Linda Johnson,Recycled Paper A4 (5 reams),1,24.00,1219.00,USD,Canada,pos,paid
+#1620,2026-09-14T22:00:00Z,INITECH LLC,Cable Tray,1,29.00,101.00,USD,United States,shopify_draft_order,paid
+#1620,2026-09-14T22:00:00Z,INITECH LLC,Recycled Paper A4 (5 reams),3,24.00,101.00,USD,United States,web,paid
