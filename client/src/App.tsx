@@ -25,6 +25,7 @@ import Ask from "@/pages/Ask";
 import AiProviders, { AppAiSettings } from "@/pages/AiProviders";
 import SettingsPage from "@/pages/Settings";
 import ReportView from "@/pages/Report";
+import { MenuBridge } from "@/components/MenuBridge";
 
 function ProjectRoutes() {
   return (
@@ -82,6 +83,7 @@ function ReportScope() {
 function Root() {
   return (
     <Router hook={useHashLocation}>
+      <MenuBridge />
       <Switch>
         <Route path="/report/:pid/:dash?" component={ReportScope} />
         <Route path="/p/:pid" nest component={ProjectScope} />

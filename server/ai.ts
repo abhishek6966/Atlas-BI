@@ -322,8 +322,16 @@ export interface ChatOut {
 }
 
 async function chatRaw(p: ProviderDef, key: string, conn: { baseUrl?: string; region?: string }, model: string, system: string, user: string, maxTokens: number, json: boolean): Promise<ChatOut> {
+  const out = await chatRawOnce(p, key, conn, model, system, user, maxTokens, json);
+  // Large output budgets (AI planning asks for 8k) are refused by some older models: retry within their cap.
+  if (!out.ok && maxTokens > 4096 && /max[_ ]?(completion[_ ]?)?tokens|maxOutputTokens|output tokens|too large|maximum/i.test(String((out as any).raw || out.error || "")))
+    return chatRawOnce(p, key, conn, model, system, user, 4096, json);
+  return out;
+}
+
+async function chatRawOnce(p: ProviderDef, key: string, conn: { baseUrl?: string; region?: string }, model: string, system: string, user: string, maxTokens: number, json: boolean): Promise<ChatOut> {
   const base = baseFor(p, conn);
-  const fail = (s: number, t: string): ChatOut => ({ ok: false, text: "", inputTokens: 0, outputTokens: 0, error: s === 0 ? t : explainHttp(s, t, p.name) });
+  const fail = (s: number, t: string): ChatOut => Object.assign({ ok: false, text: "", inputTokens: 0, outputTokens: 0, error: s === 0 ? t : explainHttp(s, t, p.name) }, { raw: s === 400 ? String(t).slice(0, 2000) : "" }) as ChatOut;
   if (p.style === "anthropic") {
     const r = await http(`${base}/messages`, { method: "POST", headers: { ...authHeaders(p, key), "content-type": "application/json" }, body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] }) }, 90000);
     if (!r.ok) return fail(r.status, r.text);
@@ -498,12 +506,141 @@ export async function runTask(ws: Workspace, task: AiTask, system: string, user:
 }
 
 export function parseJsonLoose(text: string): any {
-  const t = text.trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  const t = String(text ?? "").trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
   try {
     return JSON.parse(t);
   } catch {
-    const m = t.match(/[\[{][\s\S]*[\]}]/);
-    if (m) return JSON.parse(m[0]);
-    throw new Error("Model did not return valid JSON.");
+    try {
+      return JSON.parse(repairJson(t));
+    } catch {
+      throw new Error("Model did not return valid JSON.");
+    }
   }
+}
+
+/**
+ * Turn almost-JSON from a model into JSON: strips markdown fences and prose around the outermost
+ * object/array, drops comments, trailing and doubled commas, adds missing commas between adjacent
+ * values, escapes raw newlines/control characters (and stray inner quotes) inside strings, and closes
+ * a reply that was cut off at the token limit (backing off to the last complete element when needed).
+ * Returns a string that JSON.parse accepts, or throws.
+ */
+export function repairJson(text: string): string {
+  const t0 = String(text ?? "").replace(/```(?:json|JSON)?/g, "");
+  const start = t0.search(/[[{]/);
+  if (start < 0) throw new Error("No JSON object in the reply.");
+  const t = t0.slice(start);
+  let out = "";
+  const stack: string[] = [];
+  const cuts: { len: number; stack: string[] }[] = [];
+  let inStr = false;
+  let esc = false;
+  let strIsKey = false;
+  let afterKey = false;
+  let done = false;
+  const lastSig = () => {
+    for (let i = out.length - 1; i >= 0; i--) if (!/\s/.test(out[i])) return out[i];
+    return "";
+  };
+  for (let i = 0; i < t.length && !done; i++) {
+    const c = t[i];
+    if (inStr) {
+      if (esc) { out += c; esc = false; continue; }
+      if (c === "\\") { out += c; esc = true; continue; }
+      if (c === '"') {
+        const nx = (t.slice(i + 1).match(/^\s*([\s\S])/) || [])[1] || "";
+        // A quote that cannot end the string (followed by a letter etc.) is an unescaped inner quote.
+        if (nx && !/[,:}\]"/]/.test(nx)) { out += '\\"'; continue; }
+        out += c;
+        inStr = false;
+        if (strIsKey) afterKey = true;
+        continue;
+      }
+      if (c === "\n") out += "\\n";
+      else if (c === "\r") out += "\\r";
+      else if (c === "\t") out += "\\t";
+      else if (c < " ") out += " ";
+      else out += c;
+      continue;
+    }
+    if (/\s/.test(c)) { out += c; continue; }
+    if (c === "/" && t[i + 1] === "/") { while (i < t.length && t[i] !== "\n") i++; continue; }
+    if (c === "/" && t[i + 1] === "*") { const e = t.indexOf("*/", i + 2); i = e < 0 ? t.length : e + 1; continue; }
+    if (c === "}" || c === "]") {
+      if (!stack.length) break;
+      out = out.replace(/[\s,]*$/, "");
+      if (out.endsWith(":")) out += "null";
+      out += stack.pop();
+      afterKey = false;
+      if (!stack.length) done = true;
+      continue;
+    }
+    if (c === ",") {
+      const ls = lastSig();
+      if (ls === "," || ls === "{" || ls === "[" || ls === ":" || !stack.length) continue;
+      cuts.push({ len: out.length, stack: [...stack] });
+      out += c;
+      continue;
+    }
+    if (c === ":") {
+      if (afterKey) { out += c; afterKey = false; }
+      continue;
+    }
+    // the start of a value (or a key)
+    if (stack.length) {
+      const ls = lastSig();
+      if (afterKey) { out += ":"; afterKey = false; }
+      else if (ls && !"{[,:".includes(ls)) { cuts.push({ len: out.length, stack: [...stack] }); out += ","; }
+    }
+    if (c === "{" || c === "[") { stack.push(c === "{" ? "}" : "]"); out += c; continue; }
+    if (c === '"') {
+      const ls = lastSig();
+      strIsKey = stack[stack.length - 1] === "}" && (ls === "{" || ls === ",");
+      inStr = true;
+      out += c;
+      continue;
+    }
+    if (c === "'") {
+      // single-quoted string: rewrite as a double-quoted one
+      const e = t.indexOf("'", i + 1);
+      const body = t.slice(i + 1, e < 0 ? t.length : e);
+      const ls = lastSig();
+      strIsKey = stack[stack.length - 1] === "}" && (ls === "{" || ls === ",");
+      out += JSON.stringify(body);
+      if (strIsKey) afterKey = true;
+      i = e < 0 ? t.length : e;
+      continue;
+    }
+    const m = t.slice(i).match(/^(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|NaN|Infinity|undefined)/);
+    if (m) {
+      out += /^(NaN|Infinity|undefined)$/.test(m[1]) ? "null" : m[1];
+      i += m[1].length - 1;
+      continue;
+    }
+    // bare word: a key or value the model forgot to quote
+    const w = t.slice(i).match(/^[A-Za-z_$][\w$-]*/);
+    if (w) {
+      const ls = lastSig();
+      const isKey = stack[stack.length - 1] === "}" && (ls === "{" || ls === ",");
+      out += JSON.stringify(w[0]);
+      if (isKey) afterKey = true;
+      i += w[0].length - 1;
+      continue;
+    }
+    // anything else outside a string is noise
+  }
+  if (inStr) { if (esc) out = out.slice(0, -1); out += '"'; }
+  const close = (o: string, st: string[]) => {
+    o = o.replace(/[\s,]*$/, "");
+    if (o.endsWith(":")) o += "null";
+    return o + [...st].reverse().join("");
+  };
+  const tryParse = (s: string) => { try { JSON.parse(s); return true; } catch { return false; } };
+  const full = close(out, stack);
+  if (tryParse(full)) return full;
+  for (let k = cuts.length - 1, n = 0; k >= 0 && n < 200; k--, n++) {
+    const s = close(out.slice(0, cuts[k].len), cuts[k].stack);
+    if (tryParse(s)) return s;
+  }
+  throw new Error("The reply could not be repaired into JSON.");
 }

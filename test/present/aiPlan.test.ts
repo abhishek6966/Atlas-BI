@@ -374,3 +374,82 @@ test("narrative check: only numbers the engine produced survive", () => {
   ]);
   assert.deepEqual(r.dropped, ["Revenue doubled to 5,000,000."]);
 });
+
+test("malformed and truncated AI JSON is repaired before parsing", async () => {
+  const { parseJsonLoose, repairJson } = await import("../../server/ai.ts");
+  // markdown fence + prose + trailing commas
+  assert.deepEqual(
+    parseJsonLoose(
+      'Here you go:\n```json\n{"a": [1, 2,], "b": {"c": "d",},}\n```\nThanks',
+    ),
+    { a: [1, 2], b: { c: "d" } },
+  );
+  // missing commas between adjacent objects / elements, raw newline inside a string, comments
+  assert.deepEqual(
+    parseJsonLoose(
+      '{"cols": [{"x": 1} {"x": 2}], "s": "line one\nline two" // note\n "n": [1 2 3]}',
+    ),
+    { cols: [{ x: 1 }, { x: 2 }], s: "line one\nline two", n: [1, 2, 3] },
+  );
+  // cut off at the token limit inside a string, inside an array and after a key
+  const cut = parseJsonLoose(
+    '{"domain": "B2B", "columns": [{"model": "m1", "column": "amount"}, {"model": "m1", "colu',
+  );
+  assert.equal(cut.domain, "B2B");
+  assert.equal(cut.columns[0].column, "amount");
+  assert.deepEqual(parseJsonLoose('{"a": 1, "b": [1, 2'), { a: 1, b: [1, 2] });
+  assert.deepEqual(parseJsonLoose('{"a": 1, "b":'), { a: 1, b: null });
+  // the exact failure users saw: an array element followed by a stray token
+  assert.deepEqual(
+    parseJsonLoose(
+      '{"priorities": ["Revenue mix" "Client concentration"], "x": true}',
+    ),
+    { priorities: ["Revenue mix", "Client concentration"], x: true },
+  );
+  // unescaped inner quotes
+  assert.deepEqual(parseJsonLoose('{"m": "the "Closed Won" stage"}'), {
+    m: 'the "Closed Won" stage',
+  });
+  assert.throws(() => repairJson("no json here"));
+});
+
+test("AI planning retries once with a compact-JSON request when the first reply is unusable", async () => {
+  let planCalls = 0;
+  let retrySystem = "";
+  aiPlanHooks.llm = async (system, user) => {
+    if (/findings narrative/.test(system))
+      return { text: '{"sentences": []}', provider: "stub", model: "stub-1" };
+    planCalls++;
+    if (planCalls === 1)
+      return {
+        text: "I am sorry, here is the plan in words only.",
+        provider: "stub",
+        model: "stub-1",
+      };
+    retrySystem = system;
+    const id = JSON.parse(user).tables[0].model;
+    return {
+      text: JSON.stringify({
+        domain: "B2B orders",
+        business_summary: "Orders.",
+        columns: [
+          {
+            model: id,
+            column: "amount",
+            label: "Order value",
+            role: "measure",
+          },
+        ],
+        priorities: ["Regional mix"],
+      }),
+      provider: "stub",
+      model: "stub-1",
+    };
+  };
+  const ws = await analyse("Retry Co");
+  aiPlanHooks.llm = undefined;
+  const step = ws.analysis.steps.find((s: any) => s.key === "ai");
+  assert.equal(planCalls, 2);
+  assert.match(retrySystem, /compact, valid JSON/);
+  assert.equal(step.status, "done", step.detail);
+});

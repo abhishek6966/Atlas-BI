@@ -4,8 +4,9 @@ import multer from "multer";
 import path from "node:path";
 import crypto from "node:crypto";
 import type { AiConnection, AiTask, AiUsage, AuditEvent, Dashboard, DataModel, Dataset, Metric, ModelBuild, SourceFile, Workspace } from "@shared/schema";
-import { distinctValues, runKpi, runQuery } from "@shared/engine";
+import { TIME_DIM, distinctValues, runKpi, runQuery } from "@shared/engine";
 import { naturalOrder } from "./present/explore";
+import { delAskHistory, getAskHistory, listAskHistory, putAskHistory } from "./db";
 import { DATA_DIR, audit, del, delSecret, delWorkspace, deleteRows, get, getRows, list, newId, put, putSecret, getSecret } from "./db";
 import { limits } from "./config";
 import { canSee, ownerFrom } from "./security/session";
@@ -17,8 +18,9 @@ import { MODEL_TEMPLATES, instantiateTemplate, modelFromDataset } from "./templa
 import { seedDemo, newWorkspace } from "./seed";
 import { PROVIDERS, TASKS, appScopeId, appWorkspace, autoAssign, detectProvider, getAssignments, monthUsage, pinAssignment, providerDef, sanitizeKey, testKey } from "./ai";
 import { encryptSecret, decryptSecret, keyHint } from "./crypto";
-import { ask, generateDashboard, insights, mapWithAi, templateDashboard } from "./aiTasks";
+import { ask, askMeta, assistQuestion, generateDashboard, insights, mapWithAi, runPlan, templateDashboard, type AskReply } from "./aiTasks";
 import { chartSuggestions } from "./present/chartSelect";
+import { widgetQuery } from "@shared/chartSelect";
 import { buildDashboardHtml } from "./exportHtml";
 import { registerProjectRoutes } from "./projectRoutes";
 
@@ -338,21 +340,117 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const staged = /stage|status|phase|outcome|step|state|pipeline|funnel|result/i.test(`${field} ${flabel}`) && naturalOrder(sorted.map((value) => ({ value, n: counts.get(value) || 0 })), field, rows0, prob);
     res.json(staged ? [...staged, ...sorted.filter((v) => !staged.includes(v))] : sorted);
   }));
+  /** The JSON the Ask page shows for one answer (the shape it has always had). */
+  const askPayload = (ws: Workspace, a: AskReply) => {
+    if (a.answer) {
+      const { answer, ...head } = a;
+      return { ...head, ...answer, spec: answer.spec, via: a.via, note: a.note, title: a.title, explanation: a.explanation };
+    }
+    if (a.chart === "text") return { ...a, result: null, kpi: null };
+    const m = get<DataModel>("model", a.spec.modelId, ws.id)!;
+    const mm = metricMap(ws.id);
+    const result = a.chart === "kpi" ? null : runQuery(modelRows(m.id), m, mm, a.spec);
+    const kpi = a.chart === "kpi" ? runKpi(modelRows(m.id), m, mm, a.spec.metrics[0], a.spec.filters, a.spec.dateRange) : null;
+    return { ...a, result, kpi };
+  };
+  /** Save (or update) an answer in the project's question history. */
+  const remember = (ws: Workspace, question: string, payload: any, opts: { id?: string; manual?: boolean } = {}) => {
+    const prev = opts.id ? getAskHistory(opts.id, ws.id) : undefined;
+    const now = new Date().toISOString();
+    const e = putAskHistory({
+      id: prev?.id || newId("ask"), workspaceId: ws.id, question: question.slice(0, 500), at: prev?.at || now, updatedAt: prev ? now : undefined,
+      answer: { ...payload, manual: opts.manual ?? prev?.answer?.manual ?? false },
+    });
+    return { ...e.answer, historyId: e.id, savedAt: e.at, updatedAt: e.updatedAt };
+  };
   app.post("/api/ws/:wsId/ask", h(async (req, res) => {
     rateLimit(`ai:${owner(req, res)}`, limits().aiPerHour);
     const q = String(req.body.question || "").trim();
     if (q.length < 3) throw new Error("Type a question.");
-    const a = await ask(req.ws, q.slice(0, 500));
-    if (a.answer) {
-      const { answer, ...head } = a;
-      return res.json({ ...head, ...answer, spec: answer.spec, via: a.via, note: a.note, title: a.title, explanation: a.explanation });
+    const payload = askPayload(req.ws, await ask(req.ws, q.slice(0, 500)));
+    if (req.body.save === false) return res.json(payload);
+    res.json(remember(req.ws, q, payload));
+  }));
+  // Saved questions: list (light), open one (full answer, no re-asking), delete, re-run on current data.
+  app.get("/api/ws/:wsId/ask/history", h((req, res) => res.json(listAskHistory(req.ws.id).map((e) => ({
+    id: e.id, question: e.question, at: e.at, updatedAt: e.updatedAt, title: e.answer?.title, chart: e.answer?.chart, manual: !!e.answer?.manual,
+    kpi: e.answer?.kpi && e.answer.kpi.value != null ? { value: e.answer.kpi.value, format: e.answer.kpi.format } : undefined,
+  })))));
+  app.get("/api/ws/:wsId/ask/history/:id", h((req, res) => {
+    const e = getAskHistory(req.params.id, req.ws.id);
+    if (!e) throw notFound("Saved question");
+    res.json({ ...e.answer, historyId: e.id, savedAt: e.at, updatedAt: e.updatedAt, question: e.question });
+  }));
+  app.delete("/api/ws/:wsId/ask/history/:id", h((req, res) => { delAskHistory(req.params.id, req.ws.id); res.json({ ok: true }); }));
+  app.delete("/api/ws/:wsId/ask/history", h((req, res) => { for (const e of listAskHistory(req.ws.id)) delAskHistory(e.id, req.ws.id); res.json({ ok: true }); }));
+  app.post("/api/ws/:wsId/ask/history/:id/rerun", h(async (req, res) => {
+    const e = getAskHistory(req.params.id, req.ws.id);
+    if (!e) throw notFound("Saved question");
+    let reply: AskReply;
+    if (e.answer?.manual && e.answer?.plan) reply = runPlan(req.ws, e.answer.plan);
+    else {
+      rateLimit(`ai:${owner(req, res)}`, limits().aiPerHour);
+      reply = await ask(req.ws, e.question);
     }
-    if (a.chart === "text") return res.json({ ...a, result: null, kpi: null });
-    const m = get<DataModel>("model", a.spec.modelId, req.ws.id)!;
+    res.json({ ...remember(req.ws, e.question, askPayload(req.ws, reply), { id: e.id }), question: e.question });
+  }));
+  // "Edit & run query": execute an edited plan deterministically and keep it in history.
+  app.post("/api/ws/:wsId/ask/run", h((req, res) => {
+    const plan = req.body?.plan;
+    if (!plan || typeof plan !== "object") throw new Error("Send a query plan to run.");
+    const payload = askPayload(req.ws, runPlan(req.ws, plan));
+    const question = String(req.body.question || (payload as any).title || "Custom query").trim();
+    res.json({ ...remember(req.ws, question, payload, { id: req.body.historyId ? String(req.body.historyId) : undefined, manual: true }), question });
+  }));
+  // Live suggestions and the query editor's field lists, from the project's real data.
+  app.get("/api/ws/:wsId/ask/meta", h((req, res) => res.json(askMeta(req.ws))));
+  app.post("/api/ws/:wsId/ask/assist", h(async (req, res) => {
+    const text = String(req.body?.text || "").trim().slice(0, 500);
+    if (text.length < 2) throw new Error("Type what you want to check.");
+    rateLimit(`ai:${owner(req, res)}`, limits().aiPerHour);
+    res.json(await assistQuestion(req.ws, text));
+  }));
+
+  // Dashboards list: a few real headline numbers and the first chart's top values per card.
+  app.get("/api/ws/:wsId/dashboards/previews", h((req, res) => {
     const mm = metricMap(req.ws.id);
-    const result = a.chart === "kpi" ? null : runQuery(modelRows(m.id), m, mm, a.spec);
-    const kpi = a.chart === "kpi" ? runKpi(modelRows(m.id), m, mm, a.spec.metrics[0], a.spec.filters, a.spec.dateRange) : null;
-    res.json({ ...a, result, kpi });
+    const out: Record<string, any> = {};
+    for (const d of list<Dashboard>("dashboard", req.ws.id)) {
+      const kpis: any[] = [];
+      let bars: { label: string; value: number }[] = [];
+      let barMetric = "";
+      let barTitle = "";
+      let barTime = false;
+      for (const w of d.widgets || []) {
+        try {
+          const m = w.modelId ? get<DataModel>("model", w.modelId, req.ws.id) : undefined;
+          if (!m) continue;
+          if ((w.type === "kpi" || w.type === "gauge") && kpis.length < 3 && w.metrics?.[0] && mm[w.metrics[0]]) {
+            const k = runKpi(modelRows(m.id), m, mm, w.metrics[0], w.filters, undefined);
+            if (k.value != null) kpis.push({ label: w.title || mm[w.metrics[0]].label, value: k.value, format: mm[w.metrics[0]].format, delta: k.delta });
+          } else if (!bars.length && w.type !== "table" && w.metrics?.[0] && mm[w.metrics[0]] && w.dimension) {
+            const spec: any = { ...widgetQuery(w), modelId: m.id, filters: w.filters };
+            spec.limit = Math.min(spec.limit || 8, 8);
+            const r = runQuery(modelRows(m.id), m, mm, spec);
+            const dim = r.columns.find((c) => c.kind !== "metric")?.name;
+            const met = r.columns.find((c) => c.kind === "metric")?.name;
+            if (dim && met) {
+              bars = r.rows.slice(0, 8).map((row) => ({ label: String(row[dim] ?? "—"), value: Number(row[met]) || 0 }));
+              barMetric = met;
+              barTitle = w.title || "";
+              barTime = w.dimension === TIME_DIM;
+            }
+          }
+        } catch { /* a broken widget never breaks the list */ }
+        if (kpis.length >= 3 && bars.length) break;
+      }
+      out[d.id] = {
+        kpis, bars, barTitle, time: barTime || undefined,
+        format: barMetric && mm[barMetric] ? mm[barMetric].format : undefined,
+        titles: (d.widgets || []).filter((w) => w.title).slice(0, 4).map((w) => w.title),
+      };
+    }
+    res.json(out);
   }));
 
   // ---------- Dashboards ----------

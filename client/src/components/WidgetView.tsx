@@ -51,6 +51,7 @@ import {
   useIsDark,
 } from "@/lib/palette";
 import { cn } from "@/lib/utils";
+import { sparkRange, trimSpark } from "@shared/spark";
 import { Fit, usePrintWidth } from "@/lib/printLayout";
 
 const GeoMap = lazy(() => import("./charts/GeoMap"));
@@ -176,13 +177,8 @@ function Hint({ type, text }: { type: Widget["type"]; text: string }) {
   );
 }
 
-/** Sparkline y-range: from 0 for values that never go negative, so the fill sits on the card's baseline. */
-const sparkDomain = (
-  spark: { value: number }[],
-): [number, number | "auto"] | [string, string] => {
-  const v = spark.map((x) => Number(x.value)).filter(Number.isFinite);
-  return v.length && Math.min(...v) >= 0 ? [0, "auto"] : ["auto", "auto"];
-};
+/** Sparkline y-range: from the data, padded slightly so the curve never clips at the top or bottom. */
+const sparkDomain = (spark: { value: any }[]): [number, number] => sparkRange(spark);
 
 /** Shorten text with an ellipsis so it fits a width (bold capitals are about 0.74 em wide). */
 const fitText = (t: string, px: number, size: number) => {
@@ -244,7 +240,9 @@ export function WidgetView({
 
   if (w.type === "kpi") {
     const m = metrics[w.metrics[0]];
-    const { value, delta, spark, previous } = q.data;
+    const { value, delta, previous } = q.data;
+    // Empty periods at either end are dropped so the line spans the card edge to edge.
+    const spark = trimSpark(q.data.spark);
     const up = delta != null && delta >= 0;
     const dir = (m as any)?.goodDirection || "up";
     const good =
@@ -302,18 +300,19 @@ export function WidgetView({
           // Fixed box with a little padding all round; the fill is clipped to the card's rounded corners.
           <div
             className={cn(
-              "-mx-1 shrink-0 overflow-hidden rounded-md px-1 pb-1",
+              "w-full shrink-0 overflow-hidden rounded-md",
               printW != null ? "h-9" : "h-11",
             )}
             data-testid={`kpi-spark-${w.id}`}
           >
             {printW != null ? (
               <AreaChart
-                width={Math.max(40, printW - 8)}
+                width={Math.max(40, printW)}
                 height={32}
                 data={spark}
-                margin={{ top: 4, bottom: 2, left: 2, right: 2 }}
+                margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
               >
+                <XAxis hide dataKey="period" padding={{ left: 0, right: 0 }} />
                 <YAxis hide domain={sparkDomain(spark)} />
                 <Area
                   type="monotone"
@@ -323,6 +322,7 @@ export function WidgetView({
                   fillOpacity={0.18}
                   strokeWidth={1.75}
                   dot={false}
+                  connectNulls
                   isAnimationActive={false}
                 />
               </AreaChart>
@@ -330,8 +330,9 @@ export function WidgetView({
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   data={spark}
-                  margin={{ top: 4, bottom: 2, left: 2, right: 2 }}
+                  margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
                 >
+                  <XAxis hide dataKey="period" padding={{ left: 0, right: 0 }} />
                   <YAxis hide domain={sparkDomain(spark)} />
                   <Area
                     type="monotone"
@@ -341,6 +342,7 @@ export function WidgetView({
                     fillOpacity={0.18}
                     strokeWidth={1.75}
                     dot={false}
+                    connectNulls
                     isAnimationActive={false}
                   />
                 </AreaChart>

@@ -127,7 +127,15 @@ function setupAutoUpdate(getWindow) {
       menu.items.find(
         (i) => i.role === "help" || /^help$/i.test(String(i.label)),
       );
-    if (help && help.submenu) {
+    const own =
+      help &&
+      help.submenu &&
+      Array.isArray(help.submenu.items) &&
+      help.submenu.items.find((i) => i.id === "atlas-check-updates");
+    if (own) {
+      // The Atlas menu already has the item: point it at the updater.
+      own.click = () => check(true);
+    } else if (help && help.submenu) {
       help.submenu.append(new MenuItem({ type: "separator" }));
       help.submenu.append(
         new MenuItem({ label: "Check for updates…", click: () => check(true) }),

@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.2.3 (saved questions, query editor, live suggestions, resizable sidebar, real menus)
+
+- **Ask a question keeps a history.** Every question and its full answer is saved per project (new `ask_history` table). The Saved questions panel has a search box; one click reopens an answer without asking again, Re-run refreshes it on the current data, Delete removes it.
+- **Download any answer as HTML or PDF**: a self-contained offline report with the question, answer, headline numbers, chart, the full table and how it was calculated. In the desktop app the PDF is saved straight to a file; in a browser the print dialog opens ("Save as PDF").
+- **Edit & run query.** "How this was calculated" now has an editor: operation, measure or metric, group by (or period and grain), sort, limit and filter chips that pick from the real values, synced with the raw JSON plan. Run query executes it on the engine and saves it to history.
+- **Live suggestions while typing**, built from the project's own columns, metrics and values ("Total Deal value by Stage", "How many Closed Won?"), with Up/Down to choose and Tab to complete. **Ask AI** turns what you typed into precise questions (with a key); without a key it suggests matches from your data. Numbers are always calculated by the engine.
+- **Sidebar**: drag its right edge to resize (200-480 px, remembered; double-click resets), hide/show it (Ctrl+B). "+ New analysis for ..." no longer overflows its button; the full name is in the tooltip.
+- **Desktop menus do real work.** File: New Project (Ctrl+N), New Analysis / Upload Data (Ctrl+O), All Projects, Export current view as PDF (Ctrl+P) or HTML, Open Project Folder, Settings (Ctrl+,). Edit: Ask a Question (Ctrl+K). View: Toggle Sidebar, Back, Forward, zoom, full screen. Window: Minimize, Maximize/Restore, Close. Help: Check for Updates, AI Models & API Key, Open Data Folder, About Atlas BI.
+- **Dashboards list shows real previews**: up to three live KPIs per card and the first chart's top values (bars or a sparkline) instead of grey placeholder bars, all from one request.
+- **KPI sparklines run edge to edge**: empty periods at either end are trimmed, gaps are bridged, a single point is drawn as a flat line, and the chart has no side margins.
+- **AI planning no longer fails on malformed JSON** ("Expected ',' or ']' after array element"): the plan gets an 8k-token budget (falling back to 4k on models that refuse it), the reply is repaired before parsing (markdown fences, comments, trailing or missing commas, raw newlines and stray quotes in strings, replies cut off at the token limit), and if it still cannot be read the AI is asked once more for compact JSON.
+
 ## 3.2.2 (full analysis of every column, all filter values, messy files)
 
 - **Every column is analysed and filterable.** Columns a business template does not know (Brand, Division, Deal Type, Status, Producer, AE, Lost Reason, …) now come along into the model instead of being dropped. Every categorical field with 2–200 values is a filter on every page of its table, listing **all** its values (no top-60 cap, no limit of 6 filters), in stage order for stages and A–Z otherwise. Filters are now searchable multi-selects ("Lead" + "SOW"), and they and cross-filters apply to every widget on the page.

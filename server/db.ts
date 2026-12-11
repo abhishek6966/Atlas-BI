@@ -47,6 +47,14 @@ CREATE TABLE IF NOT EXISTS chunks (
   text TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS chunks_ws ON chunks(workspace_id, source_id, ord);
+CREATE TABLE IF NOT EXISTS ask_history (
+  id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL,
+  question TEXT NOT NULL,
+  at TEXT NOT NULL,
+  data TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ask_history_ws ON ask_history(workspace_id, at);
 `);
 
 export const newId = (prefix: string) => `${prefix}_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
@@ -100,6 +108,7 @@ export function delWorkspace(workspaceId: string) {
     sqlite.prepare("DELETE FROM docs WHERE workspace_id=? OR id=?").run(workspaceId, workspaceId);
     sqlite.prepare("DELETE FROM secrets WHERE workspace_id=?").run(workspaceId);
     sqlite.prepare("DELETE FROM chunks WHERE workspace_id=?").run(workspaceId);
+    sqlite.prepare("DELETE FROM ask_history WHERE workspace_id=?").run(workspaceId);
   });
   tx();
 }
@@ -168,4 +177,28 @@ export function backupDatabase(dest: string) {
 
 export function audit(workspaceId: string, action: string, detail: string) {
   put("audit", workspaceId, { id: newId("evt"), workspaceId, at: new Date().toISOString(), action, detail });
+}
+
+// Saved "Ask a question" answers, newest first. Each entry keeps the full answer so it reopens without re-asking.
+export interface AskHistoryEntry { id: string; workspaceId: string; question: string; at: string; updatedAt?: string; answer: any }
+const ASK_HISTORY_MAX = 300;
+export function putAskHistory(e: AskHistoryEntry): AskHistoryEntry {
+  sqlite
+    .prepare("INSERT INTO ask_history(id, workspace_id, question, at, data) VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET question=excluded.question, data=excluded.data")
+    .run(e.id, e.workspaceId, e.question, e.at, JSON.stringify(e));
+  // Keep the newest entries only.
+  sqlite
+    .prepare("DELETE FROM ask_history WHERE workspace_id=? AND id NOT IN (SELECT id FROM ask_history WHERE workspace_id=? ORDER BY at DESC LIMIT ?)")
+    .run(e.workspaceId, e.workspaceId, ASK_HISTORY_MAX);
+  return e;
+}
+export function listAskHistory(workspaceId: string): AskHistoryEntry[] {
+  return (sqlite.prepare("SELECT data FROM ask_history WHERE workspace_id=? ORDER BY at DESC").all(workspaceId) as any[]).map((r) => JSON.parse(r.data));
+}
+export function getAskHistory(id: string, workspaceId: string): AskHistoryEntry | undefined {
+  const r = sqlite.prepare("SELECT data FROM ask_history WHERE id=? AND workspace_id=?").get(id, workspaceId) as any;
+  return r ? JSON.parse(r.data) : undefined;
+}
+export function delAskHistory(id: string, workspaceId: string) {
+  sqlite.prepare("DELETE FROM ask_history WHERE id=? AND workspace_id=?").run(id, workspaceId);
 }

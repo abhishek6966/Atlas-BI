@@ -23,6 +23,7 @@ files:
   - desktop/main.cjs
   - desktop/preload.cjs
   - desktop/updater.cjs
+  - desktop/menu.cjs
   - desktop/icons/**
   - "!node_modules/electron/**"
   - "!node_modules/electron-builder/**"

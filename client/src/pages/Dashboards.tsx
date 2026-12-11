@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api, invalidateWs, useWs, wk } from "@/lib/api";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, formatValue } from "@/lib/format";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Dashboards() {
@@ -20,6 +20,9 @@ export default function Dashboards() {
   const [, nav] = useLocation();
   const { data: dashes = [] } = useQuery<Dashboard[]>({ queryKey: wk(wsId, "dashboards") });
   const { data: models = [] } = useQuery<DataModel[]>({ queryKey: wk(wsId, "models") });
+  const { ws } = useWs();
+  // One request for every card: real headline numbers and the first chart's top values.
+  const { data: previews = {} } = useQuery<Record<string, Preview>>({ queryKey: wk(wsId, "dashboards", "previews"), enabled: !!wsId && dashes.length > 0 });
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [modelId, setModelId] = useState("");
@@ -46,9 +49,7 @@ export default function Dashboards() {
             <Link href={`/dashboards/${d.id}`} className="flex-1">
               <div className="text-sm font-semibold">{d.name}</div>
               <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">{d.description || "No description"}</div>
-              <div className="mt-3 grid grid-cols-4 gap-1" aria-hidden>
-                {d.widgets.slice(0, 8).map((w) => <div key={w.id} className="h-3 rounded-sm bg-primary/15" style={{ gridColumn: `span ${Math.min(w.span, 4)}` }} />)}
-              </div>
+              <CardPreview p={previews[d.id]} widgets={d.widgets.length} cur={ws?.baseCurrency} />
             </Link>
             <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
               <span>{d.widgets.length} widgets · {d.createdBy} · {fmtDate(d.updatedAt)}</span>
@@ -83,6 +84,52 @@ export default function Dashboards() {
           </Tabs>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+type Preview = { kpis: { label: string; value: number; format?: any; delta?: number | null }[]; bars: { label: string; value: number }[]; barTitle?: string; time?: boolean; format?: any; titles: string[] };
+
+/** A small live preview of one dashboard: up to three real KPIs and the first chart as a mini bar strip or sparkline. */
+function CardPreview({ p, widgets, cur }: { p?: Preview; widgets: number; cur?: string }) {
+  if (!widgets) return <div className="mt-3 rounded-md border border-dashed px-2 py-3 text-center text-[11px] text-muted-foreground">No widgets yet. Open it to add KPIs and charts.</div>;
+  if (!p) return <div className="mt-3 h-[68px] animate-pulse rounded-md bg-muted/50" aria-hidden />;
+  const max = Math.max(...p.bars.map((b) => Math.abs(b.value)), 0) || 1;
+  const pts = p.bars.map((b, i) => `${p.bars.length > 1 ? (i / (p.bars.length - 1)) * 100 : 0},${28 - (Math.abs(b.value) / max) * 26}`);
+  return (
+    <div className="mt-3 space-y-2" data-testid="dashboard-preview">
+      {p.kpis.length > 0 && (
+        <div className="grid grid-cols-3 gap-1.5">
+          {p.kpis.map((k) => (
+            <div key={k.label} className="min-w-0 rounded-md bg-muted/60 px-2 py-1.5">
+              <div className="truncate text-[10px] text-muted-foreground" title={k.label}>{k.label}</div>
+              <div className="truncate text-sm font-semibold tabular">{formatValue(k.value, k.format, cur, true)}</div>
+            </div>
+          ))}
+        </div>
+      )}
+      {p.bars.length > 1 && p.time ? (
+        <div>
+          {p.barTitle && <div className="mb-0.5 truncate text-[10px] text-muted-foreground">{p.barTitle}</div>}
+          <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="h-9 w-full text-primary" aria-hidden>
+            <polygon points={`0,30 ${pts.join(" ")} 100,30`} fill="currentColor" opacity={0.15} />
+            <polyline points={pts.join(" ")} fill="none" stroke="currentColor" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
+      ) : p.bars.length > 0 ? (
+        <div className="space-y-0.5">
+          {p.barTitle && <div className="truncate text-[10px] text-muted-foreground">{p.barTitle}</div>}
+          {p.bars.slice(0, 4).map((b) => (
+            <div key={b.label} className="flex items-center gap-1.5 text-[10px]">
+              <span className="w-20 shrink-0 truncate text-muted-foreground" title={b.label}>{b.label}</span>
+              <span className="h-2 flex-1 overflow-hidden rounded-sm bg-muted/60"><span className="block h-full rounded-sm bg-primary/60" style={{ width: `${Math.max(2, (Math.abs(b.value) / max) * 100)}%` }} /></span>
+              <span className="w-14 shrink-0 text-right tabular">{formatValue(b.value, p.format, cur, true)}</span>
+            </div>
+          ))}
+        </div>
+      ) : !p.kpis.length ? (
+        <ul className="space-y-0.5 text-[11px] text-muted-foreground">{p.titles.map((t) => <li key={t} className="truncate">• {t}</li>)}</ul>
+      ) : null}
     </div>
   );
 }

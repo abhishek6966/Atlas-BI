@@ -11,6 +11,7 @@ import { searchChunks } from "./retrieve/bm25";
 import { designWidgets, profileModel } from "./present/chartSelect";
 import { safeSelect } from "./retrieve/safeQuery";
 import { buildCatalog, executePlan, normalizePlan, planQuestion, type AskResult } from "./present/ask";
+import { buildSuggestions, rankSuggestions, type SuggestMeta } from "@shared/askSuggest";
 
 function mask(v: string) {
   return String(v)
@@ -309,6 +310,83 @@ export async function ask(ws: Workspace, q: string, opts: { llm?: AskLlm } = {})
   } catch (e: any) {
     if (e instanceof AiUnavailable) return byRules();
     return byRules(`AI failed (${e.message}); used the built-in parser.`);
+  }
+}
+
+/**
+ * Run an edited query plan ("Edit & run query"). The plan is resolved onto real fields, metrics and
+ * values exactly like an AI plan, then the engine computes every number. No AI involved.
+ */
+export function runPlan(ws: Workspace, raw: any): AskReply {
+  const models = list<DataModel>("model", ws.id);
+  const metrics = list<Metric>("metric", ws.id);
+  const cats = buildCatalog(ws, models, metrics);
+  if (!cats.length) throw new Error("This project has no table data to query yet.");
+  const OPS = ["count", "distinct", "sum", "avg", "min", "max", "median", "metric", "share_of", "concentration", "compare", "change", "list"];
+  if (!raw || !OPS.includes(String(raw.op))) throw new Error(`Unknown operation "${raw?.op ?? ""}". Use one of: ${OPS.join(", ")}.`);
+  const plan = normalizePlan(cats, raw);
+  const cat = plan && cats.find((c) => c.model.id === plan.modelId);
+  if (!plan || !cat) throw new Error("That query could not be matched to your data. Check the operation, measure and fields.");
+  const notes = plan.unresolved?.length ? [`Not found in your data, so left out: ${plan.unresolved.slice(0, 4).join("; ")}.`] : [];
+  const a = executePlan(ws, cat, plan, metrics, notes);
+  return { spec: a.spec, chart: a.chart, title: a.title, explanation: a.explanation, via: "manual query", note: a.notice, answer: a };
+}
+
+/** What the Ask box knows about the data: fields, measures, metrics and top values, for suggestions and the query editor. */
+export function askMeta(ws: Workspace) {
+  const models = list<DataModel>("model", ws.id);
+  const metrics = list<Metric>("metric", ws.id);
+  const cats = buildCatalog(ws, models, metrics);
+  const main = cats.slice().sort((a, b) => b.rows.length - a.rows.length);
+  const meta: SuggestMeta = {
+    metrics: main.flatMap((c) => c.metrics.filter((m) => !m.name.startsWith("x_")).map((m) => ({ label: m.label }))),
+    measures: main.flatMap((c) => c.measures.map((m) => ({ label: m.label, rate: m.rate }))),
+    dims: main.flatMap((c) => c.dims.filter((d) => !d.attr).sort((a, b) => Number(!!b.stageLike) - Number(!!a.stageLike) || a.card - b.card).map((d) => ({ label: d.label, values: d.values.slice(0, 15).map((v) => v.v), stageLike: d.stageLike }))),
+    hasTime: main.some((c) => !!c.model.timeField),
+  };
+  return {
+    suggestions: buildSuggestions(meta),
+    models: main.map((c) => ({
+      id: c.model.id,
+      label: c.model.label,
+      rows: c.rows.length,
+      hasTime: !!c.model.timeField,
+      measures: c.measures.map((m) => ({ field: m.field, label: m.label })),
+      dims: c.dims.map((d) => ({ field: d.field, label: d.label, values: d.values.slice(0, 60).map((v) => v.v) })),
+      metrics: c.metrics.filter((m) => !m.name.startsWith("x_")).map((m) => ({ id: m.id, label: m.label })),
+    })),
+  };
+}
+
+/**
+ * "Ask AI": with a key, the model rewrites what the user typed into precise questions the engine can
+ * answer (and says what each checks). Without a key, the best local matches are returned instead.
+ */
+export async function assistQuestion(ws: Workspace, text: string, opts: { llm?: AskLlm } = {}) {
+  const meta = askMeta(ws);
+  const local = rankSuggestions(meta.suggestions, text, 6).map((question) => ({ question, why: "Matches your columns and values" }));
+  const models = list<DataModel>("model", ws.id);
+  const metrics = list<Metric>("metric", ws.id);
+  const cats = buildCatalog(ws, models, metrics);
+  const llm: AskLlm = opts.llm || (async (system, user) => {
+    const r = await runTask(ws, "nl_query", system, user, { json: true, maxTokens: 700 });
+    return { text: r.text, provider: r.provider, model: r.model };
+  });
+  try {
+    const sys =
+      "You help a business user ask precise questions about their own data. Rewrite what they typed into up to 5 clear questions that a deterministic engine can answer from the given catalog (use only the listed field names, metric labels and values). For each, say in one short sentence what it checks. Never compute or invent numbers. Reply with JSON only: {\"understood\": \"one sentence\", \"suggestions\": [{\"question\": \"...\", \"why\": \"...\"}]}";
+    const user = JSON.stringify({ typed: text, catalog: planCatalog(cats, ws.aiPolicy !== "schema_only") });
+    const r = await llm(sys, user);
+    const raw: any = parseJsonLoose(r.text);
+    const list2 = Array.isArray(raw?.suggestions) ? raw.suggestions : [];
+    const sugg = list2
+      .map((x: any) => ({ question: String(x?.question || "").trim().slice(0, 300), why: String(x?.why || "").trim().slice(0, 300) }))
+      .filter((x: any) => x.question.length >= 3)
+      .slice(0, 5);
+    if (!sugg.length) return { via: "local", understood: "", suggestions: local };
+    return { via: `${r.provider} · ${r.model}`, understood: String(raw?.understood || "").slice(0, 400), suggestions: sugg };
+  } catch (e: any) {
+    return { via: "local", understood: "", suggestions: local, note: e instanceof AiUnavailable ? "No AI key is set, so these come from your columns and values." : `AI failed (${e.message}); showing matches from your data.` };
   }
 }
 

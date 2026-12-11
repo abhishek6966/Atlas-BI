@@ -9,7 +9,6 @@ export type PaperSize = "a4" | "letter";
 declare global {
   const __APP_VERSION__: string;
   interface Window {
-    atlasDesktop?: { saveReportPdf?: (opts: { hash: string; fileName: string; size: PaperSize }) => Promise<{ ok: boolean; path?: string; error?: string }> };
     __atlasReportReady?: boolean;
   }
 }

@@ -57,6 +57,11 @@ function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
   ]).finally(() => clearTimeout(t));
 }
 
+/** Output budget for the analysis plan: big enough that a full plan is never cut off mid-JSON. */
+export const PLAN_TOKENS = 8192;
+export const COMPACT_RETRY =
+  "Your previous reply was not valid JSON. Reply again with compact, valid JSON only: no markdown, no comments, no trailing commas, short strings, and at most 8 items in any list.";
+
 async function callAi(
   ws: Workspace,
   task: "dashboard_generation" | "insights",
@@ -813,7 +818,7 @@ const SYSTEM =
   "You are a senior BI analyst PLANNING an analysis of a company's uploaded tables. You see column profiles and a few masked sample rows, never the full data. " +
   "You do not calculate anything: a deterministic engine computes every number on all rows. Use only the table ids (model), column names and category values that appear in the input, exactly as written. " +
   "Say what each column means, which category values are the same thing written differently, how tables relate, which extra KPIs and comparisons matter for THIS business and why. " +
-  "Suggestions that do not match the real columns or values are discarded. Answer with JSON only.";
+  "Suggestions that do not match the real columns or values are discarded. Answer with compact, valid JSON only (no markdown, no comments, keep lists short).";
 
 const SCHEMA =
   '{"domain":"what kind of business/data this is","business_summary":"1-2 sentences",' +
@@ -856,16 +861,32 @@ export async function runAiPlanning(
       tables: profiles,
       output: SCHEMA,
     });
-    const r = await callAi(
+    let r = await callAi(
       ws,
       "dashboard_generation",
       SYSTEM,
       user,
-      3500,
+      PLAN_TOKENS,
       PLAN_MS(),
       "AI planning",
     );
-    const plan = validatePlan(cats, parseJsonLoose(r.text));
+    let parsed: any;
+    try {
+      parsed = parseJsonLoose(r.text);
+    } catch {
+      // One lightweight retry asking for compact, valid JSON (a long reply was cut off or malformed).
+      r = await callAi(
+        ws,
+        "dashboard_generation",
+        `${SYSTEM} ${COMPACT_RETRY}`,
+        user,
+        PLAN_TOKENS,
+        PLAN_MS(),
+        "AI planning",
+      );
+      parsed = parseJsonLoose(r.text);
+    }
+    const plan = validatePlan(cats, parsed);
     const applied = applyPlan(ws, cats, plan, `${r.provider} · ${r.model}`);
     const bits = [...applied.notes];
     if (plan.dropped.length)

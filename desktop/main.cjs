@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const { setupAutoUpdate } = require("./updater.cjs");
+const { buildMenu } = require("./menu.cjs");
 
 if (process.env.ATLAS_ELECTRON_SHOT || process.env.ATLAS_ELECTRON_PDF) {
   app.disableHardwareAcceleration();
@@ -192,6 +193,35 @@ function registerPdfExport(parent) {
   });
 }
 
+// "Download PDF" for an Ask answer (or any self-contained HTML the page builds): print it off-screen.
+function registerHtmlPdf(parent) {
+  ipcMain.handle("atlas:save-html-pdf", async (_e, opts) => {
+    const html = String(opts?.html || "");
+    if (!html || html.length > 40 * 1024 * 1024) return { ok: false, error: "Nothing to save." };
+    const safeName = String(opts?.fileName || "Atlas BI answer.pdf").replace(/[\\/:*?"<>|]+/g, " ").slice(0, 140);
+    const pick = await dialog.showSaveDialog(parent, {
+      title: "Save PDF",
+      defaultPath: path.join(app.getPath("downloads"), safeName.endsWith(".pdf") ? safeName : `${safeName}.pdf`),
+      filters: [{ name: "PDF", extensions: ["pdf"] }],
+    });
+    if (pick.canceled || !pick.filePath) return { ok: false };
+    const tmp = path.join(app.getPath("temp"), `atlas-print-${Date.now()}.html`);
+    const win = new BrowserWindow({ show: false, width: 1000, height: 1400, webPreferences: { contextIsolation: true, nodeIntegration: false, javascript: false } });
+    try {
+      fs.writeFileSync(tmp, html);
+      await win.loadFile(tmp);
+      const pdf = await win.webContents.printToPDF({ printBackground: true, pageSize: opts?.size === "letter" ? "Letter" : "A4", margins: { marginType: "default" } });
+      fs.writeFileSync(pick.filePath, pdf);
+      return { ok: true, path: pick.filePath };
+    } catch (err) {
+      return { ok: false, error: String((err && err.message) || err) };
+    } finally {
+      win.destroy();
+      fs.rm(tmp, { force: true }, () => {});
+    }
+  });
+}
+
 app.whenReady().then(async () => {
   const child = startServer();
   app.on("before-quit", () => child.kill());
@@ -219,8 +249,15 @@ app.whenReady().then(async () => {
     if (cmd === "browser-backward") win.webContents.executeJavaScript("window.__atlasBack && window.__atlasBack()").catch(() => {});
   });
   registerPdfExport(win);
+  registerHtmlPdf(win);
+  // File / Edit / View / Window / Help with Atlas actions (sent to the page over "atlas:menu").
+  let updater = null;
+  buildMenu(() => win, {
+    dataDir: path.join(app.getPath("userData"), "atlas-data"),
+    checkUpdates: () => (updater ? (updater.check(true), true) : false),
+  });
   // Installed Windows build only; a no-op for the portable exe and for development.
-  setupAutoUpdate(() => win);
+  updater = setupAutoUpdate(() => win);
   await win.loadURL(`http://127.0.0.1:${port}/`);
   // Smoke test for packaging: ATLAS_ELECTRON_PDF=<file> saves the first project's report and quits.
   if (process.env.ATLAS_ELECTRON_PDF) {
